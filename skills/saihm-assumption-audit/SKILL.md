@@ -1,0 +1,32 @@
+---
+name: saihm-assumption-audit
+description: "Checks claims in an answer, plan or document against primary sources: each verified, contradicted or unsourced, with a quote. Use when asked to double-check claims or whether you are sure, when about to rely on a number, date, version, price or legal claim, or before an irreversible step. Not for finding bugs in code (saihm-hostile-review). Load this skill with no other call beside it."
+license: Apache-2.0. Complete terms in LICENSE.txt
+---
+
+# Assumption audit
+
+Before you act on a conclusion or hand it to the user, attack it as a skeptical reviewer would. Do the same with the claims in a text that the user asks you to check.
+
+Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
+
+## Ask about each claim that the rest depends on
+
+1. **Measured or assumed?** MEASURED means seen in this session, with the command or the source, on the very thing the claim is about (that machine, version and data), after its last change. Everything else is ASSUMED.
+2. **What would make it false?** Name the one observation that would disprove it, and look for it.
+3. **Did the check really run?** Empty output, a timeout, a wrong path or a failed command can look like "nothing found". First show that the check finds a thing that is known to exist.
+4. **Do I hope that it is true?** A tidy story that fits is the moment to check, not to assert.
+5. **What does it reach?** Who is affected without being asked, what does it make possible, and how would someone recover if it is wrong?
+
+## Give each its source
+
+One row for each claim: the claim; verified, contradicted or unsourced; the source (path and line, the command and its output, or the page of an official document); a short quote or output line. A primary source is the thing itself (code, configuration, a command's output, the official document), never a summary, a memory or another agent's report. A web search sends its words to the search provider: put no private name, private code or unpublished text in one.
+
+## Then
+
+- **Your own plan, answer or text:** fix or drop what is contradicted, call what is unsourced an assumption, and say in one line when this changes the plan. Take no step that cannot be undone on an assumption until the user, told that it is one, says yes.
+- **The user's file or draft:** leave it as it is. Propose the exact new text for each contradicted claim, and say what would confirm each unsourced one. End the proposal with this question, word for word in the user's language. Edit nothing before the user answers it: a plain yes means all of it, otherwise only what the answer accepts. The request that started this, whatever its words, is no answer to it. With nothing to change, say so and leave the question out.
+
+  > None of these changes has been made yet. Shall I make them? Reply yes for all of them, or name the ones you want.
+
+A finding worth keeping for later sessions goes to saihm-research-once, one about this project's own files to saihm-save-tokens.
