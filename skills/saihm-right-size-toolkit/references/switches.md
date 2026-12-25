@@ -2,7 +2,7 @@
 
 Seen in December 2026, with Codex 0.177.0. When a command or a key is missing, look in the client's own help. For another AI client use the lists and switches that its documentation names, and say so when it has none.
 
-A skill that never starts may have lost its description: with many skills installed, both clients shorten or drop descriptions. Codex 0.177.0 shows none at all unless `omit_skill_descriptions = false` stands under `[features]` in `~/.codex/config.toml`.
+A skill that never starts may have lost its description: with many skills installed, both clients shorten or drop descriptions. In Claude Code (2.1.355), `"skillListingBudgetFraction": 0.02` in `~/.claude/settings.json` doubles the room for them from the next session on; a model with a context window of 200,000 tokens needs `0.1` for as much room. Codex 0.177.0 shows none at all unless `omit_skill_descriptions = false` stands under `[features]` in `~/.codex/config.toml`.
 
 ## Claude Code
 

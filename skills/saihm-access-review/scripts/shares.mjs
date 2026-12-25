@@ -95,7 +95,10 @@ function judge({ events, clash }) { // -> [can read, unclear or ended, the words
 }
 function state(only) {
   if (only.some((x) => !/^[0-9a-f]{8,64}$/i.test(x))) wrong('state takes the id of a memory, of an agent or both, no names: 8 characters or more of each');
-  const { pairs, bad, notes, lines } = read(isatty(0) ? '' : readFileSync(0, 'utf8')); // not process.stdin: it makes long pipes fail
+  const text = isatty(0) ? '' : readFileSync(0, 'utf8'), { pairs, bad, notes, lines } = read(text); // not process.stdin: it makes long pipes fail
+  // A "?" in a name, before a letter (not in a link: ?id=5) or three of them; where one letter beyond ASCII came through, none is lost.
+  if (process.platform === 'win32' && !/[^\0-\x7f]/.test(text) && (/\?(?!\w+=)([a-z]|\?\?)/i.test(text) || pairs.some((p) => p.name.includes('?'))))
+    throw new Stop(3, 'the text came in damaged, because Windows PowerShell sends it as ASCII. First run: $OutputEncoding = [System.Text.Encoding]::UTF8');
   if (!lines) throw new Stop(3, 'no log came in on stdin');
   const fits = (id, x) => id.startsWith(x) || x.startsWith(id); // a line written by hand can have a short id
   const asked = pairs.filter((p) => only.every((x) => [p.cell, p.agent].some((id) => fits(id.toLowerCase(), x.toLowerCase()))));
@@ -106,9 +109,11 @@ function state(only) {
   const gap = `NOT CHECKED: ${plural(bad.length, 'line')} of the log cannot be read, and each can be a share: ${bad.join('; ')}`;
   return [bad.length ? 3 : 0, [bad.length ? gap : first, ...all].join('\n')];
 }
+const isJson = (text) => { try { JSON.parse(text); return true; } catch { return false; } };
 function line(what, given, o) {
   if (what === 'not-made') {
-    const id = /^#?(\w+)$/.exec(given[0] ?? '')?.[1], answer = oneLine(o.answer);
+    const id = /^#?(\w+)$/.exec(given[0] ?? '')?.[1], text = o.answer ?? '';
+    const answer = oneLine(isJson(text) ? text : text.replace(/[{}"\p{DI}]|(?<!\p{L})'|'(?!\p{L})/gu, '')); // else words, or JSON that lost its quotes
     return id && answer && !given[1] ? `${stamp()} NOT MADE #${id}: ${answer}` : wrong('line not-made needs the attempt id and --answer');
   }
   if (what !== 'share' && what !== 'revoke') wrong('line is share, not-made or revoke');
@@ -124,8 +129,12 @@ function line(what, given, o) {
 }
 function main() {
   const options = Object.fromEntries(['name', 'expires', 'purpose', 'via', 'answer', 'revoked', 'zone'].map((k) => [k, { type: 'string' }])); let o;
-  if (!util.parseArgs) throw new Stop(3, `this needs Node 18.3 or later, and this is Node ${process.versions.node}`);
-  try { o = util.parseArgs({ options, allowPositionals: true }); } catch (e) { wrong(e.message.split(/\.\s/)[0]); }
+  if (parseInt(process.versions.node, 10) < 24) throw new Stop(3, `this needs Node.js 24 or later, and this is Node ${process.versions.node}`);
+  // Windows PowerShell 5.1 takes the quotes out of JSON: then SAIHM's answer comes in several parts, and one can look like an option.
+  const args = process.argv.slice(2), find = (name, from = 0) => args.findIndex((x, i) => i >= from && x.split('=')[0] === name);
+  const id = find('not-made') + 1, at = find('--answer'), end = find('--zone', at);
+  if (id && at > id) args.splice(at, (end < 0 ? args.length : end) - at, `--answer=${args.slice(at, end < 0 ? args.length : end).join(' ').slice(9)}`);
+  try { o = util.parseArgs({ args, options, allowPositionals: true }); } catch (e) { wrong(e.message.split(/\.\s/)[0]); }
   const { values, positionals: [question, ...rest] } = o, zone = values.zone;
   const known = () => { try { return !/^[+-]/.test(zone) && Intl.DateTimeFormat('en', { timeZone: zone }); } catch { return false; } };
   if (zone && !known()) wrong(`${zone} is no time zone such as Europe/Berlin`); // an offset would count for the words, not for the hours

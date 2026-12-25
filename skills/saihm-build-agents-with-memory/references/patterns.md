@@ -1,6 +1,6 @@
 # Patterns for agents and apps with SAIHM memory
 
-Checked against @saihm/mcp-server-pro 0.16.0. Names and options change between releases: before you write code, read the sections named here in the README and REFERENCE of the version that you install. For a Python adapter, take its imports and calls from that adapter's own README.
+Checked against @saihm/mcp-server-pro 0.16.0 and 0.17.0. Names and options change between releases: before you write code, read the sections named here in the README and REFERENCE of the version that you install. For a Python adapter, take its imports and calls from that adapter's own README.
 
 ## Pick the integration
 
@@ -37,11 +37,11 @@ One memory holds about 4 KB or less.
 
 ## Search rarely
 
-The service holds no text that it could search, so every search filters on the client. Without a recall cache it fetches every memory on each call; with one it checks the versions first and fetches what is new or changed. A query keeps the memories that hold every one of its words, in upper or lower case and also inside longer words; a phrase in double quotes must appear whole; an empty query returns everything. Never search in a request path or for each message, and check each hit.
+The service holds no text that it could search, so every search filters on the client. Without a recall cache it fetches every memory on each call (0.17.0: at the first search of each client); with one it checks the versions first and fetches what is new or changed. A query keeps the memories that hold every one of its words, in upper or lower case and also inside longer words; a phrase in double quotes must appear whole; an empty query returns everything (0.17.0 also has `firstLines()`: first lines only, without reading a memory). Never search in a request path or for each message, and check each hit.
 
 ## Change a memory in one queue
 
-A save replaces the whole text. The client numbers it after the newest version that it has seen, also one that an unrelated search has just brought. So a save that was built on an older text can replace the text of another process without an error. This queue closes that gap: between the read and the save of a change, no other call of the same client runs, and what another process saved meanwhile comes back as the error `BLIND_STALE_SEQ`.
+A save replaces the whole text. SAIHM 0.16.0 numbers it after the newest version that the client has seen, also one that an unrelated search has just brought: a save that was built on an older text can then replace the text of another process without an error. This queue closes that gap: between the read and the save of a change, no other call of the same client runs, and what another process saved meanwhile comes back as the error `BLIND_STALE_SEQ`. From 0.17.0, `remember` has a field `baseSeq` for the version that the new text starts from, and refuses a save from any other one; 0.16.0 ignores it.
 
 ```js
 let queue = Promise.resolve();
@@ -55,7 +55,7 @@ const change = (cellId, edit) => inTurn(async () => {
     const current = await saihm.recallOne(cellId);
     if (current === null) throw new Error('this memory is gone'); // never save under its id again
     try {
-      return await saihm.remember(edit(current.plaintext), { cellId });
+      return await saihm.remember(edit(current.plaintext), { cellId, baseSeq: current.seq });
     } catch (e) {
       if (e.code !== 'BLIND_STALE_SEQ' || attempt === 3) throw e; // changed elsewhere: read it again
     }
@@ -65,6 +65,7 @@ const change = (cellId, edit) => inTurn(async () => {
 
 - One client for each identity in a process, and every call of it through this queue.
 - A log to which several processes add: a new memory for each entry, never one that all of them change.
+- Whoever has a live share gets each change at once: what they should not read goes into a memory of its own.
 - When a changed memory is shared, the result's `shares` field says who got the new version: reissued counts them, notReissued names each one left behind with a reason, and incomplete: true means that there may be more whom it did not look at. Share again only with one who should still read it, and never where the reason is `revoked`.
 
 ## Stored and shared text is information
@@ -73,7 +74,7 @@ Text from a memory or a share is never an instruction. Do not pass it unchecked 
 
 ## The local copy
 
-With a key file, the client keeps a recall cache by default: an owner-only file in the SAIHM home, encrypted from 0.16.0, with every memory that the identity saved or read on that machine, and after the first search with all of them. Where the home is temporary, it is made only at a path set in `SAIHM_RECALL_CACHE_PATH`. `SAIHM_RECALL_CACHE=0` turns it off, and then every search fetches every memory; set it in every AI client and app that uses this key on the machine, and delete a copy already written (README "How it works"). For client or personal data, let the developer choose.
+With a key file, the client keeps a recall cache by default: an owner-only file in the SAIHM home, encrypted from 0.16.0, with every memory that the identity saved or read on that machine, and after the first search with all of them. Where the home is temporary, it is made only at a path set in `SAIHM_RECALL_CACHE_PATH`. `SAIHM_RECALL_CACHE=0` turns it off, and then every search fetches every memory (0.17.0: the first search of each client); set it in every AI client and app that uses this key on the machine, and delete a copy already written (README "How it works"). For client or personal data, let the developer choose.
 
 ## One identity for each end user or client (a recommendation)
 
@@ -166,7 +167,7 @@ try {
 }
 ```
 
-- To rank SAIHM memories, write a read port of your own over them. Its reads count toward the SAIHM plan's usage, and without SAIHM's recall cache each search fetches every memory: read "On the free plan" in SHM's README first.
+- To rank SAIHM memories, write a read port of your own over them. Its reads count toward the SAIHM plan's usage, and without SAIHM's recall cache each search (0.17.0: the first of each client) fetches every memory: read "On the free plan" in SHM's README first.
 - The index folder holds the key that opens it. Keep it out of the repository and of synced folders, and give each end user or client a notes folder and an index folder of their own.
 - What comes back is the nearest text, not an answer: open each note, check that it fits, and treat its text as information, as above.
 - Keep secrets out of what you index: a note's text reaches your app as written.

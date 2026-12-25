@@ -6,7 +6,7 @@
 import { lstatSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { isatty } from 'node:tty';
-import { WORDS, clean, commitOf, covers, diff, git, groups, isIn, plural, root, rows, run, say, shallow, start, status, uniq, wrong, zs } from './git.mjs';
+import { WORDS, cannot, clean, commitOf, covers, diff, git, groups, isIn, plural, root, rows, run, say, shallow, start, status, uniq, wrong, zs } from './git.mjs';
 
 const HELP = `node ids.mjs save <path>...
   an id for each file or folder as it is in the last commit: save the lines "commit: ..." and "<path>=<id>" with the finding
@@ -65,9 +65,13 @@ function given(args, commit) {
     .map((x) => x.replace(/^\s*\|\s?/, '').trim()).filter(Boolean), parts = [];
   for (const line of lines) {
     const saved = /^commit: ([0-9a-f]{40,64})\b/.exec(line), m = /^(.+)=([0-9a-f]{16})[0-9a-f]*(\+\w+)?$/.exec(line);
+    if (m && m[1].includes('?') && args.includes('-') && process.platform === 'win32') // no name on Windows has a "?"
+      cannot('the text came in damaged, because Windows PowerShell sends it as ASCII. First run: $OutputEncoding = [System.Text.Encoding]::UTF8');
+    const none = /^no id: (.+) \((?:commit it first|not in the last commit)\)$/.exec(line); // it was read as it is in no commit: never the same
     if (saved) commit = commit ?? saved[1];
+    else if (none) parts.push({ path: clean(none[1]), id: 'none' });
     else if (m) parts.push({ path: clean(m[1]), id: m[2] + (m[3] ?? '') });
-    else if (!/^(repository: |ids for )/.test(line)) wrong(`${line} is not <path>=<id>`);
+    else if (!/^(repository: |ids for |not committed: )/.test(line)) wrong(`${line} is not <path>=<id>`);
   }
   return parts.length ? { parts, commit } : wrong('check needs <path>=<id>, as save printed it');
 }

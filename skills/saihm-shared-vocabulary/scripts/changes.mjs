@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: see LICENSE.txt of this skill
 // changes.mjs: which files change with a branch, a pull request, a commit, a push, or with what is not committed yet?
 // Private files are named only. What a branch did and undid again is named too: it stays in the history.
-import { WORDS, bare, between, byCommit, byId, cannot, commitOf, deepen, diff, emptyTree, git, groups, howMuch, lacking, line, lined, live,
+import { SIGNS, WORDS, bare, between, byCommit, byId, cannot, columns, commitOf, deepen, diff, emptyTree, facts, git, groups, howMuch, lacking, line, lined, live,
   mask, onServer,
-  peel, plural, privacy, pushedTo, read, rows, run, say, shallow, short, start, status, toPush, typed, uniq, visible, whole, wrong, zs } from './git.mjs';
+  peel, plural, privacy, pushedTo, read, rows, run, say, secrets, shallow, shell, short, start, status, toPush, uniq, visible, whole, wrong, zs } from './git.mjs';
 
 const HELP = `node changes.mjs <base> <branch>   the files that change on the base when the branch is merged. Or in place of the names:
   --pr <server> <base> [<branch> or <number>]   a pull request, both ends as the server has them now; without a branch: from this folder
@@ -20,6 +20,7 @@ Files with secrets or data (.env, keys, .csv, logs) are named, never shown; othe
 <server> is a name from "git remote", such as origin. --all: every line of a long answer. Exit code: 0 answered, 1 no push yet, 2 wrong use, 3 not checked.`;
 const PATCH = ['-r', '-p', '-M', '-U3', '--abbrev=10', '--text', '--no-ext-diff', '--no-textconv', '--no-color', '--submodule=short',
   '--ignore-submodules=none', '--src-prefix=a/', '--dst-prefix=b/'];
+const HIDDEN = new RegExp(`(?![\\t\\n]|\\r\\n)${SIGNS.source}`, 'gu'); // in a patch the tabs and the line ends stay
 const pathsOf = (e) => uniq([e.path, ...e.old.map((x) => x.path)]);
 
 const some = (list) => list.slice(0, 5).join(', ') + (list.length > 5 ? ` and ${list.length - 5} more` : '');
@@ -29,7 +30,7 @@ function notCommitted(staged) {
   const head = peel('HEAD') || emptyTree(), how = staged ? ['--cached'] : [], entries = diff(['diff-index', ...how, '-M', head]);
   const from = new Map(entries.map((e) => [e.path, e.old.filter((x) => x.path !== e.path)])); // after `git mv` the old name can be private
   say('compared', staged ? 'what is staged, with the last commit' : 'the folder, staged or not, with the last commit');
-  return { entries: staged ? entries : status().map((e) => ({ ...e, old: from.get(e.path) ?? [] })), patch: ['diff-index', ...how, head],
+  return { entries: staged ? entries : status(true).map((e) => ({ ...e, old: from.get(e.path) ?? [] })), patch: ['diff-index', ...how, head],
     none: staged ? 'nothing is staged' : 'everything is committed' };
 }
 function oneCommit(name) {
@@ -79,8 +80,8 @@ function ends(o, [x, y, z, ...rest]) { // the two commits to compare
 function ahead(server, from, have) { // the pull request is read from this folder: does its branch hold more where it is pushed?
   const { home, name, there } = pushedTo(server, from), n = there ? lacking([there], have).length : 0, branch = name.replace('refs/heads/', '');
   // digits alone are the number of a pull request
-  const again = `${typed(/^\d+$/.test(branch) ? name : branch)}${home === server ? '' : ` --from ${typed(home)}`}`;
-  return n ? `; ${home} has ${plural(n, 'commit')} more on ${branch}: ask again with ${again}` : '';
+  const again = shell('ask again with ', [/^\d+$/.test(branch) ? name : branch, ...(home === server ? [] : ['--from', home])]);
+  return n ? `; ${home} has ${plural(n, 'commit')} more on ${branch}: ${again}` : '';
 }
 function landed(tip, base) { // how a branch came into the base: read off the base's own line of commits, never guessed from a later merge
   const after = new Set(rows(git(['rev-list', '--ancestry-path', `${tip}..${base}`]))).add(tip);
@@ -100,9 +101,18 @@ function thisFolder(branch, tip) { // the pull request is read from the server: 
 }
 
 const unread = new Map(); // the id of a stored file -> why its text is not shown
+// A patch can show some lines of a private key without the mark above them: these are the lines of each key in the files, and their first 80 signs: git can name one above a change.
+const RUN = /[\w/][\w+/]{19,}={0,2}/g, keyLines = new Set(), cells = new Set(); // cells: the passwords of a table, whose head a patch may not show
+function learn(text) {
+  for (const [value] of columns(text)) cells.add(value);
+  for (const f of text.includes('PRIVATE KEY') ? secrets(text) : []) {
+    const all = (f.kind === 'private key' && f.value.split('-----END')[0].match(RUN)) || []; // the name of a variable between two marks is no key
+    if (all.some((l) => /\d/.test(l) && /[a-z]/.test(l) && /[A-Z]/.test(l))) for (const l of all) keyLines.add(l).add(l.slice(0, 80));
+  }
+}
 function list(entries, tell, same) { // one line for each file -> the entries whose text can be shown
   const stored = entries.flatMap((e) => [e, ...e.old]).filter((x) => x.id && !/^0+$/.test(x.id) && x.mode !== '160000').map((x) => x.id);
-  read(uniq(stored), (id, text, why) => { if (text === null) unread.set(id, why); });
+  read(uniq(stored), (id, text, why) => { if (text === null) unread.set(id, why); else learn(text); });
   return entries.filter((e) => {
     const from = pathsOf(e).at(-1), name = from === e.path ? e.path : `${from} -> ${e.path}`, word = WORDS[e.status], kind = privacy(e)?.kind;
     const why = e.mode === '160000' ? 'a submodule: a repository of its own' : e.status === '?' ? 'not in git yet: read the file itself'
@@ -137,11 +147,24 @@ function aPush(o, [server, ...names]) { // the commits that outgoing.mjs --push 
   const all = byCommit(commits), files = uniq(all.flatMap(pathsOf)).length, secret = uniq(all.filter(privacy).map((e) => e.path)).length;
   const apart = refs.filter((x) => x.stops && x.was);
   for (const x of apart) say('gone apart', `${x.from}: ${plural(x.lost.length, 'commit')} only on ${server}, ${x.mine.length} only here`);
-  const same = refs.map((x) => `${x.from}${x.plain ? '' : `:${x.to}`}`);
-  say('before a push', ['node', 'outgoing.mjs', '--push', server, ...same].map(typed).join(' '), ['secrets, what stands where, and the command']);
-  for (const [name, id] of tags) for (const l of rows(mask(git(['cat-file', 'tag', id])))) say(`tag ${name}`, l); // goes out too
+  const same = refs.map((x) => `${x.byId ? x.id : x.from}${x.plain ? '' : `:${x.to}`}`);
+  say('before a push', shell(['node', 'outgoing.mjs', '--push', server, ...same]), ['secrets, what stands where, and the command']);
   const first = `${stop && `${stop}; `}${howMuch(commits, files, tags)} would go out${secret ? `; ${secret} private, named only` : ''}`;
-  return [first, stop ? 1 : 0, each(commits, all, o)];
+  return [first, stop ? 1 : 0, sent(commits, tags, all, o)];
+}
+function sent(commits, tags, all, o) {
+  for (const [name, id] of tags) for (const l of rows(mask(git(['cat-file', 'tag', id])))) say(`tag ${name}`, l); // goes out too
+  return each(commits, all, o);
+}
+let most = Infinity; const few = (text) => (text.length > most ? cannot('too long') : text); // look() hides no secrets in what is far too long to be shown: that would take as long as the check itself
+// For outgoing.mjs: the changes that it has checked, as this program prints them, while its whole answer has 80 lines and 6,000 characters at most: an app can cut
+// a longer one. Else the command that shows them. When git cannot show them, what the check found stands all the same.
+export function look(staged, { commits, tags, entries }, args) {
+  const was = facts.length, n = commits.length + entries.filter((e) => !privacy(e)).length; let text; most = 60000; // each of them has two lines or more: over 40 are not tried
+  try { if (n <= 40) text = staged ? answer({ staged, patch: true }, [])[2] : sent(commits, tags, entries, { patch: true }); } catch { /* as above */ }
+  const shown = (list) => mask(lined(uniq(list.map((f) => visible(line(f.label, f.subject, f.notes))))), false), own = shown(facts.splice(was)), all = shown(facts) + own + text;
+  if (text !== undefined && rows(all).length <= 80 && all.length <= 6000) return own + text;
+  say('read the changes with', shell(['node', 'changes.mjs', ...args, '--patch'])); return '';
 }
 function each(commits, all, o) { // the history keeps every message, and what a later commit takes out again
   const own = new Map(commits.map((id) => [id, []])); for (const e of all) own.get(e.commit).push(e);
@@ -149,7 +172,7 @@ function each(commits, all, o) { // the history keeps every message, and what a 
   if (o.after && !from) wrong(`${o.after} is none of these commits`);
   const how = ['--no-walk=unsorted', '--stdin', '--no-show-signature', '--no-color', '--no-patch', '--date=short-local',
     '--format=%an <%ae>%x00%cn <%ce>%x00%cd%x00%B%x00'];
-  const words = left.length ? git(['log', ...how], { input: lined(left) }).split('\0') : [];
+  const words = left.length ? few(git(['log', ...how], { input: lined(left) })).split('\0') : [];
   const long = (part) => n && !o.all && (o.patch ? (text + part).length > 20000 : rows(text + part).length > 90); // so much is shown at once
   for (const id of left) {
     const [author, sender, day, message] = words.slice(4 * n, 4 * n + 4).map((x) => x.trim()); // the committer goes out too
@@ -168,10 +191,12 @@ function each(commits, all, o) { // the history keeps every message, and what a 
 function patchOf([command, ...ends], entries, shown, tell) { // a file that became a folder would take the private files in it along
   const closed = entries.filter((e) => !shown.includes(e)).map((e) => e.path);
   const open = uniq(shown.flatMap(pathsOf)).filter((p) => !closed.some((c) => c.startsWith(`${p}/`)));
-  const ask = (how) => groups(open).map((paths) => git([command, ...how, ...ends, '--', ...paths])), patch = mask(ask(PATCH).join(''));
+  const ask = (how) => groups(open).map((paths) => git([command, ...how, ...ends, '--', ...paths])), text = mask(few(ask(PATCH).join('')));
+  if (!ends[1]) learn(ask([...PATCH, '-U999']).join('')); // the folder: git has not stored these files
+  const patch = [...cells].reduce((t, value) => t.replaceAll(value, '[hidden: password in a table]'), text.replace(RUN, (l) => (keyLines.has(l) ? '[hidden: private key]' : l))).replace(HIDDEN, visible);
   const named = new Set(ask(['-r', '-z', '-M', '--name-only', '--ignore-submodules=none']).flatMap(zs)); // git takes some names in another form
   for (const e of shown) if (open.includes(e.path) && !named.has(e.path)) tell('not in the patch', e.path, ['read the file itself'], e.path);
   return patch;
 }
 
-start(HELP, ['pr', 'push', 'between', 'staged', 'worktree', 'patch', 'each', 'after=', 'commit=', 'from='], answer);
+if (/changes\.mjs$/.test(process.argv[1])) start(HELP, ['pr', 'push', 'between', 'staged', 'worktree', 'patch', 'each', 'after=', 'commit=', 'from='], answer);

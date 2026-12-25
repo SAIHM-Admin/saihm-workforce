@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.0.1 (2026-12-25)
+
+To bring the skills you have to this version, run `npx -y skills update --source SAIHM-Admin/saihm-workforce` in the folder of your project, or with `-g` at the end if you added them for every project. It adds no new skill: the README shows how to add one.
+
+### New
+
+- **Your agent looks things up without being told.** Mention something from before ("the way we decided last week", "what Tom wanted"), and `saihm-find-past-work` finds it: by a word, a name or a time.
+- **Lessons turn up before the step where they help**, such as a push, a release or a migration. `saihm-what-worked` also gathers what your agents have already learned, and with one line in your instruction file it saves new lessons without asking you each time.
+- **A team learns together.** `saihm-team-playbook` brings together what the agents of all members have learned. Once a week, each member sees what would go to the team, and says yes to all of it at once.
+- **Your other agents join in.** The new skill `saihm-connect-my-agents` connects them one by one: your other AI apps and computers use the same memory; an agent that runs by itself or belongs to a colleague gets one of its own, and you share single memories with it.
+- **One memory in several places.** With the new skill `saihm-one-memory`, your agent knows on one computer what you decided, changed or began on another.
+- **A push check that runs by itself.** Switch it on once with `saihm-keep-secrets-out`, and a push in which it finds a secret is stopped before it leaves, even when your agent does not think of the skill: in Claude Code and Codex, or in one repository for every app and the terminal.
+
+An update renews the skills that you have. The two new ones come with this command:
+
+```
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-connect-my-agents saihm-one-memory -a claude-code codex -y
+```
+
+### Installing and updating
+
+- The install commands start with `npx -y`, so npx no longer asks whether it may download the installer.
+- The README shows how to update and how to remove a skill. It also says that a new skill is there for Cursor and Gemini CLI too, although the installer's screen names only Codex and Claude Code.
+- The line that makes your agent look for a fitting skill goes into `GEMINI.md` for Gemini CLI and into `AGENTS.md` for Cursor. The README, `saihm-get-started`, `saihm-configure` and `saihm-learn-from-corrections` now name the file of each tool, and `saihm-rules-check`, `saihm-lean-instructions` and `saihm-collect-tool-memories` read `GEMINI.md` too.
+- `saihm-get-started`: without a GitHub account, you start free with a Microsoft or Google account.
+- The small scripts that some skills bring need Node.js 24 or later, as SAIHM itself does. With an older one they check nothing.
+
+### Clearer answers
+
+- `saihm-keep-secrets-out` finds more: keys under many more names, such as `PAYMENT_KEY` or `mapKey`, and passwords that people choose themselves, in settings, code, commands, tables and the sentences of your notes. Made-up values from tests and manuals stop you less often.
+- It also reads larger files before a push: up to 50 MB, where it was 5.
+- The same skill also tells you when a secret that it found stands in the conversation, and that a real one should be changed.
+- `saihm-hostile-review` ends with the question whether to make the changes as long as anything is left to fix.
+- `saihm-erase-safely` puts its question for one memory in the singular, says "encryption key" where it means the key of a memory, and tells you in the words of `saihm-pass-work-on` which share has ended.
+- `saihm-status-report` takes several mail addresses for the work of one person.
+- Skills that bring no script for file versions note the commit right away, and no longer look for one.
+- The README names the setting with which Claude Code shows the descriptions of all these skills.
+- The line on how to add SAIHM memory comes at most once a session, and not where a step was stopped.
+- With SAIHM 0.17.0, your agent also looks at the free list of first lines when a search finds nothing, and an edit names the version that it starts from. SAIHM 0.16.0 works as before.
+
 ## 1.0.0 (2026-12-22)
 
 The first release of SAIHM Workforce: 68 skills in nine categories. SAIHM adds memory across sessions, tools and machines, and 50 of the skills also work before you add it. Six are new versions of the skills in `SAIHM-Admin/saihm-skills`, under the same names.
@@ -9,7 +49,7 @@ The first release of SAIHM Workforce: 68 skills in nine categories. SAIHM adds m
 To replace the versions you have, run this where you installed them: in the same project, or with `-g` at the end if you used it then. Otherwise the old ones stay, and your agent may go on using them.
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-assumption-audit saihm-configure saihm-decision-menus saihm-enterprise saihm-hostile-review saihm-terse -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-assumption-audit saihm-configure saihm-decision-menus saihm-enterprise saihm-hostile-review saihm-terse -a claude-code codex -y
 ```
 
 - `saihm-assumption-audit` also checks the claims in a document you name. It marks each claim verified, contradicted or unsourced, with a quote from the source, and proposes the exact new text for a mistake.

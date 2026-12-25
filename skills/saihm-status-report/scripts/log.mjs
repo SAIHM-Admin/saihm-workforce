@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: see LICENSE.txt of this skill
 // log.mjs: which commits landed on a branch in a period, what did merges bring, and what was written then but had not landed?
 // It asks every server first (git fetch); it changes no file and no branch.
-import { commitOf, fetchAll, git, lined, mask, peel, plural, remotes, rows, run, say, short, start, typed, wrong } from './git.mjs';
+import { commitOf, fetchAll, git, lined, mask, peel, plural, remotes, rows, run, say, shell, short, start, wrong } from './git.mjs';
 
 const HELP = `node log.mjs --since <YYYY-MM-DD> --until <YYYY-MM-DD> [<branch>]   what landed on the branch in these days, both included
   <branch>   the branch checked out here, if none is named; origin/main is the one on the server
-  --author <mail address>   only this person, as author or co-author; without it, the answer ends with all addresses
+  --author <mail address>[,<another>]   only this person, as author or co-author; without it, the answer ends with all addresses
   --zone <Area/City>   the days of that place, such as Europe/Berlin; if none is given, those of this computer
 The first line says "5 commits landed on main from 2026-08-10 to 2026-08-14; 2 more were written then, but had not landed".
 landed: with the day it landed. with it: what a merge brought. not landed then: on another branch, or landed after these days.
@@ -64,11 +64,11 @@ const helpers = (c) => [...c.text.matchAll(/^co-authored-by:([^<\n]*)<([^>\n]+)>
 const title = (c) => { const t = mask(c.text.split('\n')[0]); return `${short(c.id)} ${t.length > 120 ? `${t.slice(0, 117)}...` : t}`; };
 
 start(HELP, ['since=', 'until=', 'author=', 'zone='], (o, [branch, ...more]) => {
-  if (more.length) wrong('log.mjs takes one branch');
+  if (more.length) wrong('log.mjs takes one branch'); if (o.author?.split(',').some((x) => !x.trim())) wrong('--author has an empty place: give the mail address, several with a comma between them'); // git config user.email can be empty
   const known = (zone) => { try { return !/^[+-]/.test(zone) && Intl.DateTimeFormat('en', { timeZone: zone }); } catch { return false; } };
   if (o.zone && !known(o.zone)) wrong(`${o.zone} is no time zone such as Europe/Berlin`); // an offset would count for the words, not for the days
   if (o.zone) process.env.TZ = o.zone;
-  const from = day(o.since, 0), to = day(o.until, 1), who = o.author?.toLowerCase(), { failed, there } = fetchAll(), tip = commitOf(branch ?? 'HEAD');
+  const from = day(o.since, 0), to = day(o.until, 1), who = o.author?.toLowerCase().split(',').map((x) => x.trim()), { failed, there } = fetchAll(), tip = commitOf(branch ?? 'HEAD');
   const name = (...how) => run(['rev-parse', ...how, `${branch ?? 'HEAD'}@{upstream}`]), remote = name('--abbrev-ref'), up = remote.ok ? remote.out.trim() : '';
   const here = run(['rev-parse', '--symbolic-full-name', branch ?? 'HEAD']).out.trim(), [, kind, own1] = /^refs\/(heads|remotes)\/(.*)$/.exec(here) ?? [];
   const full = !kind ? '' : kind === 'remotes' ? own1 : up || `origin/${own1}`; // the branch as a server has it
@@ -78,7 +78,7 @@ start(HELP, ['since=', 'until=', 'author=', 'zone='], (o, [branch, ...more]) => 
   const before = end < 0 ? -1 : line.findIndex((c, i) => i >= end && !line.slice(i, i + 20).some(inside));
   const period = end < 0 ? [] : line.slice(end, before < 0 ? undefined : before).reverse(), own = new Set(line.map((c) => c.id));
   const all = new Map((end < 0 ? [] : commits(tip, ...(before < 0 ? [] : [`^${line[before].id}`]))).map((c) => [c.id, c]));
-  const mine = (c) => !who || [c.mail, ...helpers(c).map((h) => h.mail)].some((m) => m.toLowerCase() === who);
+  const mine = (c) => !who || [c.mail, ...helpers(c).map((h) => h.mail)].some((m) => who.includes(m.toLowerCase()));
   const undone = (c) => { const by = [...all.values()].find((x) => x.text.includes(`This reverts commit ${c.id}`)); return by && `undone by ${short(by.id)}`; };
   const people = new Map(), seen = new Set(); let landed = 0, open = 0, late = 0;
   const show = (label, c, when, ...notes) => {
@@ -121,11 +121,11 @@ start(HELP, ['since=', 'until=', 'author=', 'zone='], (o, [branch, ...more]) => 
   for (const f of failed) say('not asked', f, ['this list ends at the last fetch']);
   const zone = o.zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const rest = open ? `; ${open} more ${open === 1 ? 'was' : 'were'} written then, but had not landed`
-    : who && !landed ? '; no commit of these days has this address' : '';
+    : who && !landed ? `; no commit of these days has ${who[1] ? 'one of these addresses' : 'this address'}` : '';
   const gap = failed.length ? `; ${plural(failed.length, 'server')} could not be asked` : '';
   const stood = lined([tip, ...rows(run(['rev-list', '-g', here, '--']).out)].map((id) => `^${id}`)); // an earlier version that the server still has is not more
   const ahead = up && peel(up) ? rows(git(['rev-list', '--ignore-missing', peel(up), '--stdin'], { input: stood })).length : 0;
-  const behind = ahead ? `; ${up} has ${plural(ahead, 'commit')} more: ask again with ${typed(up)}` : '';
+  const behind = ahead ? `; ${up} has ${plural(ahead, 'commit')} more: ${shell('ask again with ', [up])}` : '';
   const where = `${branch ?? (here === 'HEAD' ? 'the commit checked out here (on no branch)'
     : 'the branch checked out here')} from ${o.since} to ${o.until} (${zone})`;
   return `${plural(landed, 'commit')}${who ? ` of ${o.author}` : ''} landed on ${where}${rest}${unsure ? '; days not sure' : ''}${gap}${behind}`;

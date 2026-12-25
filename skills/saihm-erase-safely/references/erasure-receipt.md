@@ -12,7 +12,7 @@ Could read them: [cell id: name, first 8 characters of the agent ID, from the lo
 [cell id], seq [n]: nothing erased, not finished or not confirmed: [SAIHM's answer].
 Erased: [n] of [n].
 An erased memory cannot be read again, not even from SAIHM's backups. This does not reach copies on other devices (they stay at least until SAIHM next searches there), backups of devices, the same text in other memories, files or chats, the AI vendor's logs, or what others have read.
-This is SAIHM's own report on destroying its key for each memory.
+This is SAIHM's own report on destroying each encryption key.
 ```
 
 - A memory counts as erased only after `complete: true` with a `destructionAnchor`. Copy the anchor exactly. Where a tool shows only text, `complete=true` counts, and an anchor that the text lacks is "not shown by this tool".

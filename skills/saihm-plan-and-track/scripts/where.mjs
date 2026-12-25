@@ -128,7 +128,7 @@ function byName(path, now, tips) { // the commit is not known: which branches ha
 }
 
 function open(want, work) { // -> the end of the first line: files of the work that are not in the folder as the branch has them
-  const paths = [...want, ...work.map((e) => e.path)], files = status().filter((f) => !paths.length || paths.some((p) => covers(p, f.path)));
+  const paths = [...want, ...work.map((e) => e.path)], files = status(true).filter((f) => !paths.length || paths.some((p) => covers(p, f.path)));
   for (const f of files) say('not committed', f.path, [WORDS[f.status]], f.path);
   const list = files.length > 3 ? plural(files.length, 'file') : files.map((f) => `${f.path} (${WORDS[f.status]})`).join(', ');
   return list && `; not committed: ${list}`;
@@ -148,8 +148,8 @@ function answer(o, [name, ...paths]) {
   const tips = [...branches(), ...stash.flatMap((id, i) => [id, third[i]].filter(Boolean).map((x) => [`stash@{${i}}`, x]))];
   if (commit) return end(`differs: ${n} of ${plural(work.length, 'file')} ${n === 1 ? 'is not as the commit left it' : 'are not as the commit left them'}${
     differs(commit, away, tips)}${failed ? `; ${plural(failed, 'server')} could not be asked` : ''}`);
-  const labels = contents(want.map((p) => `HEAD:${p}`)).map((now, i) => byName(want[i], now, tips)), servers = remotes().join(', ');
+  const labels = contents(want.map((p) => `HEAD:${p}`)).map((now, i) => byName(want[i], now, tips)), servers = remotes().filter((r) => !asked.failed.some((f) => f.startsWith(`${r}: `))).join(', ');
   if (failed && (!want.length || labels.includes('cannot tell'))) cannot(asked.failed.join('; '));
-  return end(`commit not found: this clone does not know it, ${servers ? `nor does ${servers}` : 'and no server is set up'}`);
+  return end(`commit not found: this clone does not know it${servers ? `, nor does ${servers}` : failed ? '' : ', and no server is set up'}${failed ? `; ${plural(failed, 'server')} could not be asked` : ''}`);
 }
 start(HELP, [], answer);

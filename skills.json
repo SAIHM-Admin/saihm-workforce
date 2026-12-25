@@ -1,42 +1,42 @@
 {
   "repository": "SAIHM-Admin/saihm-workforce",
-  "skill_count": 68,
+  "skill_count": 70,
   "shelves": [
     {
       "name": "Save tokens",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens saihm-trim-command-output saihm-subagent-brief saihm-map-the-codebase saihm-terse saihm-lean-instructions saihm-right-size-toolkit saihm-token-report -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens saihm-trim-command-output saihm-subagent-brief saihm-map-the-codebase saihm-terse saihm-lean-instructions saihm-right-size-toolkit saihm-token-report -a claude-code codex -y"
     },
     {
       "name": "Pick up where you left off",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-continue-anywhere saihm-find-past-work saihm-project-briefing saihm-work-journal saihm-shared-with-me saihm-prompt-library saihm-set-up-new-machine -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-continue-anywhere saihm-one-memory saihm-find-past-work saihm-project-briefing saihm-work-journal saihm-shared-with-me saihm-prompt-library saihm-set-up-new-machine -a claude-code codex -y"
     },
     {
       "name": "Research and learn",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-research-once saihm-digest-documents saihm-watch-a-topic saihm-customer-feedback-log -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-research-once saihm-digest-documents saihm-watch-a-topic saihm-customer-feedback-log -a claude-code codex -y"
     },
     {
       "name": "Check before you ship",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y"
     },
     {
       "name": "Explain your work",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-explain-the-change saihm-who-wrote-what saihm-status-report saihm-keep-docs-true saihm-fact-sheet saihm-my-writing-voice -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-explain-the-change saihm-who-wrote-what saihm-status-report saihm-keep-docs-true saihm-fact-sheet saihm-my-writing-voice -a claude-code codex -y"
     },
     {
       "name": "Decide and remember why",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log saihm-decision-menus saihm-ask-once saihm-what-worked saihm-learn-from-corrections saihm-weigh-options saihm-risk-watch saihm-meeting-decisions -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log saihm-decision-menus saihm-ask-once saihm-what-worked saihm-learn-from-corrections saihm-weigh-options saihm-risk-watch saihm-meeting-decisions -a claude-code codex -y"
     },
     {
       "name": "Build and fix",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-debug-trail saihm-plan-and-track saihm-architecture-health saihm-triage-with-history saihm-know-your-data saihm-keep-design-consistent saihm-shared-vocabulary saihm-test-first saihm-prototype-to-learn saihm-incident-timeline -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-debug-trail saihm-plan-and-track saihm-architecture-health saihm-triage-with-history saihm-know-your-data saihm-keep-design-consistent saihm-shared-vocabulary saihm-test-first saihm-prototype-to-learn saihm-incident-timeline -a claude-code codex -y"
     },
     {
       "name": "Work with clients and teams",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-clients-apart saihm-enterprise saihm-erase-safely saihm-erasure-receipt saihm-pass-work-on saihm-access-review saihm-client-file saihm-team-playbook saihm-agent-role-cards -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-clients-apart saihm-enterprise saihm-erase-safely saihm-erasure-receipt saihm-pass-work-on saihm-access-review saihm-client-file saihm-team-playbook saihm-agent-role-cards -a claude-code codex -y"
     },
     {
       "name": "Set up SAIHM",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-get-started saihm-configure saihm-collect-tool-memories saihm-memory-checkup saihm-build-agents-with-memory saihm-agent-mailbox saihm-export-memories -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-get-started saihm-connect-my-agents saihm-configure saihm-collect-tool-memories saihm-memory-checkup saihm-build-agents-with-memory saihm-agent-mailbox saihm-export-memories -a claude-code codex -y"
     }
   ],
   "skills": [
@@ -49,7 +49,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens -a claude-code codex -y",
       "start_here": true
     },
     {
@@ -61,7 +61,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-trim-command-output -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-trim-command-output -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -73,7 +73,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-subagent-brief -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-subagent-brief -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -85,7 +85,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-map-the-codebase -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-map-the-codebase -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -97,19 +97,19 @@
       "command_only": false,
       "license": "Apache-2.0",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-terse -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-terse -a claude-code codex -y",
       "start_here": false
     },
     {
       "name": "saihm-lean-instructions",
-      "description": "Trims CLAUDE.md, AGENTS.md and other instruction files: removes repeats and stale lines, moves detailed workflows into skills or linked files, and lists every line moved or cut, editing only on a yes. Use when instruction files grow long or rules buried in a long file get ignored. For rule checks, see saihm-rules-check.",
+      "description": "Trims CLAUDE.md, AGENTS.md, GEMINI.md and other instruction files: removes repeats and stale lines, moves detailed workflows into skills or linked files, and lists every line moved or cut, editing only on a yes. Use when instruction files grow long or rules buried in a long file get ignored. For rule checks, see saihm-rules-check.",
       "shelf": "Save tokens",
       "saihm": "none",
       "shm": false,
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-lean-instructions -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-lean-instructions -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -121,7 +121,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-right-size-toolkit -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-right-size-toolkit -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -133,7 +133,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-token-report -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-token-report -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -145,19 +145,31 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-continue-anywhere -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-continue-anywhere -a claude-code codex -y",
       "start_here": true
     },
     {
+      "name": "saihm-one-memory",
+      "description": "Makes one agent out of the user's agent in several places: each computer or app looks, before it answers and before a step that cannot be undone, what was decided, changed or begun in the others. Use when the user works with the same agent on more than one computer or in more than one app and does not want to repeat themselves.",
+      "shelf": "Pick up where you left off",
+      "saihm": "needed",
+      "shm": false,
+      "command_only": true,
+      "license": "BUSL-1.1",
+      "license_grant": "saihm-account",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-one-memory -a claude-code codex -y",
+      "start_here": false
+    },
+    {
       "name": "saihm-find-past-work",
-      "description": "Finds earlier findings and decisions across tools and machines before work is repeated: a word search in SAIHM memory, then the user's Markdown notes and the project's history. Use when the user solved something before but can't say where, asks to search their notes, or before repeating earlier effort. To resume a checkpoint, use saihm-continue-anywhere.",
+      "description": "Finds earlier findings, decisions and talks in SAIHM memory, the user's notes and the project's history. Use when the user mentions something you can't see in this conversation (\"as we decided\", \"last week's plan\", a name), solved something before but can't say where, asks to search their notes, or before repeating earlier effort. To resume a checkpoint, use saihm-continue-anywhere.",
       "shelf": "Pick up where you left off",
       "saihm": "needed",
       "shm": true,
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-find-past-work -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-find-past-work -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -169,7 +181,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-project-briefing -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-project-briefing -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -181,7 +193,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-work-journal -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-work-journal -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -193,7 +205,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-shared-with-me -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-shared-with-me -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -205,7 +217,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-prompt-library -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-prompt-library -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -217,7 +229,7 @@
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-set-up-new-machine -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-set-up-new-machine -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -229,7 +241,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-research-once -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-research-once -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -241,7 +253,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-digest-documents -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-digest-documents -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -253,7 +265,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-watch-a-topic -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-watch-a-topic -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -265,19 +277,19 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-customer-feedback-log -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-customer-feedback-log -a claude-code codex -y",
       "start_here": false
     },
     {
       "name": "saihm-rules-check",
-      "description": "Checks finished work against the rules the agent was given (AGENTS.md, CLAUDE.md, project conventions, saved preferences) and lists each missed rule with its file and line before the work is accepted. Use when finishing a task, before a commit or pull request, or when an agent ignores instructions. For a bug review, use saihm-hostile-review.",
+      "description": "Checks finished work against the rules the agent was given (CLAUDE.md, AGENTS.md, GEMINI.md, project conventions, saved preferences) and lists each missed rule with its file and line before the work is accepted. Use when finishing a task, before a commit or pull request, or when an agent ignores instructions. For a bug review, use saihm-hostile-review.",
       "shelf": "Check before you ship",
       "saihm": "optional",
       "shm": false,
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check -a claude-code codex -y",
       "start_here": true
     },
     {
@@ -289,7 +301,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-review-memory -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-review-memory -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -301,7 +313,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-prove-it-works -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-prove-it-works -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -313,7 +325,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-secrets-out -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-secrets-out -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -325,7 +337,7 @@
       "command_only": false,
       "license": "Apache-2.0",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-hostile-review -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-hostile-review -a claude-code codex -y",
       "start_here": true
     },
     {
@@ -337,7 +349,7 @@
       "command_only": false,
       "license": "Apache-2.0",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-assumption-audit -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-assumption-audit -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -349,7 +361,7 @@
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-cross-agent-review -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-cross-agent-review -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -361,7 +373,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-vet-dependencies -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-vet-dependencies -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -373,7 +385,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-threat-model -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-threat-model -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -385,7 +397,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-explain-the-change -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-explain-the-change -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -397,7 +409,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-who-wrote-what -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-who-wrote-what -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -409,7 +421,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-status-report -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-status-report -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -421,7 +433,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-docs-true -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-docs-true -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -433,7 +445,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-fact-sheet -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-fact-sheet -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -445,7 +457,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-my-writing-voice -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-my-writing-voice -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -457,7 +469,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log -a claude-code codex -y",
       "start_here": true
     },
     {
@@ -469,7 +481,7 @@
       "command_only": false,
       "license": "Apache-2.0",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-menus -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-menus -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -481,19 +493,19 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-ask-once -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-ask-once -a claude-code codex -y",
       "start_here": false
     },
     {
       "name": "saihm-what-worked",
-      "description": "Captures what worked, what failed and why at the end of a task, and brings up the relevant lessons when similar work starts, in any tool. Use when a task or incident ends, or before work similar to something done before.",
+      "description": "Keeps what worked, what failed and why, looks it up before the step where it helps, and gathers the lessons that the user's agents have learned. Use when a task or an incident ends, before a push, a release, a migration, a long test run or a brief for another agent, or when agents should learn from each other.",
       "shelf": "Decide and remember why",
       "saihm": "optional",
       "shm": false,
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-what-worked -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-what-worked -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -505,7 +517,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-learn-from-corrections -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-learn-from-corrections -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -517,7 +529,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-weigh-options -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-weigh-options -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -529,7 +541,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-risk-watch -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-risk-watch -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -541,7 +553,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-meeting-decisions -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-meeting-decisions -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -553,7 +565,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-debug-trail -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-debug-trail -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -565,7 +577,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-plan-and-track -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-plan-and-track -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -577,7 +589,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-architecture-health -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-architecture-health -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -589,7 +601,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-triage-with-history -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-triage-with-history -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -601,7 +613,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-know-your-data -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-know-your-data -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -613,7 +625,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-design-consistent -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-design-consistent -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -625,7 +637,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-shared-vocabulary -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-shared-vocabulary -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -637,7 +649,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-test-first -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-test-first -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -649,7 +661,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-prototype-to-learn -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-prototype-to-learn -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -661,7 +673,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-incident-timeline -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-incident-timeline -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -673,7 +685,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-clients-apart -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-clients-apart -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -685,7 +697,7 @@
       "command_only": false,
       "license": "Apache-2.0",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-enterprise -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-enterprise -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -697,7 +709,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-erase-safely -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-erase-safely -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -709,7 +721,7 @@
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-erasure-receipt -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-erasure-receipt -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -721,7 +733,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-pass-work-on -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-pass-work-on -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -733,7 +745,7 @@
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-access-review -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-access-review -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -745,19 +757,19 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-client-file -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-client-file -a claude-code codex -y",
       "start_here": false
     },
     {
       "name": "saihm-team-playbook",
-      "description": "Keeps a team's conventions, decisions to follow and hard-won lessons in one playbook, shared read-only with each member's agent with an expiry, renewed and revoked by its owner, and sets up members' agents to read it. Use when a team wants every member's agent to follow the same practices, or when someone joins or leaves the team.",
+      "description": "Keeps a team's conventions, decisions to follow and lessons, shared read-only with each member's agent with an expiry, and gathers what these agents have learned. Use when a team's agents should follow the same practices and learn from each other, or when someone joins or leaves.",
       "shelf": "Work with clients and teams",
       "saihm": "optional",
       "shm": false,
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-team-playbook -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-team-playbook -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -769,7 +781,7 @@
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-agent-role-cards -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-agent-role-cards -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -781,7 +793,19 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-get-started -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-get-started -a claude-code codex -y",
+      "start_here": false
+    },
+    {
+      "name": "saihm-connect-my-agents",
+      "description": "Brings the user's other AI agents onto their SAIHM memory, one by one: other AI apps on this computer, other computers, agents that run by themselves, and colleagues' agents. Writes each a short brief and checks that it reads the right memory. Use when several agents, a swarm or a fleet should share what they know.",
+      "shelf": "Set up SAIHM",
+      "saihm": "needed",
+      "shm": false,
+      "command_only": true,
+      "license": "BUSL-1.1",
+      "license_grant": "saihm-account",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-connect-my-agents -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -793,19 +817,19 @@
       "command_only": false,
       "license": "Apache-2.0",
       "license_grant": "anyone",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-configure -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-configure -a claude-code codex -y",
       "start_here": false
     },
     {
       "name": "saihm-collect-tool-memories",
-      "description": "Gathers what the user's tools already remember (Claude Code memory files, Codex memories, Cursor rules, an exported ChatGPT memory, notes) and, with approval, saves the useful items as labeled SAIHM memories that work in every tool. Use when moving into SAIHM from another tool, switching tools, or when a tool's memory feature changes or disappears.",
+      "description": "Gathers what the user's tools already remember (Claude Code memory files, Codex memories, Cursor rules, an exported ChatGPT memory, notes) and, with approval, saves the useful items as labeled SAIHM memories for every tool that runs SAIHM. Use when moving into SAIHM from another tool, switching tools, or when a tool's memory feature changes or disappears.",
       "shelf": "Set up SAIHM",
       "saihm": "needed",
       "shm": false,
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-collect-tool-memories -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-collect-tool-memories -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -817,7 +841,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-memory-checkup -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-memory-checkup -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -829,7 +853,7 @@
       "command_only": false,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-build-agents-with-memory -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-build-agents-with-memory -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -841,7 +865,7 @@
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-agent-mailbox -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-agent-mailbox -a claude-code codex -y",
       "start_here": false
     },
     {
@@ -853,7 +877,7 @@
       "command_only": true,
       "license": "BUSL-1.1",
       "license_grant": "saihm-account",
-      "install": "npx skills add SAIHM-Admin/saihm-workforce --skill saihm-export-memories -a claude-code codex -y",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-export-memories -a claude-code codex -y",
       "start_here": false
     }
   ]

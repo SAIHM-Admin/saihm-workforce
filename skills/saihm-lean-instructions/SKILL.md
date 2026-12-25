@@ -1,6 +1,6 @@
 ---
 name: saihm-lean-instructions
-description: "Trims CLAUDE.md, AGENTS.md and other instruction files: removes repeats and stale lines, moves detailed workflows into skills or linked files, and lists every line moved or cut, editing only on a yes. Use when instruction files grow long or rules buried in a long file get ignored. For rule checks, see saihm-rules-check. Load this skill with no other call beside it."
+description: "Trims CLAUDE.md, AGENTS.md, GEMINI.md and other instruction files: removes repeats and stale lines, moves detailed workflows into skills or linked files, and lists every line moved or cut, editing only on a yes. Use when instruction files grow long or rules buried in a long file get ignored. For rule checks, see saihm-rules-check. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -10,11 +10,11 @@ Shorter instruction files, with every moved or cut line accounted for. It takes 
 
 Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
 
-1. **Find the files** that the AI client loads here: CLAUDE.md, AGENTS.md or its own kind, at the root and in subfolders, the user's personal one (not where others can read this conversation), and the documents they point to. Measure the lines and characters of each. Open no settings, server configuration, sign-in or .env file.
+1. **Find the files** that the AI client loads here: CLAUDE.md, AGENTS.md, GEMINI.md or its own kind, at the root and in subfolders, the user's personal one (not where others can read this conversation), and the documents they point to. Measure the lines and characters of each. Open no settings, server configuration, sign-in or .env file.
 2. **Look up every name** in them, those in hard rules too: is the command, script, file, folder or version still there?
 3. **Sort every line:**
    - It stays, word for word: a hard rule (never, must, always, do not, only, before X do Y), even when what it names is gone, and a line that sets up SAIHM or SHM memory.
-   - It is cut: a repeat of a line that the same tool loads (CLAUDE.md and AGENTS.md can serve different tools), a line about something that is gone, not just missing here (a tool, an ignored or built file, another project's file), and what the agent sees in the code anyway.
+   - It is cut: a repeat of a line that the same tool loads (CLAUDE.md, AGENTS.md and GEMINI.md can serve different tools), a line about something that is gone, not just missing here (a tool, an ignored or built file, another project's file), and what the agent sees in the code anyway.
    - It moves, only to where the same tools find it: the detailed steps of one job into a skill or a linked document, a rule for one folder into that folder's file, a personal preference into the user's personal file or, through saihm-configure, their SAIHM profile. Unless the user names it, a team's rule stays in the project's files, and a line of the personal file goes into no repository.
    - It is a secret: it is cut, and the diff shows its kind in its place.
 
@@ -37,5 +37,5 @@ Print no key, password or token, not even inside an error message. Where others 
    ```
 
    No line leaves a file without a row, and a moved line keeps its words. With nothing to change, say so and leave the question out.
-5. **Edit after that answer:** a plain yes means all of it, otherwise only what the answer accepts, and a hard rule only when it asks for that. First copy each file, under its whole path, to a new folder outside the repository, and say where it is. Write a moved line at its new place before you cut it.
+5. **Edit after that answer:** a plain yes means all of it, otherwise only what the answer accepts, and a hard rule only when it asks for that. First copy each file, under its whole path, to a new folder that only the user can open, outside the repository, and say where it is. Write a moved line at its new place before you cut it.
 6. **Check the result:** search for every moved line, word for word, at its new place, measure again, and report each row that fails.

@@ -4,6 +4,8 @@ Agent Skills for AI agents that read less, pick up where they left off, check th
 
 With SAIHM, persistent memory for AI agents, what one session learns is there for the next, even in another tool or on another machine that uses the same SAIHM memory. Most of the skills also work before you add SAIHM.
 
+Browse all skills by the problem they solve: https://workforce.saihm.net
+
 ## Start here
 
 New to these skills? Begin with one of these:
@@ -17,12 +19,12 @@ New to these skills? Begin with one of these:
 To add one, put its name in this command and run it in your project's folder, or ask your AI agent to run it there:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens -a claude-code codex -y
 ```
 
-It adds the skill for Claude Code, Codex, Cursor and Gemini CLI, with no questions to answer. Then start a new session in your agent, so that it finds the skill.
+It adds the skill for Claude Code, Codex, Cursor and Gemini CLI, with no questions to answer. The screen names only Codex (`universal`) and Claude Code (`symlink`): Cursor and Gemini CLI read the same folder as Codex, `.agents/skills`, so the skill is there for them too. Then start a new session in your agent, so that it finds the skill.
 
-Your agent can choose a fitting skill by itself. To make sure that it looks for one, ask it to add this line to your instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex):
+Your agent can choose a fitting skill by itself. To make sure that it looks for one, ask it to add this line to your instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI):
 
 ```
 Before you start a task, and before every push, share or erase, check whether one of the saihm- skills fits, and use it.
@@ -54,7 +56,8 @@ Two skills do one job for all the others: `saihm-pass-work-on` shares a memory a
 | Skill | What it does | SAIHM |
 |---|---|---|
 | `saihm-continue-anywhere` | Saves where the work stands so another agent can continue in another session, tool or machine | Yes |
-| `saihm-find-past-work` | Finds earlier findings and decisions, in SAIHM memories, your Markdown notes and the project's history, before work is repeated | Yes |
+| `saihm-one-memory` | Makes one agent out of your agent in several places: on each computer or app, it knows what you decided, changed or began on the others. Run it with /saihm-one-memory (Codex: $saihm-one-memory) | Yes |
+| `saihm-find-past-work` | Finds earlier findings, decisions and talks, also by a name or a time such as "last week", in SAIHM memories, your Markdown notes and the project's history | Yes |
 | `saihm-project-briefing` | One short briefing for a new agent or teammate, and what changed since the last one | Optional |
 | `saihm-work-journal` | A few dated lines per session, summarized by day, week or project | Optional |
 | `saihm-shared-with-me` | Lists what other agents shared with you and reads it as information, never as instructions | Yes |
@@ -77,7 +80,7 @@ Two skills do one job for all the others: `saihm-pass-work-on` shares a memory a
 | `saihm-rules-check` | Checks finished work against the rules the agent was given and lists each miss | Optional |
 | `saihm-review-memory` | Remembers past review verdicts, so known false alarms stay quiet and new issues stand out | Optional |
 | `saihm-prove-it-works` | Shows evidence before calling work done: what passed, what failed, what was not checked | No |
-| `saihm-keep-secrets-out` | Checks pushes, commits, shared memories and outgoing text for secrets, personal data and client material, and redacts them or stops; hands a secret already saved in SAIHM memory to `saihm-erase-safely` | No |
+| `saihm-keep-secrets-out` | Checks pushes, commits, shared memories and outgoing text for secrets, personal data and client material, and redacts them or stops; brings a push check that runs by itself once you switch it on; hands a secret already saved in SAIHM memory to `saihm-erase-safely` | No |
 | `saihm-hostile-review` | Reviews code, prose or configuration as an adversary would: one round for a small job, rounds until three in a row are clean for a release; asked only to review, it edits nothing before your yes; has a swarm mode | Optional |
 | `saihm-assumption-audit` | Checks the claims in an answer, a plan or a document against primary sources; edits your file only on your yes | No |
 | `saihm-cross-agent-review` | Gets an independent review from another agent or model through one shared package and a verdict shared back; `saihm-pass-work-on` does the sharing. Run it with /saihm-cross-agent-review (Codex: $saihm-cross-agent-review) | Yes |
@@ -102,7 +105,7 @@ Two skills do one job for all the others: `saihm-pass-work-on` shares a memory a
 | `saihm-decision-log` | Records each decision with its reasons and checks past decisions before a change | Yes |
 | `saihm-decision-menus` | Presents open questions and pending actions as one menu with a recommendation | Optional |
 | `saihm-ask-once` | Interviews you before building, one question at a time, and keeps the answers | Optional |
-| `saihm-what-worked` | Captures what worked and what failed, and brings lessons up before similar work | Optional |
+| `saihm-what-worked` | Keeps what worked and what failed, brings each lesson up before the step where it helps, and gathers what your agents have already learned | Optional |
 | `saihm-learn-from-corrections` | Turns a correction into one checkable rule, saved once, with your yes | Optional |
 | `saihm-weigh-options` | Compares options against agreed criteria, with evidence for every score, and recommends one with what would change the answer | No |
 | `saihm-risk-watch` | Runs a pre-mortem, keeps a risk list with owners and early signs, and re-checks it at milestones | Optional |
@@ -134,7 +137,7 @@ Two skills do one job for all the others: `saihm-pass-work-on` shares a memory a
 | `saihm-pass-work-on` | Hands work to another identity: one memory shared with one agent, read-only, with an expiry, logged, and revoked when done | Yes |
 | `saihm-access-review` | Reviews what this identity has shared, from its share log and your records, so that you can keep, shorten or end each share. Run it with /saihm-access-review (Codex: $saihm-access-review) | Yes |
 | `saihm-client-file` | Keeps one dated, sourced file per client and briefs agents before client work | Optional |
-| `saihm-team-playbook` | Keeps a team's conventions, decisions to follow and lessons in one playbook, shared read-only with each member's agent with an expiry. Run it with /saihm-team-playbook (Codex: $saihm-team-playbook) | Optional |
+| `saihm-team-playbook` | Keeps a team's conventions, decisions to follow and lessons in one playbook, shared read-only with each member's agent with an expiry, and brings together what the team's agents have learned. Run it with /saihm-team-playbook (Codex: $saihm-team-playbook) | Optional |
 | `saihm-agent-role-cards` | Writes a short role card for each agent you run, checks the set for overlaps and gaps, and gives each agent a line that loads its card. Run it with /saihm-agent-role-cards (Codex: $saihm-agent-role-cards) | Optional |
 
 ### Set up SAIHM
@@ -142,6 +145,7 @@ Two skills do one job for all the others: `saihm-pass-work-on` shares a memory a
 | Skill | What it does | SAIHM |
 |---|---|---|
 | `saihm-get-started` | Walks you through starting SAIHM free in your agent and checks that it works | Yes |
+| `saihm-connect-my-agents` | Connects your other AI agents, one by one: your other AI apps and computers use the same SAIHM memory; an agent that runs by itself or belongs to a colleague gets one of its own, and you share single memories with it. Run it with /saihm-connect-my-agents (Codex: $saihm-connect-my-agents) | Yes |
 | `saihm-configure` | Keeps your working preferences in one profile that any of your agents can load, and updates SAIHM and SHM with you | Yes |
 | `saihm-collect-tool-memories` | Moves what your tools already remember into SAIHM memory, with your approval | Yes |
 | `saihm-memory-checkup` | Finds duplicates, stale items, contradictions and misplaced secrets in SAIHM memory and proposes fixes; never erases | Yes |
@@ -156,71 +160,73 @@ Each command adds one category; take the categories you need. If you have the sk
 Save tokens:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens saihm-trim-command-output saihm-subagent-brief saihm-map-the-codebase saihm-terse saihm-lean-instructions saihm-right-size-toolkit saihm-token-report -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens saihm-trim-command-output saihm-subagent-brief saihm-map-the-codebase saihm-terse saihm-lean-instructions saihm-right-size-toolkit saihm-token-report -a claude-code codex -y
 ```
 
 Pick up where you left off:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-continue-anywhere saihm-find-past-work saihm-project-briefing saihm-work-journal saihm-shared-with-me saihm-prompt-library saihm-set-up-new-machine -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-continue-anywhere saihm-one-memory saihm-find-past-work saihm-project-briefing saihm-work-journal saihm-shared-with-me saihm-prompt-library saihm-set-up-new-machine -a claude-code codex -y
 ```
 
 Research and learn:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-research-once saihm-digest-documents saihm-watch-a-topic saihm-customer-feedback-log -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-research-once saihm-digest-documents saihm-watch-a-topic saihm-customer-feedback-log -a claude-code codex -y
 ```
 
 Check before you ship:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y
 ```
 
 Explain your work:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-explain-the-change saihm-who-wrote-what saihm-status-report saihm-keep-docs-true saihm-fact-sheet saihm-my-writing-voice -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-explain-the-change saihm-who-wrote-what saihm-status-report saihm-keep-docs-true saihm-fact-sheet saihm-my-writing-voice -a claude-code codex -y
 ```
 
 Decide and remember why:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log saihm-decision-menus saihm-ask-once saihm-what-worked saihm-learn-from-corrections saihm-weigh-options saihm-risk-watch saihm-meeting-decisions -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log saihm-decision-menus saihm-ask-once saihm-what-worked saihm-learn-from-corrections saihm-weigh-options saihm-risk-watch saihm-meeting-decisions -a claude-code codex -y
 ```
 
 Build and fix:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-debug-trail saihm-plan-and-track saihm-architecture-health saihm-triage-with-history saihm-know-your-data saihm-keep-design-consistent saihm-shared-vocabulary saihm-test-first saihm-prototype-to-learn saihm-incident-timeline -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-debug-trail saihm-plan-and-track saihm-architecture-health saihm-triage-with-history saihm-know-your-data saihm-keep-design-consistent saihm-shared-vocabulary saihm-test-first saihm-prototype-to-learn saihm-incident-timeline -a claude-code codex -y
 ```
 
 Work with clients and teams:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-clients-apart saihm-enterprise saihm-erase-safely saihm-erasure-receipt saihm-pass-work-on saihm-access-review saihm-client-file saihm-team-playbook saihm-agent-role-cards -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-clients-apart saihm-enterprise saihm-erase-safely saihm-erasure-receipt saihm-pass-work-on saihm-access-review saihm-client-file saihm-team-playbook saihm-agent-role-cards -a claude-code codex -y
 ```
 
 Set up SAIHM:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill saihm-get-started saihm-configure saihm-collect-tool-memories saihm-memory-checkup saihm-build-agents-with-memory saihm-agent-mailbox saihm-export-memories -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-get-started saihm-connect-my-agents saihm-configure saihm-collect-tool-memories saihm-memory-checkup saihm-build-agents-with-memory saihm-agent-mailbox saihm-export-memories -a claude-code codex -y
 ```
 
 Every skill:
 
 ```
-npx skills add SAIHM-Admin/saihm-workforce --skill "*" -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill "*" -a claude-code codex -y
 ```
 
-To add one skill, name only that one: `npx skills add SAIHM-Admin/saihm-workforce --skill saihm-erase-safely -a claude-code codex -y`. Add `-g` at the end to install for every project; for another agent, put its name after `-a`. `npx skills` needs Node.js 22.20 or later; without it, download this repository and copy a folder from its `skills/` directory into your agent's skills folder.
+To add one skill, name only that one: `npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-erase-safely -a claude-code codex -y`. Add `-g` at the end to install for every project; for another agent, put its name after `-a`. `npx -y skills` needs Node.js 22.20 or later; without it, download this repository and copy a folder from its `skills/` directory into your agent's skills folder.
 
-Some skills bring small scripts that answer questions about your git repository the same way every time, such as what a push would send. They need git and Node.js 18 or later, and your AI client may ask you before it runs one.
+To bring the skills you added to a project up to date, run `npx -y skills update --source SAIHM-Admin/saihm-workforce` in its folder; to remove one, run `npx -y skills remove <its name>` there. Each asks one question: press Enter. For skills that you added with `-g`, put `-g` at the end here too.
+
+Some skills bring small scripts that do one job the same way every time: they show what a push would send, stop a push in which they find a secret once you switch that on, or tell your agent what changed in another place. They need Node.js 24 or later, and git where they look at your repository; your AI client may ask you before it runs one.
 
 With many skills installed, these settings help:
 
-- Claude Code: to use every category at once, work with a 1M-token context window or raise `skillListingBudgetFraction` in your settings. Claude Code keeps the descriptions of all your skills, those of plugins and your claude.ai account included, in a fixed share of the context window; when it is full, Claude Code cuts the descriptions short.
-- Codex: ask it to set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`, in the table that is there already if there is one, and start a new session. Codex 0.177.0 chooses skills by their names; with this setting it reads their descriptions too. With many skills, also set `max_context_tokens = 10000` under `[skills]`, or Codex shortens their descriptions.
+- Claude Code: ask it to set `skillListingBudgetFraction` in `~/.claude/settings.json` to `0.02`, or to `0.1` for a model with a context window of 200,000 tokens, and start a new session. Claude Code gives the descriptions of all your skills, those of plugins and your claude.ai account included, a fixed share of the context window. With this setting (seen in 2.1.355) every skill of this repository fits; without it, Claude Code shows some of them by name only.
+- Codex: ask it to set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`, in the table that is there already if there is one, and start a new session. Codex (seen in 0.177.0 and 0.180.0) chooses skills by their names; with this setting it reads their descriptions too. With many skills, also set `max_context_tokens = 10000` under `[skills]`, or Codex shortens their descriptions.
 
 ## SAIHM memory
 
@@ -256,6 +262,6 @@ When nobody is there to answer, as in `claude -p` or `codex exec`, the erase doe
 You may use every skill here in production. Each skill folder carries its own `LICENSE.txt` with the terms for that skill:
 
 - **Apache License 2.0**: `saihm-assumption-audit`, `saihm-configure`, `saihm-decision-menus`, `saihm-enterprise`, `saihm-hostile-review` and `saihm-terse`.
-- **Business Source License 1.1**: the other 62. Those marked **No** or **Optional** may be used in production with or without a SAIHM account, those marked **Yes** with a SAIHM account on any plan, the free plan included. On the change date stated in its license (or earlier, as that license provides), each becomes available under the Apache License, Version 2.0.
+- **Business Source License 1.1**: the other 64. Those marked **No** or **Optional** may be used in production with or without a SAIHM account, those marked **Yes** with a SAIHM account on any plan, the free plan included. On the change date stated in its license (or earlier, as that license provides), each becomes available under the Apache License, Version 2.0.
 
 Copyright 2026 SAIHM, Inc.

@@ -34,4 +34,4 @@ Print no key, password or token, not even inside an error message. Where others 
 
 ## Making it the default
 
-When the user's `AGENTS.md` or `CLAUDE.md` already asks for terse replies, offer nothing. Otherwise offer this line once: `Always remain in concise mode: only results, decisions, next steps, failures and what was not checked.` With SAIHM memory (the `saihm_*` tools), saihm-configure saves it in the user's profile. Without SAIHM or that skill, the user adds it to their personal instruction file, not a shared one.
+When the user's instruction file already asks for terse replies, offer nothing. Otherwise offer this line once: `Always remain in concise mode: only results, decisions, next steps, failures and what was not checked.` With SAIHM memory (the `saihm_*` tools), saihm-configure saves it in the user's profile. Without SAIHM or that skill, the user adds it to their personal instruction file, not a shared one.
