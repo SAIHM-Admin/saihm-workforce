@@ -1,6 +1,6 @@
 ---
 name: saihm-learn-from-corrections
-description: "Notices when the user corrects the agent's work, fixes it, turns a lasting correction into one checkable rule, checks for an existing rule, and saves it on a yes to the project's instruction file or, for every tool, through saihm-configure. Use when the user says no, that's wrong, or I told you before. For a new preference, see saihm-configure. Load this skill with no other call beside it."
+description: "Turns a correction into one checkable rule and, on a yes, saves it for the project or for every tool, not only in this app's own memory. Use when the user corrects the agent: \"no\", \"that is wrong\", \"stop doing that\", \"I told you before\", \"don't make that mistake again\". A new preference: saihm-configure. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -18,7 +18,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 
    If a saved rule says something else, show both, ask which one holds, and where, and let it replace the other. A rule for every project stays when the new one is for this project only, and a rule of the user's team or organization always: say that it stands against the correction.
 4. **Write one line that can be checked,** and ask where it holds:
-   - In this project: the project's instruction file that this session loaded, or where it loaded none, a new one (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI). When there is one for another tool, ask whether the line goes there too. When git tracks the file, say that the team's agents then follow the rule too.
+   - In this project: the project's instruction file that this session loaded, or where it loaded none, a new one (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI). When there is one for another tool, ask whether the line goes there too. When git tracks the file, say that the team's agents then follow the rule too. Say as well who does not know it yet: an app that reads another file, a session that is open already, and another computer until the change is committed and pulled there.
    - In every project: the user's SAIHM profile. Without SAIHM, the user's personal instruction file in each tool.
 
    A correction of a screen's design goes to saihm-keep-design-consistent, one of how the user's texts sound to saihm-my-writing-voice, where they are installed.

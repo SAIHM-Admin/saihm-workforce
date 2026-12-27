@@ -1,6 +1,6 @@
 ---
 name: saihm-test-first
-description: "Builds a feature or fix test-first in small steps (a failing test for the next behavior, the least code that passes it, then a tidy-up) and adds regression tests for bugs fixed before in the same area. Use when the user asks for tests first or TDD, or wants a known bug fixed with a regression test. For an unknown cause, use saihm-debug-trail. Load this skill with no other call beside it: it says what to call first."
+description: "Writes a failing test, the least code that passes it, then tidies up. Use when the user wants the test before the code, small tested steps, TDD, or a known bug fixed so that it stays fixed. Unknown cause: saihm-debug-trail. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-triage-with-history
-description: "Sorts incoming bug reports, issues and support questions: finds duplicates and known answers from saved resolutions, even ones from another repository or tool, asks for missing details, labels severity and routes each one. Use when triaging an issue queue, answering a support question, or deciding what to fix first. Load this skill with no other call beside it: it says what to call first."
+description: "Sorts tickets, issues, bug reports and support mails: duplicates and known answers first, then what is missing, then the order. Use when they pile up and need sorting or an answer. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

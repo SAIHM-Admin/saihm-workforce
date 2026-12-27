@@ -1,6 +1,6 @@
 ---
 name: saihm-work-journal
-description: "Keeps a short dated journal of what was done, decided and learned in each session, in any tool, and turns it into summaries by day, week or project. Use when a work session ends or a day starts, or when the user asks what they did on a project. To resume one piece of work, see saihm-continue-anywhere. Load this skill with no other call beside it: it says what to call first."
+description: "Keeps a few dated lines for each session in any tool, and sums them up by day, week or project. Use when a work day starts or ends, or the user asks what they did today, this week or for a client. To resume work: saihm-continue-anywhere. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

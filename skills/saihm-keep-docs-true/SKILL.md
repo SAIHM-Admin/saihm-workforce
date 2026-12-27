@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-docs-true
-description: "Finds docs that no longer match the code (READMEs, guides, examples, comments, API docs), checks each command, flag and example against it, and proposes exact fixes. Use when asked to check the docs or a README, after a behavior, flag, API or config key changed, or when a page is reported wrong. Not for release notes (saihm-explain-the-change). Load this skill with no other call beside it: it says what to call first."
+description: "Checks a README, guide or help page line by line against the code and proposes exact fixes. Use when the user asks whether one is still right, instructions did not work, or a command, flag, setting or API changed. Release notes: saihm-explain-the-change. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

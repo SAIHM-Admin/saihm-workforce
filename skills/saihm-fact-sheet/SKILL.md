@@ -1,6 +1,6 @@
 ---
 name: saihm-fact-sheet
-description: "Keeps a dated sheet of approved facts (names, numbers, prices, claims, each with its source and review date) and checks drafts against it, flagging claims that differ, are out of date or have no source. Use when writing or reviewing web copy, posts, proposals or docs that state facts. To check the agent's own claims, use saihm-assumption-audit. Load this skill with no other call beside it: it says what to call first."
+description: "Keeps one sheet of approved facts with source and date, and checks drafts against it. Use when a text for others states numbers, prices or claims, or the user asks which figure is the right one to use. The agent's own claims: saihm-assumption-audit. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

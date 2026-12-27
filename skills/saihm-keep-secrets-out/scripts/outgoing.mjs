@@ -4,8 +4,8 @@
 // every message that would go out, also files that a later commit deletes again: the history keeps them. It sends nothing.
 import { lstatSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { bare, byCommit, commitOf, contents, diff, emptyTree, git, groups, howMuch, isIn, lacking, lined, live, openIn, peel, plural, privacy, pushedTo, quoted, read, remotes, root,
-  rows, run, say, secrets, shell, short, start, status, toPush, typed, uniq, wrong } from './git.mjs';
+import { bare, byCommit, commitOf, contents, diff, emptyTree, git, groups, howMuch, isIn, keysIn, lacking, lined, live, openIn, peel, plural, privacy, pushedTo, quoted, read, remotes, root,
+  rows, run, say, secrets, shell, short, start, status, textOf, toPush, typed, uniq, wrong } from './git.mjs';
 
 const { look } = await import('./changes.mjs').catch(() => ({})); // not every skill has it, nor the folder of the push check
 const HELP = `node outgoing.mjs --staged   before a commit: the files that are staged now
@@ -21,10 +21,10 @@ It knows common kinds of keys, tokens and passwords. It is a check, not a guaran
 <server> is a name from "git remote", such as origin. Many files of one kind in a folder have one line: --all shows each.
 Exit code: 0 nothing found, 1 show the user each FOUND and ASK line, or what stands where, before you go on, 2 wrong use, 3 not checked.`;
 
-const MOST = 5e7; // bytes of one file or message: it takes 2 seconds, and GitHub takes no file above 100 MB
+const MOST = 5e7; // bytes of one file or message: it takes 4 seconds, and GitHub takes no file above 100 MB
 // Both of these, and toPush, return { entries, commits, tags: [[name, id]], pushed: commits that are on a server already }, or { none: why nothing goes out }.
 function toCommit() {
-  const entries = diff(['diff-index', '--cached', '-M', peel('HEAD') || emptyTree()]);
+  const entries = diff(['diff-index', '--cached', '--ita-invisible-in-index', '-M', peel('HEAD') || emptyTree()]);
   return entries.length ? { entries, commits: [], tags: [] } : { none: 'nothing is staged' };
 }
 // --unsent, for guard.mjs: what a line on stdin could send that names git and push, though nobody can say whether it pushes. No server is asked: the newest 200 commits that no branch of a server has, here and on
@@ -42,10 +42,10 @@ function newest(list) { // of a folder full of results nobody waits for more tha
 function checkOpen(list) { // files as they lie here, with what is not staged yet -> how many secrets
   let found = 0; const tell = (subject, kind, path) => { found++; say('FOUND', subject, [kind, 'not committed yet'], path); };
   for (const e of list) {
-    const file = join(root, e.path), own = privacy(e); if (own?.secret) { if (e.status === '?') tell(e.path, own.kind, e.path); continue; } // staged or in a commit: told there
-    let text = ''; try { const s = lstatSync(file); if (s.isFile() && s.size <= 5e6) text = readFileSync(file, 'latin1'); } catch { /* gone, or not to be read: git cannot take it either */ }
-    const hits = text.slice(0, 8000).includes('\0') ? [] : secrets(text), before = hits.length ? run(['cat-file', '-p', `:${e.path}`]).out : '';
-    for (const h of hits) if (!before.includes(Buffer.from(h.value, 'latin1').toString())) tell(`${e.path}:${h.line}`, h.kind, e.path);
+    const file = join(root, e.path), own = privacy(e); if (own?.secret && e.status === '?') { tell(e.path, own.kind, e.path); continue; } // what is staged or in a commit is told there; what was changed since then, below
+    let text = null; try { const s = lstatSync(file); if (s.isFile() && s.size <= 5e6) text = textOf(readFileSync(file), true); } catch { /* gone, or not to be read: git cannot take it either */ }
+    const hits = secrets(text ?? ''), before = hits.length ? textOf(run(['cat-file', '-p', `:${e.path}`], { bytes: true }).out ?? Buffer.alloc(0), true) ?? '' : '';
+    for (const h of hits) if (!before.includes(h.value)) tell(`${e.path}:${h.line}`, h.kind, e.path);
   }
   return found;
 }
@@ -124,7 +124,7 @@ function checkFiles({ entries, pushed = [] }, more = [], back = [], whole = fals
   const all = [...entries, ...more]; read(uniq(all.flatMap((e) => [e, ...e.old, ...(e.from ?? [])]).filter(stored).map((x) => x.id)), (id, text, why) => {
     const pointer = text?.startsWith('version https://git-lfs.github.com/spec/') && 'a Git LFS pointer: the file itself was not read';
     content.set(id, { why: why || pointer, hits: secrets(text ?? '') });
-  }, MOST);
+  }, MOST, true);
   const last = new Map(), named = new Map(), old = new Map(), unread = new Map(), hits = [], again = new Map(back.map((x) => [x.path, x]));
   for (const e of entries) { last.set(e.path, e.status); if (e.status === 'R') last.set(e.old[0].path, 'D'); }
   for (const e of all) {
@@ -138,7 +138,7 @@ function checkFiles({ entries, pushed = [] }, more = [], back = [], whole = fals
     if (name) { const n = named.get(e.path); if (e.from) joins(n, on()); else n.commits.push(e.commit); }
     else if (e.status === 'U') unread.set(e.path, 'in conflict: not solved yet');
     else if (e.mode === '160000' || file.why) unread.set(e.path, file.why ?? 'a submodule: run this inside it');
-    for (const h of name?.secret ? [] : file.hits ?? []) {
+    for (const h of name?.secret && !e.was && e.status !== 'R' ? [] : file.hits ?? []) { // under a new name, such as .env.example, a new key counts by itself, too
       if (before.includes(h.value)) old.set(`${e.path}\0${h.value}`, { ...h, e }); // the file had it before: not new
       else {
         const same = e.from && hits.find((x) => x.e.path === e.path && x.value === h.value); if (same) joins(same, on(h.value));
@@ -165,6 +165,11 @@ function checkFiles({ entries, pushed = [] }, more = [], back = [], whole = fals
   for (const h of known) say('not new', `${h.e.path}:${h.line}`, [h.kind, 'the version before has it too'], h.e.path);
   for (const [path, why] of unread) say('not checked', path, [why], path);
   return { found, asked: data.length, back: backs.length, unread: unread.size, files: last.size, later };
+}
+function checkNames({ entries, refs = [] }, more = []) { // names go out, too -> how many keys are in the new ones: files, branches, tags
+  const hits = keysIn(uniq([...[...entries, ...more].filter((e) => 'ARC'.includes(e.status)).map((e) => e.path), ...refs.filter((x) => x.goes && !x.was).map((x) => x.name)]));
+  for (const [, kind, name] of hits) say('FOUND', name, [`${kind} in this name`]);
+  return hits.length;
 }
 function checkMessages({ commits, tags, pushed = [] }) { // -> how many secrets are in the messages of commits and tags
   const names = new Map([...commits.map((c) => [c, `commit ${short(c)}`]), ...tags.map(([name, id]) => [id, `tag ${name}`])]);
@@ -338,19 +343,20 @@ function command({ refs, server, entries, stop }, bad, apart) { // sends what wa
 
 start(HELP, ['staged', 'push', 'pr', 'from=', 'unsent'], (o, [server, ...names]) => {
   if (o.staged && server) wrong('--staged takes no names');
+  if (o.pr && names.length > 1) wrong('--pr takes a server and its base branch, no number: run it on the branch of the pull request');
   const out = o.unsent ? toLeave(readFileSync(0, 'utf8')) : o.staged ? toCommit() : o.push ? { entries: [], ...toPush(server, names) } : o.pr ? toPullRequest(server, names[0], o.from)
     : wrong('it needs --staged, --push or --pr');
   if (out.none) { const x = tell(out); if (x) command({ ...out, stop: out.none, entries: [] }, 0, x); return out.none; } // nothing goes out: only the way back, if there is one
   if (o.push) aside(out);
   out.entries = out.entries.concat(byCommit(out.commits)); // push(...) breaks off at about 120,000 of them
   const { files: more, olds } = o.push ? forward(out) : {}, list = out.back?.(out.entries) ?? [], messages = list.filter((x) => !x.path);
-  const { found: inFiles, asked, back, unread, files, later } = checkFiles(out, more, list.filter((x) => x.path), o.all), found = inFiles + checkMessages(out) + checkOpen(out.open ?? []);
+  const { found: inFiles, asked, back, unread, files, later } = checkFiles(out, more, list.filter((x) => x.path), o.all), found = inFiles + checkNames(out, more) + checkMessages(out) + checkOpen(out.open ?? []);
   if (o.pr) say('not checked', 'the title and the text of the pull request');
   for (const { what, why } of messages) say('ASK', what, [`it comes back: ${why}`]);
   later(); const { stop = '' } = out, bad = found + asked + back + messages.length, apart = tell(out); if (o.push) command(out, bad, apart);
   const come = (n, word) => n && `${plural(n, word)} that ${n === 1 ? 'comes' : 'come'} back`;
   const what = [found && plural(found, 'secret'), asked && `${plural(asked, 'file')}${olds && asked === bad ? '' : ' to ask about'}`, come(back, 'file'), come(messages.length, 'message')];
   const said = `${found ? 'FOUND: ' : bad ? 'ASK: ' : ''}${what.filter(Boolean).join(', ') || 'nothing found'}`, skipped = unread ? `; not checked: ${plural(unread, 'file')}` : '';
-  const first = olds ? `${said}${skipped}. ${whatGoes(out, files, olds)}` : `${said} in ${o.staged ? plural(files, 'staged file') : howMuch(out.commits, files, out.tags)}${skipped}`;
+  const first = olds ? `${said}${skipped}. ${whatGoes(out, files, olds)}` : `${said}${bad ? '; checked:' : ' in'} ${o.staged ? plural(files, 'staged file') : howMuch(out.commits, files, out.tags)}${skipped}`;
   return [(found ? [first, stop] : [stop, first]).filter(Boolean).join('; ') + (olds ? '.' : ''), bad || stop ? 1 : 0, look && !o.pr && !o.all ? look(o.staged, out, process.argv.slice(2)) : '']; // guard.mjs asks with --all
 });

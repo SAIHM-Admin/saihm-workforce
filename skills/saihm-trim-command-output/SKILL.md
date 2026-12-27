@@ -1,6 +1,6 @@
 ---
 name: saihm-trim-command-output
-description: "Keeps long command output out of the context: runs tests, builds, installs, linters and log searches with quiet flags, filters or a saved log, then reads only the lines that matter. Use when running a test suite, build, linter or any command that can print hundreds of lines, or reading a log. For what the agent reads overall, see saihm-save-tokens."
+description: "Runs tests, builds, installs, linters and log searches quietly or into a file, and reads only the lines that matter. Use when one of them starts or a log is to be read, and the output can be hundreds of lines. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -10,8 +10,8 @@ Read the lines that matter, not the whole log.
 
 Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
 
-1. **Choose the short form first.** Before a command that can print a lot, use a quiet or summary flag that still shows errors and warnings, such as `-q` or `--reporter=dot` (npm's `--silent` hides both), or write everything to a temporary file and read slices of that.
-2. **Judge by the command's own exit status,** never by filtered text. Behind a pipe, or when the same call then reads the log, you see that of the last command, and `head` or `grep -m` in the pipe can stop the run. So print it right after the command, and hand it on, so that a chain stops too: `log=$(mktemp); npm test >"$log" 2>&1; s=$?; echo "exit $s $log"; (exit $s)`. For tests, choose a form that prints how many ran, because a run of none, or only of skipped ones, can end with 0 too.
+1. **Choose the short form first.** Before a command that can print a lot, use a quiet or summary flag that still shows errors and warnings, such as `-q` or `--reporter=dot` (npm's `--silent` hides both). Then run it directly, without a file. Only where there is no such flag, or the output was long even so, write everything to a temporary file and read slices of that.
+2. **Judge by the command's own exit status,** never by filtered text. Behind a pipe, or when the same call then reads the log, you see that of the last command, and `head` or `grep -m` in the pipe can stop the run. So with a file, print it right after the command, and hand it on, so that a chain stops too: `log=$(mktemp); npm test >"$log" 2>&1; s=$?; echo "exit $s $log"; (exit $s)`. For tests, choose a form that prints how many ran, because a run of none, or only of skipped ones, can end with 0 too.
 3. **When it fails, find the first error:** search the log for the failure with line numbers, then read that range with its stack. The end of the log alone can miss it.
 4. **Report** the command, a short result (counts, the failing test and its error), and where the full log is while it exists.
 

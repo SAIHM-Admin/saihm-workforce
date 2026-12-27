@@ -1,6 +1,6 @@
 ---
 name: saihm-build-agents-with-memory
-description: "Helps developers add SAIHM memory to their own agents and apps through the MCP server, the Node.js client or the Python adapters: when to save and recall, memory shape, keeping users' memories apart, sharing and erasure patterns, and tests. Use when building an agent, bot or workflow that should remember across sessions, users or machines. Load this skill with no other call beside it."
+description: "Shows how an app or agent of the user saves and recalls with SAIHM (MCP server, Node.js client, Python), keeps its users apart, shares, erases and is tested. Use when the user builds an app, bot, game or agent that should remember people or earlier talks. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

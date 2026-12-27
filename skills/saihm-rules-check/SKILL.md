@@ -1,6 +1,6 @@
 ---
 name: saihm-rules-check
-description: "Checks finished work against the rules the agent was given (CLAUDE.md, AGENTS.md, GEMINI.md, project conventions, saved preferences) and lists each missed rule with its file and line before the work is accepted. Use when finishing a task, before a commit or pull request, or when an agent ignores instructions. For a bug review, use saihm-hostile-review. Load this skill with no other call beside it: it says what to call first."
+description: "Lists each rule that was missed, with file and line. Use when the user asks whether work follows the rules, conventions or handbook, an agent ignored instructions, or finished work is about to go in. Bugs: saihm-hostile-review. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

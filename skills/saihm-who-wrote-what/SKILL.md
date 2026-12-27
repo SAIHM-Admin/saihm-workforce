@@ -1,6 +1,6 @@
 ---
 name: saihm-who-wrote-what
-description: "Records which agent, model or person wrote, reviewed or approved a commit and why, when the user or a written policy asks for attribution, one record per branch or pull request, and separates what SAIHM shows from what is only reported. Use when asked to record or show who wrote code. For commit messages and PR text, see saihm-explain-the-change. Load this skill with no other call beside it: it says what to call first."
+description: "Records author, reviewer and approver for a branch or pull request, and keeps what SAIHM shows apart from what is only reported. Use when the user asks who wrote which part, person or AI, or wants credit or attribution for commits. Commit texts: saihm-explain-the-change. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

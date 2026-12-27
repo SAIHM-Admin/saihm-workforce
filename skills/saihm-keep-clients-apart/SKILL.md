@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-clients-apart
-description: "Keeps each client's or project's memory in its own SAIHM identity (SAIHM itself enforces that separation), checks which client is active before every save or recall, and closes a client's memory out when an engagement ends. Use when working for several clients, switching between them, or when an engagement ends or its memory close-out was cut off. Load this skill with no other call beside it."
+description: "Gives each client or project a SAIHM identity of its own, checks the active one before saving, and closes it out. Use when the user works for several whose data must not mix, switches between them, asks which one is active, or ends work for one. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -16,7 +16,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 
    - It is the same, and the request is about that client: go on. The first reply, and the first one after a switch, begins with "Active client: [client] (SAIHM identity [first 8 characters])".
    - It is another one, or the request is about another client: take no memory step, and open none of that client's files in this conversation either. Say which client is active and how to switch: turn that client's SAIHM entry on and the other one off, restart the AI client, and go on in a new conversation in that client's folder.
-   - There is no such line: take no memory step for a client. Offer step 2, or to work as without SAIHM.
+   - There is no such line here: ask whether this client has an identity of its own in another folder; if so, go on there. If not, and the user wants it kept apart, offer step 2, and take no memory step for it before that is done: so that nothing is lost until then, offer to keep what they told you in a `CLIENT-FILE.md` of this client, in a private folder that they name. Otherwise its material stands in the user's own memory, under the client's name (conventions 13): look there before you ask.
 2. **Set a client up.** The user makes the changes, and [references/client-setup.md](references/client-setup.md) has them: a project folder, a SAIHM entry and an identity for this client alone. Then `saihm_status` must show an agent ID that none of the user's other clients has. If the identity holds memories already, ask whether all of them are this client's, since a close-out erases every one; if not, it cannot be this client's identity. Write the line on the user's yes, and say who can read that file.
 3. **Keep other clients' names out.** If the user keeps a list of clients, warn before you save or send a text that names another one. The list itself goes into no client's identity, and not into the notes that SHM searches. If a note that SHM brings is about another client, leave it unused and say so.
 4. **Close a client out** when the user asks for it.

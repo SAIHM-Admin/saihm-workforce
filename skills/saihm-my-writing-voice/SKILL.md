@@ -1,6 +1,6 @@
 ---
 name: saihm-my-writing-voice
-description: "Learns the user's writing voice from samples they approve, keeps a short guide of checkable rules, and applies it to drafts in any tool. Use when drafting emails, posts or documents that go out under the user's name, or when a draft does not sound like them. For how the agent itself works or replies, use saihm-configure or saihm-terse. Load this skill with no other call beside it: it says what to call first."
+description: "Learns the user's writing voice from samples they approve and keeps short rules. Use when a mail, post or letter goes out under their name, or they say that it does not sound like them. How the agent answers: saihm-configure or saihm-terse. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

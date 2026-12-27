@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve, isAbsolute } from 'node:path';
 import { hooks } from './hooks.mjs';
 
 const HELP = `node guard.mjs on [claude | codex]   check each push that an agent makes there: one entry in the app's settings file
@@ -41,13 +41,14 @@ printf %s "$i" | "$n" "$g" hook "$1"; c=$?; case $c in 0|2) exit $c ;; esac
 echo "Nothing was run. The push check is on, but it broke off (exit code $c), so nobody knows what this push sends. Show this to the user: guard.mjs status says more, guard.mjs off turns the check off." >&2; exit 2
 `;
 function start(app, folder) { // what the app starts. Without the folder it ends with 0, so that no command is held up
-  const guard = join(folder, 'guard.mjs'), node = process.execPath; if (!WIN) return `test ! -f "$HOME/${MINE}" || sh "$HOME/${MINE}" ${app}`;
+  const guard = join(folder, 'guard.mjs'), node = process.execPath, line = `test ! -f "$HOME/${MINE}" || sh "$HOME/${MINE}" ${app}`;
+  if (!WIN) return app === 'claude' ? { command: line, onFailure: 'block' } : line; // killed or out of time, it refuses (Claude Code 2.1.295). Codex trusts an entry only as it stands, and on Windows a new place of Node.js would stop every command
   if (app === 'claude') return { command: node, args: [guard, 'hook', app] };
   const text = (path) => `'${path.replace(/['\u2018-\u201b]/g, '$&$&')}'`; // Codex starts it in PowerShell, where these signs too end a text. Without the exit, a Codex before 0.175 gets 1 instead of 2
   return `${UNSET.map((v) => `$env:${v} = `).join('')}$null; $LASTEXITCODE = 1; & ${text(node)} ${text(guard)} hook ${app}; exit $LASTEXITCODE`;
 }
 const H = hooks({ name: 'push-check', event: 'PreToolUse', matcher: 'Bash|PowerShell', timeout: APP_LIMIT, command: start,
-  programs: ['guard.mjs', 'hooks.mjs', 'outgoing.mjs', 'git.mjs'], more: { 'run.sh': RUN } }), OWN = H.folder;
+  programs: ['guard.mjs', 'hooks.mjs', 'outgoing.mjs', 'git.mjs'], more: { 'run.sh': RUN }, project: true }), OWN = H.folder;
 const slashes = (path) => (WIN ? path.replaceAll('\\', '/') : path); // $HOME of Windows PowerShell can be a company's drive, so it stands only where the path has no form
 const ME = `node ${G?.typed(slashes(join(OWN, 'guard.mjs'))) || `"$HOME/${dirname(MINE)}/guard.mjs"`}`;
 
@@ -133,17 +134,20 @@ function inForm(line) { // the refused push in that form, with names where nothi
 
 // ---- What a push would send. Thrown: code 2, the names have no clear meaning; code 3, there was no answer
 const run = (...how) => G.run(how, { wait: 9000 }), git = (...how) => rows(run(...how).out), servers = () => { const r = run('remote'); return r.ok ? rows(r.out) : cannot(r.why); };
+const ALONE = !WIN && process.argv[2] === 'hook', outgoing = (args, end, more) => { // under an app it gets a group of its own, and what is left of that (a git or ssh that hangs) ends with it. In a terminal ssh can ask for a password, so there it stays
+  const r = spawnSync(process.execPath, [join(import.meta.dirname, 'outgoing.mjs'), '--all', ...args], { encoding: 'utf8', timeout: Math.max(1, Math.ceil(end - Date.now())), maxBuffer: 2 ** 28, windowsHide: true, detached: ALONE, ...more });
+  if (ALONE) try { process.kill(-r.pid, 'SIGKILL'); } catch { /* nothing is left */ } return r;
+};
 const mark = (address) => createHash('sha256').update(address).digest('hex').slice(0, 16); // stands for an address, which can hold a password
 const markOf = (server) => mark(git('remote', 'get-url', '--push', server)[0] ?? server);
 function check(server, names, forced) { // -> the lines of outgoing.mjs that the user has to see
-  modern(); const r = spawnSync(process.execPath, [join(import.meta.dirname, 'outgoing.mjs'), '--all', '--push', server, ...names],
-    { encoding: 'utf8', timeout: Math.max(1, Math.ceil((LIMIT - process.uptime()) * 1000)), maxBuffer: 2 ** 28, windowsHide: true });
+  modern(); const r = outgoing(['--push', server, ...names], Date.now() + (LIMIT - process.uptime()) * 1000);
   const [first = '', ...facts] = rows(r.stdout ?? ''), [, use, why] = /^(?:(WRONG USE)|NOT CHECKED): (.*)$/.exec(first) ?? [];
   if (why || !first || r.status > 1 || r.error) (use ? wrong : cannot)(why ?? (r.error?.code === 'ETIMEDOUT' ? `no answer within ${LIMIT} seconds` : 'outgoing.mjs did not run to its end'));
   const by = facts.find((l) => l.startsWith('by its settings: ')); if (by) wrong(by.slice(17));
   return [...((forced && /\S+ is another tag there/.exec(first)) || []), ...facts.filter((l) => /^(FOUND|ASK): |^not checked: .* \(over \d+ MB\)$/.test(l) || (forced && /^(only on the server: |what follows is about )/.test(l)))];
 }
-const clean = (text) => (G ? G.mask(text.split('\n').map(G.visible).join('\n')) : text); // no secret, and no sign that turns the text around
+const clean = (text) => { const t = G ? text.split('\n').map(G.visible).join('\n') : text; return G && parseInt(process.versions.node) > 23 ? G.mask(t) : t; }; // no secret, and no sign that turns the text around. An older Node cannot build the patterns, and has read nothing yet
 const reason = (e) => (e.code > 1 ? e.message : 'an error of its own');
 const list = (lines, why, n = lines[9] ? 8 : 9) => [...lines.slice(0, n), ...(lines[n] ? [`and ${lines.length - n} more lines`] : []), ...(why ? [`NOT CHECKED: ${why}`] : [])].join('\n');
 
@@ -151,7 +155,7 @@ const list = (lines, why, n = lines[9] ? 8 : 9) => [...lines.slice(0, n), ...(li
 // So what counts here is not the line, but whether something waits that must not go out: in this folder's repository, and in each one that the line names
 const NET = 20, WORDS = /'([^']*)'|"([^"]*)"|((?:\\.|[^\s;&|()<>'"`=])+)/g; // seconds; the words of a line, more or less
 // A line without odd signs, in which every command is known to push nothing, needs no second look: git commit -m "Add push notifications", grep -rn "git push" docs
-const PLAIN = /^(?:[^'"\\$`#<(){}]|'[^']*'|"[^"\\$`]*")*$/, CALM = new RegExp('^\\s*(?:$|(?:git(?:\\s+--no-pager|\\s+-C\\s+\\S+)*\\s+(?:add|blame|branch|checkout|cherry-pick|commit|config|describe|diff|fetch|grep|help|log|ls-files|merge|mv|pull|reflog|remote|reset|restore|rev-list|rev-parse|rm|shortlog|show|stash|status|switch|tag)(?![^]*\\s(?:-O|--op|--upl))'
+const PLAIN = /^(?:[^'"\\$`#<(){}]|'[^']*'|"[^"\\$`]*")*$/, CALM = new RegExp('^\\s*(?:$|(?:git(?:\\s+--no-pager|\\s+-C\\s+\\S+)*\\s+(?:add|blame|branch|cat-file|check-attr|check-ignore|checkout|cherry-pick|commit|config|describe|diff|fetch|grep|help|log|ls-files|ls-tree|merge|mv|pull|reflog|remote|reset|restore|rev-list|rev-parse|rm|shortlog|show|stash|status|switch|tag)(?![^]*\\s(?:-O|--op|--upl))'
   + '|gh\\s+(?:pr\\s+(?:view|list|checks|comment|diff|status)|issue|run|workflow|search)|docker\\s+(?:push|pull|tag|images|ps|logs)|sed\\s+-n\\s+\\d+(?:,\\d+)?p|find(?![^]*\\s-(?:exec|ok))|cat|cd|cut|echo|[ef]?grep|head|jq|ls|mkdir|printf|pwd|rg|sort|tail|tee|touch|true|uniq|wc|[Ww]rite-(?:[Hh]ost|[Oo]utput))(?:\\s|$))');
 const texts = (line) => line.replace(/<<'(\w+)'([^\n]*)\n(?:[^]*?\n)?\1(?=\n|$)/g, '$2').replace(/"\$\(cat\s*\)"/g, '""'); // nothing in <<'EOF' runs: git commit -m "$(cat <<'EOF' ...
 const calm = (line, all) => PLAIN.test(texts(line)) && all.every((c) => CALM.test(c) || pushOf(c)); // a push that the reading sees here sends nothing: a trial, a delete, a question for help
@@ -162,7 +166,7 @@ function unsent(line, cwd) { // -> the lines FOUND
   const place = (w) => { if (/^[\\/]{2}/.test(w)) return ''; /* \\server\share: Windows would sign in there */ try { const at = top(resolve(cwd, path(w))); return at && fs.realpathSync.native(at); } catch { return ''; } }, own = place('.'), end = Date.now() + NET * 1000; // a word can be too long for a path
   const places = [...new Set([own, ...[...line.matchAll(WORDS)].slice(0, 500).map((m) => place(m[1] ?? m[2] ?? m[3]))])].filter(Boolean).slice(0, 5);
   return places.flatMap((at) => {
-    const r = spawnSync(process.execPath, [join(import.meta.dirname, 'outgoing.mjs'), '--all', '--unsent'], { cwd: at, input: bare, encoding: 'utf8', timeout: Math.max(1, end - Date.now()), maxBuffer: 2 ** 28, windowsHide: true });
+    const r = outgoing(['--unsent'], end, { cwd: at, input: bare });
     return rows(r.stdout ?? '').slice(1).filter((l) => l.startsWith('FOUND: ')).map((l) => (at === own ? l : `${l} in ${slashes(at)}`));
   });
 }
@@ -206,7 +210,7 @@ function hook(app) { // before each command of the agent: silent when it holds n
       const own = typed && whole.startsWith(`${ME} ${typed} `) && line.trim().endsWith(whole) ? whole.slice(ME.length + 1) : typed, it = `${ME} ${own}`, same = way.endsWith(it); if (!own) {
         if (calm(typedLine, commands(line))) return; const found = unsent(typedLine, resolve(j.cwd ?? '.')), what = 'The push check cannot tell whether this line pushes: it names git and push', way = 'a command of its own: git push <server> <branch or tag>'; if (!found.length) return;
         if (asks) answer('ask', `${what}. A secret is here that has not been pushed yet:\n${list(found)}\nNothing has been run yet. Yes runs the line as it is. No stops it; to push, the agent then writes ${way}`);
-        else no(`${what}, and a secret is here that has not been pushed yet. Show the user each line below. To push, write ${way}. If this line pushes nothing, write it without the word push.\n${list(found)}`);
+        else no(`${what}, and a secret is here that has not been pushed yet. Show the user each line below. To push, write ${way}. If this line pushes nothing, run its commands one at a time, each written out in full; what is stopped even then, the user can run in a terminal.\n${list(found)}`);
         return;
       }
       if (app === 'codex' && !unasked) return;
@@ -215,7 +219,8 @@ function hook(app) { // before each command of the agent: silent when it holds n
         same ? `:\n${known.join('\n')}\n` : ' are not known any more. '}Say yes only when you have seen them and accept each.`) + CHAT + there);
       return;
     }
-    const form = oneForm(line), at = resolve(j.cwd ?? '.', form?.folder ?? ''); if (!is(at)) wrong('its folder is not there'); process.chdir(at);
+    const form = oneForm(line); const steps = [j.cwd || '.', form?.folder || '.']; try { for (const f of isAbsolute(steps[1]) ? steps.slice(1) : steps) process.chdir(f); } catch { wrong('its folder is not there'); } // step by step, as git goes: behind a link, .. is another folder
+    const typedAt = resolve(...steps), here = process.cwd(); let at = here; try { if (fs.realpathSync(typedAt) === fs.realpathSync(here)) at = typedAt; } catch { /* only git's way leads there */ }
     if (!form) { no(`The push check reads a push in one form only, after the commit, as a command of its own: ${inForm(line)}`); return; }
     if (!form.alone && git('config', '--type=bool', 'push.followTags')[0] === 'true') wrong('by the setting push.followTags, tags go along that it does not name. Say --no-follow-tags, and push a tag by its name');
     const { file, used } = hookOf(); if (used && isOurs(file)) asks = false; // git's own hook stops it too: one question is enough
@@ -270,12 +275,13 @@ function proof(app, file) { // through the entry as the app starts it, or by git
   } catch (e) { return `the made-up push could not be made: ${e.message}`; } finally { try { if (box) fs.rmSync(box, { recursive: true, force: true, maxRetries: 3 }); } catch { /* on Windows a program can still be in it */ } }
 }
 const tell = (bad, line) => { if (bad) process.exitCode = 1; say(line); };
-const state = (why, not, waits) => (why ? `NOT WORKING: ${why}` : not ? `NOT RUNNING: ${not}` : waits ? 'Waiting for your yes in Codex: type /hooks there and trust this entry' : 'on. A made-up push with a made-up key was stopped just now');
+const state = (why, not, waits, word = 'RUNNING') => (why ? `NOT WORKING: ${why}` : not ? `NOT ${word}: ${not}` : waits ? 'Waiting for your yes in Codex: type /hooks there and trust this entry' : 'on. A made-up push with a made-up key was stopped just now');
 const see = (which) => (which ? [which] : ['claude', 'codex']).map((app) => ({ app, ...H.see(app) })), ELSEWHERE = 'core.hooksPath sends git to other hooks here';
 const shown = (x) => `${x.title}: ${x.setUp ? `into ${x.file}, "hooks", "PreToolUse":\n${JSON.stringify(x.entry, null, 2)}` : `not set up here, there is no folder ${x.folder}`}`;
 function told(app) {
-  const { title, file, link, there, broken, stopped, waits } = H.see(app); if (!there) { tell(broken, `${title}: ${broken ? `${file} cannot be read: ${broken}` : 'off'}`); return; }
-  const why = proof(app); tell(why || stopped, `${title}: ${state(why, stopped, waits)}. The entry is in ${file}${link && `, a link to ${link}`}`);
+  const { title, file, link, there, broken, stopped, unsure, waits } = H.see(app); if (!there) { tell(broken, `${title}: ${broken ? `${file} cannot be read: ${broken}` : 'off'}`); return; }
+  const why = stopped ? '' : proof(app), not = (stopped || unsure) && `${stopped || unsure}, so the app ${stopped ? 'checks no push' : 'may check no push from this folder'}. What still works, in each repository: ${ME} on here`;
+  tell(why || not, `${title}: ${state(why, not, waits, stopped ? 'RUNNING' : 'SURE')}. The entry is in ${file}${link && `, a link to ${link}`}`);
 }
 function on(which) {
   modern(); if (process.env.SUDO_UID) cannot('run it without sudo: the files would belong to root'); if (which === 'here') { onHere(); return; }
@@ -341,7 +347,7 @@ function status() {
     let not; try { process.chdir(folderOf(first)); not = !hookOf(dirname(dirname(first))).used ? ELSEWHERE : !(mayRun(first) && mayRun(file)) && MAY; } catch (e) { tell(true, `${name}: NOT CHECKED: ${reason(e)}`); continue; }
     if (!not && !tried.has(text(file))) tried.set(text(file), proof('', file)); const why = not ? '' : tried.get(text(file)); tell(why || not, `${name}: ${state(why, not)}${file === first || why || not ? '' : '. pre-commit starts it'}`);
   }
-  if (H.older() || (H.read(join(OWN, 'run.sh')) ?? RUN) !== RUN) say(`The programs in ${OWN}, or the Node.js that they start with, are not the ones here: guard.mjs on takes these`);
+  if (H.older() || (H.read(join(OWN, 'run.sh')) ?? RUN) !== RUN || see().some((x) => x.there && x.there.onFailure !== x.entry.hooks[0].onFailure)) say(`The entry, the programs in ${OWN}, or the Node.js that they start with, are not the ones here: guard.mjs on takes these`);
 }
 function allow(...ids) { // the last word is the server: its name, or what stands for an address without one
   const server = ids.pop(), address = /^[0-9a-f]{16}$/.test(server);

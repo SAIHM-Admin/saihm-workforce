@@ -12,7 +12,7 @@ Checked against @saihm/mcp-server-pro 0.16.0 and 0.17.0. Names and options chang
 | OpenAI Agents SDK | the MCP server | README "OpenAI Agents SDK (Python)" |
 | Node.js, when the app has to find text by meaning | SHM, the library `@saihm/shm` (optional) | SHM's README "Developer guide" |
 
-The Python adapters need Node.js 24.13.1 or later and encrypt inside your process, so Python never holds a key.
+The Python adapters need Node.js 24.13.1 or later and encrypt inside your process, so Python never holds a key. They have no call for sharing (seen in saihm-adapters 0.1.4): share through the MCP server or the Node.js client.
 
 ## Boot and key
 
@@ -78,7 +78,7 @@ With a key file, the client keeps a recall cache by default: an owner-only file 
 
 ## One identity for each end user or client (a recommendation)
 
-SAIHM itself keeps identities apart, and whoever holds a key reads all memories of its identity. So give each end user or client whose memories must stay apart an identity of their own, and keep each key in a secret store that you control. saihm.net/pricing shows how plans cover several; on a company Enterprise plan the owner gives each agent a slot.
+SAIHM itself keeps identities apart, and whoever holds a key reads all memories of its identity. So give each end user or client whose memories must stay apart an identity of their own, and keep each key in a secret store that you control. saihm.net/pricing shows how plans cover several; on a company Enterprise plan the owner gives each agent a slot. When an agent goes, emptying its slot ends no share: first each other agent ends its shares with it, it saves what you keep and ends or erases its own; then empty the slot.
 
 ## Sharing
 
@@ -94,7 +94,9 @@ if (doc.agentIdHash !== recipientAgentId) throw new Error('record does not match
 
 const HOUR_MS = 3_600_000;
 const expiryEpoch = BigInt(Math.floor(Date.now() / HOUR_MS) + 7 * 24); // seven days from now
-// Share right after the approval. If it comes later, read the memory again first, and share only the approved text.
+// approved: the memory as the user saw it and said yes to, from recallOne. It can have changed since.
+const { cellId } = approved, now = await saihm.recallOne(cellId);
+if (!now || now.seq !== approved.seq) throw new Error('changed since the approval: show it again');
 await saihm.share({
   cellId,
   recipientRecord: doc.identityRecord,

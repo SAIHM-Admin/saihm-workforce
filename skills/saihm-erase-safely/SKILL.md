@@ -1,6 +1,6 @@
 ---
 name: saihm-erase-safely
-description: "Erases chosen SAIHM memories, or a part of one: a masked preview and a question for each batch, known shares revoked first, one erase at a time, the service's result recorded for each, and the limits of erasure stated. Use for every request to erase or forget memories, even one the user already approved. For a client close-out, use saihm-keep-clients-apart. For an erase with SAIHM, in the message that loads this skill, first tell the user that reading memories counts toward their SAIHM plan's usage. Load this skill with no other call beside it: it says what to call first."
+description: "Erases saved memories: shows what would go, asks for each batch, ends known shares first and records the service's result. Use when the user wants something deleted, erased or forgotten that was saved, even when they have already approved it. For an erase with SAIHM, in the message that loads this skill, first tell the user that reading memories counts toward their SAIHM plan's usage. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

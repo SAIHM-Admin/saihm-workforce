@@ -1,6 +1,6 @@
 ---
 name: saihm-terse
-description: "Cuts turn-by-turn prose: no narration between tool calls; results, decisions and next steps only, with exact numbers and errors kept. Use when the user asks for less narration, concise mode or results only. For what the agent reads and delegates, use saihm-save-tokens."
+description: "Cuts answers to results, decisions and next steps, with exact numbers and errors, and drops the talk between tool calls. Use when the user wants shorter or simpler answers, or only results. What the agent reads: saihm-save-tokens. Load this skill with no other call beside it."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 

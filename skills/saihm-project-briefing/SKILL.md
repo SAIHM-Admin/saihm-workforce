@@ -1,6 +1,6 @@
 ---
 name: saihm-project-briefing
-description: "Gives a new agent, tool or teammate one short briefing on a project (purpose, state, key decisions, conventions, open issues, where things live) and what changed since the last one. Use when someone joins a project, when a cloud or background agent starts cold, or when asked what to know first. To resume work, see saihm-continue-anywhere. Load this skill with no other call beside it: it says what to call first."
+description: "Writes one page on a project (purpose, state, key decisions, conventions, open issues, where things are), and later what changed. Use when somebody new joins or takes over, the user wants a project explained, or an agent starts cold. To go on with work: saihm-continue-anywhere. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

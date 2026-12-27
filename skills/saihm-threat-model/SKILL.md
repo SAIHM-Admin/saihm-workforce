@@ -1,6 +1,6 @@
 ---
 name: saihm-threat-model
-description: "Builds and keeps a short threat model of a system (assets, entry points, trust boundaries, threats, mitigations) and checks each risky change against it for missing mitigations. Use when designing or changing sign-in, payments, uploads, permissions or data handling. For project risks, use saihm-risk-watch; for bugs, saihm-hostile-review. Load this skill with no other call beside it: it says what to call first."
+description: "Keeps a short list of threats and missing protections. Use when the user asks how somebody could attack, cheat or steal data, or builds or changes sign-in, payments, uploads, permissions or personal data. Project risks: saihm-risk-watch. Bugs: saihm-hostile-review. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

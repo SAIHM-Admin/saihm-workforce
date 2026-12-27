@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.2 (2026-12-27)
+
+To bring the skills you have to this version, run `npx -y skills update --source SAIHM-Admin/saihm-workforce -p` in the folder of your project, or with `-g` in place of `-p` if you added them for every project. It no longer asks a question.
+
+- **Skills start when you speak normally.** The descriptions of sixty skills now use the words that people say, such as "push my branch", "did we do this before?" or "CLAUDE.md is too long". They are shorter, too, so more of them fit into the list that your agent reads. In Codex, this needs one line in your `AGENTS.md`: the README shows it.
+- **Hand something to anybody's AI agent.** `saihm-pass-work-on` writes the message for the other person. It now also works for somebody who has never heard of SAIHM: their agent explains it, asks before it installs anything, and gives back a number that the two of you compare.
+- **The push check is harder to get past.** In Claude Code on macOS and Linux, a push is now also stopped when the check itself hangs or breaks off. `status` names the settings file that switches every hook off, and the first line of an answer counts what was found apart from what was checked. If you have the check switched on, ask your agent to switch it on once more after the update.
+- **The push check knows more keys.** About two hundred more kinds count by their first signs, also where no word such as "key" stands beside them. Passwords without a digit are found too, such as the app passwords with which an app sends mail through Gmail. Files that Windows PowerShell writes (UTF-16) are read, and what may be public no longer counts as a secret: the address of a wallet, the anon key of Supabase, public keys such as those of Stripe and PostHog, and the address of a Sentry project.
+- **Private files stay private.** A file such as `.env` is not shown to your agent either when a later commit gives it another name, and a secret that the check finds stays hidden in the changes that it shows, also when its name stands in the line above. With a Node.js older than 24, the scripts say in one sentence what they need.
+- **Pictures that are not committed yet** are named when your agent looks at your changes. Their bytes no longer fill the conversation.
+- **Saving tokens:** `saihm-save-tokens` now says first when it pays off: in work that is long, comes back or is split among helpers. `saihm-trim-command-output` writes a file only where a quiet flag is not enough.
+- **Answers come first.** `saihm-client-file` shows the brief at once. `saihm-meeting-decisions` ends its list with one question: is this right, and shall I save it? `saihm-learn-from-corrections` says which of your apps and computers don't know a new rule yet.
+- **One SAIHM memory for all your clients** now works with `saihm-client-file`: it asks once for each client and keeps each under its own name. Two clients with similar names stay two. A client that has to be kept apart gets a memory of its own with `saihm-keep-clients-apart`, as before.
+- **`saihm-vet-dependencies` reads a copied script before it runs** and says in plain words what it changes, deletes, sends and downloads.
+- **When somebody leaves a team,** `saihm-enterprise`, `saihm-access-review` and `saihm-team-playbook` name the steps in their order: who ends which share, and what to save first.
+- **A better place for a client's key on Windows:** the setup of `saihm-keep-clients-apart` now names a folder inside your own user folder, which Windows keeps apart from the other users of the computer.
+- **Small lessons from our own work**, one sentence each: a checkpoint names what a restart of the computer would lose (`saihm-continue-anywhere`), a message says by when it needs an answer (`saihm-agent-mailbox`), a plan starts with what is there already (`saihm-plan-and-track`), helpers get a limit in calls or minutes (`saihm-subagent-brief`), a proof looks at the real thing, and what can run only once is tried before, command by command (`saihm-prove-it-works`), a way past a limit is never a small finding (`saihm-hostile-review`), and after two failed repairs of the same part, your agent tries a solution of another kind (`saihm-debug-trail`).
+- **Smaller corrections:** before your agent goes on with a plan or a checkpoint, it also looks into the decision files of your project (`saihm-plan-and-track`, `saihm-continue-anywhere`). A question that you skipped is asked again when you had kept the choice for yourself (`saihm-decision-menus`). Before an old computer goes, hidden keys and those in subfolders are listed too (`saihm-set-up-new-machine`). Each command that a skill suggests now works with that skill alone.
+- The README begins with other skills: those that look at what goes out and what comes in. It also advises to begin with a few skills: an agent finds the right one more easily.
+
 ## 1.0.1 (2026-12-25)
 
 To bring the skills you have to this version, run `npx -y skills update --source SAIHM-Admin/saihm-workforce` in the folder of your project, or with `-g` at the end if you added them for every project. It adds no new skill: the README shows how to add one.

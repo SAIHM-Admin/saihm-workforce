@@ -1,6 +1,6 @@
 ---
 name: saihm-know-your-data
-description: "Records what the user's data means (tables, columns, metric definitions, joins that work, known traps) once verified, with the query that confirmed it, so later queries in any tool start from checked definitions and warnings. Use when writing queries or analyses, when a metric's definition is unclear, or when the same schema keeps being explained. Load this skill with no other call beside it: it says what to call first."
+description: "Looks up and records what data means: verified definitions, joins and traps, so that every tool starts from them. Use when the user asks what a column, amount or metric means or includes, two figures do not match, or before a query or report is written. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

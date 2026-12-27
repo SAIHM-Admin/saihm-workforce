@@ -1,6 +1,6 @@
 ---
 name: saihm-shared-vocabulary
-description: "Builds and keeps a glossary of the project's domain terms (what each means, what it is not, the code names that implement it, words to avoid) and flags code, docs and messages that use a term differently. Use when starting in an unfamiliar domain, when names drift between code and docs, or when people and agents mean different things by one word. Load this skill with no other call beside it: it says what to call first."
+description: "Keeps one glossary (meaning, what it is not, words to avoid) and flags where a term is used differently. Use when people, code or reports use one word for different things, the user asks what a term means here, or names drift. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-research-once
-description: "Checks saved research findings before researching again, reuses fresh ones, and saves new ones with sources, dates, confidence and a re-check date, in any tool. Use before looking anything up on the web or in docs, one quick question included. For briefing parallel researchers, see saihm-subagent-brief; for other past work, saihm-find-past-work. Load this skill with no other call beside it."
+description: "Uses earlier findings while they are fresh, and saves new ones with source and date. Use when anything is about to be looked up on the web or in docs, one quick question included, or the user asks for the latest on something. Other past work: saihm-find-past-work. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

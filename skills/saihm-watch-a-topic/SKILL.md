@@ -1,6 +1,6 @@
 ---
 name: saihm-watch-a-topic
-description: "Tracks a topic over time (a competitor, a library's releases, a regulation, a market) from agreed public sources, keeps dated notes, and reports only what changed since the last check. Use when the user wants something checked regularly, or asks what is new on a watched topic. For a one-time question, use saihm-research-once. Load this skill with no other call beside it: it says what to call first."
+description: "Checks agreed public sources on a topic, when asked or on a schedule that the user sets up, and reports only what changed. Use when the user wants prices, a rule, releases or a competitor watched, or asks what is new since last time. One question: saihm-research-once. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

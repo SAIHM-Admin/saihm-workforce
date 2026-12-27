@@ -1,6 +1,6 @@
 ---
 name: saihm-risk-watch
-description: "Runs a pre-mortem before a risky project or change, keeps a risk list (likelihood, impact, owner, early signs, mitigation) and re-checks it at milestones with the revisit conditions of recorded decisions. Use when planning a launch, migration or big change, at a milestone, or when asked what could go wrong. For the plan, use saihm-plan-and-track. Load this skill with no other call beside it: it says what to call first."
+description: "Names the risks with early signs and owners, and checks them again at each milestone. Use when the user asks what could go wrong, or plans a launch, move, migration or other big step, or reaches a milestone. The plan itself: saihm-plan-and-track. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

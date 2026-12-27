@@ -6,6 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, delimiter, dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import util from 'node:util'; // not { parseArgs }: a Node without it must get as far as saying so, and so no file here uses words newer than Node 14
 
 class Stop extends Error { constructor(code, why) { super(why); this.code = code; } }
@@ -78,60 +79,101 @@ const KEYLINE = `${GAP}(?:${K}{20,}={0,2}(?![\\w+/=])|${SHORT}|-----END ${PEM}|N
 const NAMED = '(?:secret|(?<!publickey)token|passw(?:or)?d|pass(?:code|key)?(?![a-z])|pwd|passphrase|credential|bearer|authorization\\W{1,8}basic'
   + '|saihm_identity|(?:api|access|private|signing|encryption|account|app|auth|client|master)[_-]?key)[\\w.-]{0,40}(?<!(?:key|token|credentials?)[_.-]?ids?|token[_.-]?address)';
 // Any other name that ends in "key", such as PAYMENT_KEY, or in auth, creds or pw. Not a key by which something is found, or that everybody may see.
-const FINDS = 'pub|public|publishable|site|applicationserver|gpg|pgp|primary|foreign|sort|partition|cache|query|unique|index|idx|natural|bucket|object|s3|row|item|node|element|group|hash|idempotency|dedup(?:e|lication)?|storage|store|session|cookie|param|header|field|setting|config|locale|i18n|translation|message|event|route|state|feature|flag|hot|short(?:cut)?|registry|dict(?:ionary)?|lookup|join|surrogate';
+const FINDS = 'pub|public|publishable|site|applicationserver|gpg|pgp|primary|foreign|sort|partition|cache|query|unique|index|idx|natural|bucket|object|s3|row|item|node|element|group|hash|idempotency|dedup(?:e|lication)?|storage|store|session|cookie|param|header|field|setting|config|locale|i18n|translation|message|route|state|feature|flag|hot|short(?:cut)?|registry|dict(?:ionary)?|lookup|join|surrogate';
 const KEYED = `(?:keys?(?<!(?:${FINDS})[_. -]?keys?)|(?<![a-z])(?:auth|creds|pw))(?<!\\b(?:\\w{4,5}_PUBLIC|PUBLIC|VITE|REACT_APP|VUE_APP|GATSBY)_\\w{0,40})(?:[_-]?(?:prod|live|test|dev|staging|old|new|hex|b(?:ase)?64|\\d{1,2}))?`;
 const END = '[\\\\"\'\\]]{0,4}', QUOTE = '(?:\\\\{0,3}["\'`]){1,3}';
 const TAGS = '(?:</\\w{1,20}>\\s{0,40}<\\w{1,20}>|(?:\\s{1,5}[\\w:.-]{1,30}=["\'][^"\'\\n]{0,60}["\']){1,4}\\s{0,3}>)', NEXT = '[\\s,]{1,40}["\']?value["\']?\\s{0,3}[:=]\\s{0,3}';
 const IS = '(?:\\s{0,5}(?::=|=>|[:=]|(?<!-)>)\\s{0,5}|\\s{0,5},[ \\t]{0,5}(?=["\'`])|' + TAGS + '|[ \\t]|[\\s,]{1,40}["\']?value["\']?\\s{0,3}[:=]\\s{0,3})\\\\{0,3}["\'`]?';
 // Further on in the line: "key for the mails is ...", KEY = process.env.KEY || '...', key = bytes("..."). Not what a call looks up or computes.
-const FAR = `(?:[ \\t]\\(?[a-z][\\w-]{0,20}[,)]{0,2}){0,10}(?:[ \\t]?[:=][ \\t]{0,3}|[ \\t]is[ \\t]{1,3})|(?:,[ \\t]{0,40}|(?!\\w)[^"'\`\\n;,]{0,90}(?<!(?:get(?!bytes)|read|fetch|find|load|look|has|delete|remove|select|query|sign|hash|md5|sha\\d{0,3}|verify|digest)\\w{0,12}\\([ \\t]{0,3}))${QUOTE}`;
+const FAR = `(?:[ \\t]\\(?[a-z][\\w-]{0,20}[,)]{0,2}){0,10}(?:[ \\t]?[:=][ \\t]{0,3}|[ \\t]is[ \\t]{1,3})|(?:,[ \\t]{0,40}|(?!\\w)[^"'\`\\n;,]{0,90}(?<!(?:get(?!bytes)|read|fetch|find|load|look|has|delete|remove|select|query|sign|hash|md5|sha\\d{0,3}|verify|digest|pretrained)\\w{0,12}\\([ \\t]{0,3}))${QUOTE}`;
 // A password that somebody chose is short: it counts behind a name for passwords only, in quotes or up to the next space, and when it looks like one (`chosen`).
 const PASS = '(?:passwor[dt]|passwd|passphrase|kennwort|mot de passe|contrase\\S{1,2}a|(?<![a-z])clave(?![a-z]| (?:prim|for|\\S{1,4}nea))|cl(?:\\xe9|\\xc3\\xa9)(?![a-z]| (?:prim|\\S{1,2}trang))|pre[ _-]?shared[ _-]?key|pwd|(?<![a-z])(?:psk|mdp|pw)(?![\\w-])|requirepass|storepass|keypass|enable secret|identified by|(?:wlan|wi-?fi|netzwerk|wpa\\d?)[ -]?schl\\S{1,2}ssel)', PWORD = `(?:${PASS}|(?<!com|by|tres|sur|over|under)pass(?![a-z])|(?<!existing[_-]?)secret|(?:signing|encryption|cipher|hmac|jwt)[_-]?key)[\\w.-]{0,24}(?<!name|header|field|label|hint|ref|file|path|ur[il]|arn|id|type|selector|policy|param|prompt|title|text|message|error|pattern|length)`;
-const SAYS = '(?:[ \\t][^\\s:=,;\"\'`]{1,24}){0,6}(?:[ \\t]?[:=|]|[ \\t](?:is|ist|lautet|est|es)(?:[ \\t](?:now|jetzt|nun|maintenant|ahora))?)[ \\t]{1,3}', LOGIN = '\\b(?:zugang(?:sdaten)?|log-?in|credentials|access)\\b[^\\n"\'`]{0,40}?[ \\t][\\w.@-]{1,40}[ \\t]/[ \\t]';
-const KINDS = [
+const SAYS = '(?:[ \\t][^\\s:=,;\"\'`]{1,24}){0,6}(?:[ \\t]?[:=|]|[ \\t](?:is|ist|lautet|est|es)(?:[ \\t](?:now|jetzt|nun|maintenant|ahora))?)[ \\t]{1,3}', LOGIN = '\\b(?:zugang(?:sdaten)?|log-?in|credentials|access)\\b[^\\n"\'`]{0,40}?[ \\t][\\w.@-]{1,40}[ \\t]/[ \\t]|\\blog in\\b[^\\n"\'`]{0,40}?[ \\t][\\w.-]{1,40}@[\\w.-]{1,40}[ \\t]/[ \\t]';
+// Keys that show by their first signs what they are, also where no name stands beside them: public formats, as secret scanners know them. %h: a hex digit, %a: a letter or a digit, %w: also _ and -, %u: a UUID
+const FIRST = String.raw`AGE-SECRET-KEY-(?:PQ-)?1[0-9A-Z]{58,9999} A(?:BI|CC)A[A-Z2-7]{16} (?<!cache\w{0,8}["']?[\s]{0,3}[:=][\s]{0,3}["']?)key-%h{32} %h{32}-%h{8}-%h{8} dapi%h{32}(?:-\d)? do[opr]_v1_%h{64} LTAI%a{17,21} da2-[a-z0-9]{26} ABSK[A-Za-z0-9+/]{100,300} bedrock-api-key-[\w+/-]{40,4000}
+  [\w~.]{3}\dQ~[\w~.-]{31,34} v1\.0-%h{24}-%h{146} cf(?:k|[ua]t)_%a{48} HRKU-AA%w{58} fo1_%w{43} fm[12][ar]?_[\w+/=,-]{60,4000} hv[bs]\.[\w.-]{50,300} %a{14}\.atlasv1\.[\w=-]{60,70} pul-%h{40} sha256~%w{43} tskey-(?:[a-z]{2,20}-)?\w{4,40}-\w{10,60}
+  A3-[A-Z0-9]{6}-[A-Z0-9-]{11,13}(?:-[A-Z0-9]{5}){3} ops_eyJ[\w+/-]{200,4000} dp\.(?:ct|pt|st(?:\.%w{2,35})?|sa|scim|audit)\.%a{40,44} ya29\.%w{20,4000} sk\.eyJ%w{30,2000}\.%w{20,100} 00%a{13}![\w.]{80,120} sl\.(?:u\.)?%w{130,4000}
+  gl(?:cbt|dt|ffct|ft|imt|agent|oas|ptt|rt|rtr|soat)-[\w.-]{20,300} GR1348941%w{20} AT[AC]TT3[\w+/=-]{60,400} ATBB%a{32} _gitlab_session=[0-9a-z]{32} BBDC-[\w+/@-]{32,60} CCIPAT_%a{22}_%h{40} bkua_[a-z0-9]{40,53} sq(?:[aup]_%h{40}|co_%a{59}|0[a-z]{3}-%w{22,50}) sgp_(?:(?:%h{16}_|local_)?%h{40}|%a{64})
+  AKCp%a{68,70} cmVmd%a{59} CLOJARS_%a{60} rubygems_%h{48} API-[A-Z0-9]{26,34} [ps]at\.%w{22}\.%a{24}\.%a{20} pnu_%a{36} PMAK-%h{24}-%h{34} rdme_[a-z0-9]{70} lin_api_%a{40} ntn_\d{11}%a{35} secret_%a{43} fig(?:[dp]|[uo][rh]?)_[\w=-]{38,54}
+  pat%a{14}\.%h{64} CFPAT-%w{43} nfp_\w{36} sbp_%a{40} pscale_(?:tkn|oauth|pw)_[\w=.-]{32,64} 4b1d%a{38} NR(?:AK|II|IQ)-%w{25,40} dt0[a-z]\d\d\.%a{8,24}\.%a{64} eyJrIjoi[A-Za-z0-9+/]{60,400} glc_[A-Za-z0-9+/]{32,400} sntryu_%h{64}
+  sntrys_eyJ[\w+/=-]{60,500} phx_\w{43,48} rootly_%h{64} gsk_%a{52} xai-%w{70,120} pplx-%a{48} r8_%w{37} fw_%a{20,44} nvapi-%w{60,70} pcsk_%a{5,6}_%a{63} lsv2_(?:pt|sk)_%h{32}_%h{10} wandb_v1_\w{77} apify_api_%a{34,38} aio_%a{28}
+  shp(?:at|ss|ca|pa)_%h{32} shippo_(?:live|test)_%h{40} EZ[AT]K%a{54} duffel_(?:test|live)_[\w=-]{43} FLWSECK(?:_TEST)?-[0-9a-z]{12,32}(?:-X)? access-(?:sandbox|development|production)-%u (?<![^\n][+/])EAA[A-Z][\w+=-]{60,400} pat-(?:eu|na)\d-%u \d{15,16}(?:\||%7C)%w{27} SK%h{32} re_%a{8}_%a{24}
+  xkeysib-%h{64}-%a{16} [MNO]%w{23,27}\.%w{6}\.%w{27,38} tfp_\w{40,59} webhook\.office\.com/webhookb2/[\w@/-]{80,300} p8e-[a-z0-9]{32} ico-%a{32} fio-u-[\w=-]{64} %a{6}_%a{29}_mmk tk-us-%w{48} sm_[aps]at_%a{16} s-s4t2(?:ud|af)-%h{64} (?:sc|ext|scauth|authress)_[a-z0-9]{5,30}\.[a-z0-9]{4,6}\.acc[_-][a-z0-9-]{10,32}\.[\w+/=-]{30,120}
+  sb_secret_%w{30,40} tvly-%w{30,60} fc-%h{32} e2b_%h{40} csk-[a-z0-9]{48} vc[aikpr]_%w{56} rnd_%a{28,36} napi_%a{64} pdl_(?:live|sdbx)_apikey_[a-z0-9]{26}_%a{22}_%a{3} AQ\.Ab8RN6%w{40,60} %h{32}-us\d\d? %u:%h{32,64} jina_%w{60} llx-%a{44,52} BSA%w{24,40} tgp_v1_%w{43}
+  rpa_%a{30,46} dtn_%h{64} sk_(?:%a{24,64}|car_%w{20,40}) ddp_%a{36} vtwn_%w{20,80} unkey_%a{20,32} box_%h{64} sig_%a{27,28} cal_live_%h{32} polar_[a-z]{2,4}_%w{20,100} mlsn\.%a{30,100} os_v2_(?:app|org)_[a-z2-7]{103} mdb_sa_sk_%w{40} AIK_(?:CI|SECRET)_%a{20,64} apk_(?:user_)?[A-Za-z0-9+/]{80,180}
+  cog_[a-z2-7]{52} configcat-sdk-1/%w{22}/%w{22} AstraCS:[\w:]{20,120} CCDB1_%a{22}_%a{40} csa_%h{30}%a{6} SWM(?:TKN|KEY)-1-[\w+/-]{40,100} essu_%w{60,200} EXO%a{24,30} ion_%a{42} (?:lbx|rma)_%w{43} lip_%w{16,60} mercury_production_[a-z]{3,6}_%a{40,50}_yrucrem mergify_application_key_%w{40,200}
+  eyJtaXJv%w{10,64}_%w{20,64} oy2[a-z2-7]{43} nyk_%a{67} api_(?:live|sandbox)(?:_us|_ca)?\.%w{20,80} persona_(?:production|sandbox)_%w{20,80} pina_%w{20,200} prf_(?:cli_)?%w{20,80} ramp_sec_%a{48} samsara_api_%a{26,32} [\w+/]{22}==:%a{32} tss_%w{20,80} tuist_%a{8}(?:-%a{4}){3}-%a{12}_[\w+/=]{8,28}
+  ucat_%a{24,32} waka_%w{36,64} wrka(?:[a-z]{2})?-eyJ%w{8,2000}\.%w{16,4000}\.%w{64,1000} xnd_production_%a{56,72} zpka_[a-z0-9]{32}_%h{8} cnvca%w{51} dvc_server_%w{20,40} sgamp_%w{20,128} amp_pat_%h{64}_%h{8} b10_[A-Za-z0-9.]{41} bu_%w{32,64} bb_live_%w{20,64} dag_[a-z0-9-]{1,60}_%w{32,64} signkey-[a-z]{3,6}-%a{24,80} lov_%w{20,64} luma-api-%w{24,64} LLM_\d{1,20}_%w{20,64}
+  oc_sk_%h{12}_%w{32} rlwy_(?:acct|wksp)_%a{32,64} key_%h{128} tr_(?:dev|prod|stg|staging|preview|pat)_%a{20,40} ts_live_%w{20,64} hxt[pw]_%h{96} VENICE_[A-Z]{3,12}_KEY_%a{30,64} %u\|%w{40,80} \w[\w:-]{3,120}\|eyJ2%a{40,300}={0,2} eyJVc2VySUQiOi%w{60,160}`
+  .replaceAll('%u', '%h{8}(?:-%h{4}){3}-%h{12}').replace(/%[haw]/g, (x) => ({ '%h': '[0-9a-fA-F]', '%a': '[A-Za-z0-9]', '%w': '[\\w-]' })[x]).split(/\s+/).join('|');
+const BEGIN = '(?<!\\w(?<!\\\\[nrt]))'; // where a word begins, also right behind a line end or a tab that stands as two signs in a text, as in JSON
+let built; // when the first text is read, and not before: an older Node cannot build them, and has to get as far as saying that it is too old
+const kinds = () => built || (built = [
   ['private key', new RegExp(`(-----BEGIN ${PEM})(?:${HEADER})*((?:${KEYLINE})*)`, 'g')],
   ['private key', /\bLS0tLS1CRUdJTi(?!BDRVJU|BQVUJ)[A-Za-z0-9+/]{60,}/g], // the same in base64, not a certificate and not a public key
   ['private key', /"d"\s?:\s?"[\w-]{42,}"(?:(?=[^]{0,600}"kty")|(?<="kty"[^]{0,900}))/g], // as JSON (JWK)
   ['private key', /\b(?:MII[\w+/]{4}BADANBgkqhkiG9w0BAQEFAAS|MI[GH][\w+/]AgEAMB[AM]GByqGSM49|MII[\w+/]{3}IBAAKCA[QYg]EA|MHcCAQEEI|MIGkAgEBBD|MC4CAQAwBQYDK2VwBCIEI)[\w+/=\\]{16,}/g], // without its first line: RSA, EC, Ed25519
+  ['private key', new RegExp(`(Private-Lines: \\d{1,3})((?:${GAP}${K}{16,64}={0,2})+)`, 'g')], // of PuTTY
   ['AWS key id', /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b(?<!EXAMPLE)/g], ['GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{36,255}|github_pat_\w{50,255})/g],
-  ['GitLab token', /\bglpat-[\w-]{20,255}/g], ['Slack token', /\bxox[abeoprs]-[\w-]{10,255}|hooks\.slack\.com\/services\/[\w/]{20,255}/g],
-  ['Stripe key', /\b(?:[sr]k_(?:live|test)|whsec)_[A-Za-z0-9]{16,255}/g], ['AI service key', /\bsk-(?:[a-z]{2,10}-)?[\w-]{24,255}/g],
+  ['GitLab token', /\bglpat-[\w-]{20,255}/g], ['Slack token', /\bxox(?:[abeoprs]|e\.xox[bp])-[\w-]{10,255}|\bxox[cd]-[\w%/+-]{20,500}|hooks\.slack\.com\/(?:services|triggers|workflows)\/[\w/]{20,255}/g],
+  ['Stripe key', /\b(?:[sr]k_(?:live|test|prod)|whsec)_[A-Za-z0-9]{16,255}/g], ['AI service key', /\bsk-(?:[a-z]{2,10}-)?[\w-]{24,255}/g],
   ['Google key', /\bAIza[\w-]{35}|\bGOCSPX-[\w-]{20,255}/g], ['npm token', /\bnpm_[A-Za-z0-9]{36}/g], ['PyPI token', /\bpypi-[\w-]{50,255}/g],
   ['SendGrid key', /\bSG\.[\w-]{16,64}\.[\w-]{32,64}/g], ['signed token (JWT)', /\beyJ(?:(?!-eyJ)[\w-]){10,2000}\.eyJ[\w-]{10,4000}\.[\w-]{10,1000}/g],
-  ['service token', new RegExp('(?:\\b|bot)\\d{8,10}:AA[\\w-]{33}|\\b(?:hf_[A-Za-z0-9]{30,50}|xapp-[\\w-]{20,255}|shp(?:at|ss|ca|pa)_[0-9a-f]{32}|dckr_pat_[\\w-]{20,64}'
-    + '|dop_v1_[0-9a-f]{64}|glsa_\\w{32,60})|discord(?:app)?\\.com/api/webhooks/\\d{5,30}/[\\w-]{30,100}', 'g')],
+  ['service token', new RegExp('(?:\\b|bot)\\d{8,10}:AA[\\w-]{33}|\\b(?:(?:hf|api_org)_[A-Za-z0-9]{30,50}|xapp-[\\w-]{20,255}|dckr_[po]at_[\\w-]{20,64}|glsa_\\w{32,60})|discord(?:app)?\\.com/api/webhooks/\\d{5,30}/[\\w-]{30,100}', 'g')],
+  ['service token', new RegExp(`(?<=^|[^\\w-]|\\\\[nrt]|\\n-)(?=[\\w.~!|%+/=@:,-]{20})(?<first>${FIRST})(?!\\w)`, 'g')],
   ['Wi-Fi key', /(?:schl\S{1,2}ssel|key|passwor[dt]|kennwort)[^\n\d]{0,20}(\d{4}(?:[ -]\d{4}){4})\b/gi], ['password in an address', // not a place for one, such as ${DB_PASS}, and not on this computer
-    /:\/\/(?:[^\s/:@'"<>]{0,100}:(?![$*{[]|%\(|%\w+%@|#\{|(?:pass(?:word|wd)?|pwd|secret|tiger|changeme|x{3,}|\.{3})@)[^\s/@'"<>]{3,200}|(?<!\bssh:\/\/)[^\s/:@'"<>$*{}]{20,200})@(?!localhost|127\.|\[?::1|host(?:name)?\b|[\w.-]*example\.)/gi],
+    /:\/\/(?:[^\s/:@'"<>]{0,100}:(?![$*{[]|%\(|%\w+%@|#\{|(?:pass(?:word|wd)?|pwd|secret|tiger|changeme|x{3,}|\.{3})@)[^\s/@'"<>]{3,200}|(?<!\bssh:\/\/)[^\s/:@'"<>$*{}]{20,200}(?!@o\d+\.ingest\.(?:[a-z]{2}\.)?sentry\.))@(?!localhost|127\.|\[?::1|host(?:name)?\b|[\w.-]*example\.)/gi],
   ['random value named secret, token, password or key',
     new RegExp(`${NAMED}${END}${IS}(?<loose>[^\\s"'\`,;(){}<>[\\]]{16,4000})`, 'gi')],
-  ['random value named secret, token, password or key', new RegExp(`(?:${NAMED}|${KEYED})${END}(?:${IS}|${FAR})(?=(?<key>[\\w+/=-]{12,512}))\\k<key>(?![.:(])`, 'gi')]];
-KINDS.push(['password by its name', new RegExp(`(?:${PWORD}${END}(?:\\s{0,5}(?::=|=>|[:=]|(?<!-)>)\\s{0,9}|\\s{0,5},[ \\t]{0,9}|${NEXT}|${TAGS})|${PASS}[\\w.-]{0,24}${END}(?!\\w)[^"'\`\\n;,<>]{1,60})\\\\{0,3}["'\`](?<quoted>[^\\s"'\`\\\\]{10,64})(?=\\\\{0,3}["'\`])`, 'gi')],
+  ['random value named secret, token, password or key', new RegExp(`(?:${NAMED}|${KEYED})${END}(?:${IS}|${FAR})(?=(?<key>[\\w+/=-]{12,512}))\\k<key>(?![.:(])`, 'gi')],
+  ['key in a call', new RegExp(`(?:client\\(\\s{0,5}(?:["'\`][^"'\`\\n]{0,120}["'\`]\\s{0,5},\\s{0,5}){0,2}["'\`](?!client-)|\\bAC[\\da-f]{32}["'\`]?\\s{0,3}[,:]\\s{0,3}["'\`]?|(?:\\bWallet|private_?key\\w{0,20}|from_?key)\\(\\s{0,5}["'\`])(?=(?<key>[\\w+/=-]{20,512}))\\k<key>(?![.:(])`, 'gi')],
+  ['password by its name', new RegExp(`(?:${PWORD}${END}(?:\\s{0,5}(?::=|=>|[:=]|(?<!-)>)\\s{0,9}|\\s{0,5},[ \\t]{0,9}|${NEXT}|${TAGS})|${PASS}[\\w.-]{0,24}${END}(?!\\w)[^"'\`\\n;,<>]{1,60})\\\\{0,3}["'\`](?<quoted>[^\\s"'\`\\\\]{10,64})(?=\\\\{0,3}["'\`])`, 'gi')],
   ['password by its name', new RegExp(`(?:${PWORD}${END}(?:[ \\t]{0,9}(?:[:=]|(?<!-)>)[ \\t]{0,9}(?:[|>][+-]?[ \\t]{0,9}\\r?\\n[ \\t]{1,40})?|${NEXT}|${TAGS})(?=[^\\s"'\`<>(){}]{10,64}[ \\t]{0,9}(?:$|[\\r\\n#;,"'\`)<]))|${PWORD}=(?=[^\\s"'\`<>(){}]{10,64}[ \\t]{1,5}[\\w./-])|${PASS}[\\w.-]{0,24}${END}(?:${SAYS}|[ \\t]{1,9}(?:\\d[ \\t])?)|${LOGIN})(?<bare>[^\\s"'\`<>(){}]{10,64})(?=[\\s"'\`)<]|$)`, 'gi')],
+  // Google gives an app password as four groups of four letters, with blanks that do not break a line, WordPress as six of letters and digits. The words that open a wallet, not those of its manual, where one word stands three times in a row
+  ['password by its name', new RegExp(`(?:(?:${PASS}|(?<![a-z])pass)[\\w.-]{0,24}${END}\\s{0,5}[:=]\\s{0,5}|\\.login\\(\\s{0,5}(?:["'][^"'\\n]{0,80}["']|[\\w.]{1,60})\\s{0,5},\\s{0,5})["'\`]?(?<four>[a-z]{4}(?:(?:[ -]|\\xc2?\\xa0)[a-z]{4}){3}|[a-z\\d]{4}(?: [a-z\\d]{4}){5})(?![\\w-]| \\w)`, 'gi')],
+  ['words of a wallet', new RegExp(`(?:mnemonic|(?:seed|recovery|backup|secret|wallet)[ _-]?(?:phrase|words?)|(?<=\\.from_?)phrase)\\w{0,20}(?:${END}\\s{0,5}[:=]\\s{0,5}["'\`]?|\\(\\s{0,5}["'\`])(?<phrase>[a-z]{3,8}(?:[ ,]{1,2}[a-z]{3,8}){11,23})(?![\\w-])`, 'gi')],
   // a table of a database: (name, password) values ('mara', '...'); a call with a name and a password
-  ['password by its name', new RegExp(`(?:\\binto\\b[^()\\n]{0,200}\\([^()\\n]{0,300}?${PASS}[^()\\n]{0,200}\\)\\s{0,40}values\\s{0,40}\\([^()\\n]{0,300}?|(?:\\b(?:auth(?:\\s?=\\s?)?|username_pw_set|PasswordAuthentication|basicAuth)|\\.(?:login|basic))\\(\\s{0,5}["'][^"'\\n]{0,80}["']\\s{0,5},\\s{0,5}|(?:\\.connect|\\bFTP(?:_TLS)?)\\(\\s{0,5}(?:["'][^"'\\n]{0,80}["']\\s{0,5},\\s{0,5}){2}|\\.set\\(\\s{0,3}(?=["'][^"'\\n]{10,64}["'],\\s{0,5}forKey:\\s{0,3}["'][\\w.-]{0,40}(?:${PASS}|pass|secret|token))|\\bConvertTo-SecureString\\s{1,5}(?:-String\\s{1,5})?|\\becho\\s{1,5}(?=[^\\n]{1,80}\\|\\s{0,5}sudo\\s{1,5}-S))["'](?<quoted>[^\\s"'\`\\\\]{10,64})(?=["'])`, 'gi')],
-  ['password in a command', new RegExp(['\\bcurl\\b[^\\n]{0,300}?\\s(?:-u|--user)[ =]?["\']?[^\\s:"\'$]{1,60}:(?<said>[^\\s"\'$-][^\\s"\']{5,100})', '\\b(?:mysql(?:dump|admin)?|mariadb|sshpass|docker[ \\t]login|mongo(?:sh|dump|restore)?|redis-cli|plink|pscp|psftp)\\b[^\\n]{0,300}?\\s(?:-pw?|-a)[ \\t]?["\']?(?<said>[^\\s"\'$-][^\\s"\']{5,100})',
+  ['password by its name', new RegExp(`(?:\\binto\\b[^()\\n]{0,200}\\([^()\\n]{0,300}?${PASS}[^()\\n]{0,200}\\)\\s{0,40}values\\s{0,40}\\([^()\\n]{0,300}?|(?:\\b(?:auth(?:\\s?=\\s?)?|username_pw_set|PasswordAuthentication|basicAuth)|\\.(?:login|basic))\\(\\s{0,5}["'][^"'\\n]{0,80}["']\\s{0,5},\\s{0,5}|\\.login\\(\\s{0,5}[\\w.]{1,60}\\s{0,5},\\s{0,5}|\\bjwt\\.(?:sign|verify|encode|decode)\\((?:[^\\n[\\]]|\\[[^\\n[\\]]{0,200}\\]){1,200}?,\\s{0,5}|(?:\\.connect|\\bFTP(?:_TLS)?)\\(\\s{0,5}(?:["'][^"'\\n]{0,80}["']\\s{0,5},\\s{0,5}){2}|\\.set\\(\\s{0,3}(?=["'][^"'\\n]{10,64}["'],\\s{0,5}forKey:\\s{0,3}["'][\\w.-]{0,40}(?:${PASS}|pass|secret|token))|["']--?(?:(?:[a-z]{1,20}-){0,3}(?:pass(?:word|wd)?|pwd|secret|token)|(?:[a-z]{1,20}-){1,3}key)["']\\s{0,3},[\\s+-]{0,20}(?=["'](?![^"'\\s]{1,80}\\.(?:pem|key|crt|cer|p12|json|txt|env|ya?ml)["']))|\\bConvertTo-SecureString\\s{1,5}(?:-String\\s{1,5})?|\\becho\\s{1,5}(?=[^\\n]{1,80}\\|\\s{0,5}sudo\\s{1,5}-S))["'](?<quoted>[^\\s"'\`\\\\]{10,64})(?=["'])`, 'gi')],
+  ['password in a command', new RegExp(['(?<![\\w.*:-])[\\w.*-]{1,100}:(?:[56]4\\d\\d|\\*):[a-z_*][\\w.-]{0,60}:[a-z_*][\\w.@-]{0,60}:(?<said>[^\\s"\'\`$:][^\\s"\'\`:]{5,100})(?![:\\w])', '\\bcurl\\b[^\\n]{0,300}?\\s(?:-u|--user)[ =]?["\']?[^\\s:"\'$]{1,60}:(?<said>[^\\s"\'$-][^\\s"\']{5,100})', '\\b(?:mysql(?:dump|admin)?|mariadb)\\b[^\\n]{0,300}?\\s-p["\']?(?<said>(?!(?:[\\d.]+:)?\\d{1,5}(?:-\\d{1,5})?:\\d{1,5}(?:-\\d{1,5})?(?:\\/\\w+)?(?:[\\s"\'`]|$))[^\\s"\'$-][^\\s"\']{5,100})',
+    '\\b(?:sshpass|docker[ \\t]login|mongo(?:sh|dump|restore)?|redis-cli|plink|pscp|psftp)\\b[^\\n]{0,300}?\\s(?:-pw?|-a)[ \\t]?["\']?(?<said>(?!(?:[\\d.]+:)?\\d{1,5}(?:-\\d{1,5})?:\\d{1,5}(?:-\\d{1,5})?(?:\\/\\w+)?(?:[\\s"\'`]|$))[^\\s"\'$-][^\\s"\']{5,100})',
     '\\bsecurity[ \\t]{1,5}(?:(?:unlock|create)-keychain|import|add-(?:generic|internet)-password)\\b[^\\n]{0,300}?[ \\t]-[pPw][ \\t]?["\']?(?<said>[^\\s"\'$-][^\\s"\']{5,100})', '\\bopenssl\\b[^\\n]{0,300}?[ \\t]-pass(?:in|out)?[ \\t]{1,5}["\']?pass:(?<said>[^\\s"\'$][^\\s"\']{5,100})', '\\bnet[ \\t]use\\b[^\\n]{0,200}?[ \\t]/user:\\S{1,60}[ \\t]{1,5}(?<said>[^\\s"\'$/%*][^\\s"\']{5,100})', '\\bnet[ \\t]use\\b[^\\n]{0,100}?\\\\\\\\\\S{3,100}[ \\t]{1,5}(?<said>[^\\s"\'$/%*][^\\s"\']{5,100})(?=[ \\t]{1,5}/)', '\\bnet[ \\t]user[ \\t]{1,5}[^\\s/]{1,60}[ \\t]{1,5}(?<said>[^\\s"\'$/%*][^\\s"\']{5,100})', '\\bstats[ \\t]{1,5}auth[ \\t]{1,5}[^\\s:]{1,60}:(?<said>[^\\s"\'$-][^\\s"\']{5,100})', '\\[[\\w-]{1,60}(?:\\.[\\w-]{1,60}){1,5}\\]:\\d{2,5}[ \\t]{1,9}[^\\s:]{1,80}:(?<said>[^\\s"\'$-][^\\s"\']{5,100})', '\\brabbitmqctl\\b[^\\n]{0,60}?(?:add_user|change_password)[ \\t]{1,5}\\S{1,60}[ \\t]{1,5}(?<said>[^\\s"\'$-][^\\s"\']{5,100})', 'jdbc:oracle:thin:[^\\s/@"\']{1,60}/(?<said>[^\\s@"\'$]{5,100})(?=@)', '[?&](?:sig|signature|x-(?:amz|goog)-signature)=(?<said>[\\w%+/=-]{32,512})',
-    '\\b(?:mysqli?_connect|new mysqli|new PDO|getConnection|NetworkCredential|UsernamePasswordCredentials|HTTPBasicAuth|WiFi\\.begin)\\(\\s{0,5}(?:["\'][^"\'\\n]{0,120}["\']\\s{0,5},\\s{0,5}){1,2}["\'](?<said>[^"\'\\s]{6,100})(?=["\'])'].join('|'), 'gi')]);
+    '\\b(?:mysqli?_connect|new mysqli|new PDO|getConnection|NetworkCredential|UsernamePasswordCredentials|HTTPBasicAuth|WiFi\\.begin)\\(\\s{0,5}(?:["\'][^"\'\\n]{0,120}["\']\\s{0,5},\\s{0,5}){1,2}["\'](?<said>[^"\'\\s]{6,100})(?=["\'])'].join('|'), 'gi')]].map(([kind, shape]) => [kind, new RegExp(shape.source.replace(/(?<=^|\||\(|\(\?:)\\b/g, () => BEGIN), shape.flags)]));
 const MADE_UP = /0123456789|1234567890|9876543210|abcdefgh|ABCDEFGH|EXAMPLE(?:KEY)?$|^(?:0x)?(?:[0-9A-F]{16}|[0-9A-F]{40})$/; // for a test or a manual, or the id of a GPG key
+// The 200 pairs of letters that stand beside each other most often in words, in code and in language. Drawn letters have few of them, and so have letters typed at random.
+const PAIRS = new Set('ab ac ad ag ai al am an ap ar as at au ba be bi bl bo bu ca ce ch ci ck cl cm co cr ct cu da dd de di do dr ds ea ec ed ee ef eg el em en ep eq er es et ev ew ex ey fa fe ff fi fl fo fr fu ga ge gi gn gr ha he hi ho ia ib ic id ie if ig il im in io ip ir is it iv iz ke la le li ll lo ls lt lu ly ma me mi mo mp ms na nc nd ne nf ng ni no ns nt nu ob oc od of og oi ok ol om on oo op or os ot ou ov ow pa pe ph pi pl po pp pr pt pu qu ra rc rd re ri rl rm rn ro rr rs rt ru ry sa sc se sh si sk sl so sp ss st su ta tc te th ti tl to tr ts tt tu ty ub ue ui ul um un up ur us ut va ve vi we xt yp ze'.split(' '));
+const MANUAL = /pa(ss|55)w|secret|kennwort|example|beispiel|change.?me|dummy|your|xxx/i; // what manuals write in place of a password
+function pairs(text) { // -> how many pairs of letters it has, and how many of them are rare ones
+  let all = 0, rare = 0; const low = text.toLowerCase();
+  for (let i = 1; i < low.length; i++) { const two = low.slice(i - 1, i + 1); if (/^[a-z]{2}$/.test(two)) { all++; if (!PAIRS.has(two)) rare++; } }
+  return [all, rare];
+}
+function odd(value) { // no words: of eight pairs of letters or more, most are rare ones. A password without a digit shows itself by that, and so does a key that looks like a path: of a path the longest part counts
+  const part = value.split('/').reduce((a, b) => (b.length > a.length ? b : a)), low = part.toLowerCase(), [all, rare] = pairs(part);
+  if (/[^\x20-\x7e]/.test(value) || MANUAL.test(low) || part.match(/[a-z]{10,}|[A-Z]{10,}/g)?.every((run) => [...run].every((c, i) => !i || run[i - 1] < c))) return false; // a word of another language, mysecretpassword, and the letters of an alphabet in their order
+  if (/^(?=.*[a-z])(?=.*[A-Z])[\w+=]{10,}$/.test(part) && (part !== value || !/[^a-z]/i.test(part)) && pieces(part) > part.length / 2.5) return true;
+  return all > 7 && rare > all * (/^[a-z]{16}$/.test(value) ? 0.34 : 0.5) && new Set(low).size > 5; // 16 small letters: an app password of Google. Not one letter again and again
+}
 const NAME = /^_{0,2}[A-Z][A-Z\d]*(?:_[A-Z\d]+)+$/, PART = /^(?:[a-z]{1,14}\d{0,3}[a-z]{0,10}|\d{1,4}[a-z]{0,2})$/i; // a constant; a word with one number at most
-const names = (value) => { const parts = value.replace(/^_{1,2}(?=[a-z\d])/i, '').split(/[-_.:/]+/); return parts.length > 1 && parts.every((p) => PART.test(p)); }; // such words with separators: output_cost_above_272k, EuroBERT/EuroBERT-210m
-const STRONG = /secret|passw|credential|(?:api|access|private|signing|encryption|account|app|auth|client|master)[_-]?key/i, named = (value, name) => !STRONG.test(name) && /[a-z]/.test(value) && names(value); // behind token or an unusual name words are no secret; behind "api key" they can be
-function random(value) { // letters and digits, well mixed; not an address, a path, a variable or plain words
-  if (MADE_UP.test(value) || /^([a-z]+:\/\/|\.{0,2}\/|~\/|[$%]\w|[a-z]:\\)/i.test(value) || /^(([a-z]+\d?|\d{1,4})[-_.:/])*[a-z]*[-_.]?v?\d{0,4}$/i.test(value) || NAME.test(value)) return false;
+const names = (value) => { const parts = value.replace(/^_{1,2}(?=[a-z\d])/i, '').split(/[-_.:/]+/); return parts.length > 1 && parts.every((p) => PART.test(p)) && !odd(value); }; // such words with separators: output_cost_above_272k, EuroBERT/EuroBERT-210m
+const STRONG = /secret|passw|credential|(?:api|access|private|signing|encryption|account|app|auth|client|master)[_-]?key/i, named = (value, name) => !STRONG.test(name) && (/^0x[\da-f]{40}$/i.test(value) || (/[a-z]/.test(value) && names(value))); // behind token or an unusual name words are no secret, nor is the address of a wallet or a contract; behind "api key" they can be
+function random(value) { // letters and digits, well mixed, or letters that make no words; not an address, a path, a variable or plain words
+  const strange = odd(value); if (MADE_UP.test(value) || /^([a-z][\w+.-]*:\/\/|~\/|[$%]\w|[a-z]:\\)/i.test(value) || NAME.test(value) || (!strange && /^\.{0,2}\/|^(([a-z]+\d?|\d{1,4})[-_.:/])*[a-z]*[-_.]?v?\d{0,4}$/i.test(value))) return false;
   const times = {}; for (const c of value) times[c] = (times[c] ?? 0) + 1;
   const bits = -Object.values(times).reduce((sum, n) => sum + (n / value.length) * Math.log2(n / value.length), 0);
-  return /[a-z]/i.test(value) && /\d/.test(value) && bits >= 2.8;
+  return /[a-z]/i.test(value) && (strange || /\d/.test(value)) && bits >= 2.8;
 }
+const pieces = (word) => word.match(/[A-Z]?[a-z]+|[A-Z]+|\d+/g)?.length ?? 0;
 function mixed(value, loud) { // a word of a machine: its words and numbers have fewer than four signs on average. Not a public key, a path or a name of a cache; a UUID only for a loud name, such as MAIL_KEY
-  const word = value.replace(/[^a-z0-9]/gi, ''), pieces = word.match(/[A-Z]?[a-z]+|[A-Z]+|\d+/g) ?? [];
-  return random(value) && pieces.length >= word.length / (word.length < 18 ? 1.9 : 4) && (loud || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value)) && !/^([Ll]inux-|macOS-|[Ww]indows-|pk_|AAAA[BCE]|MII[BC]I|MIGf|MFkw|MHYw|MCow|[a-z]{3,}([-_][a-z\d]+)*\/)/.test(value);
+  const word = value.replace(/[^a-z0-9]/gi, '');
+  return random(value) && pieces(word) >= word.length / (word.length < 18 ? 1.9 : 4) && (loud || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value)) && !/^([Ll]inux-|macOS-|[Ww]indows-|AAAA[BCE]|MII[BC]I|MIGf|MFkw|MHYw|MCow)/.test(value) && (odd(value) || !/^[a-z]{3,}([-_][a-z\d]+)*\//.test(value));
 }
-const RULE = /^[@.#][\w./-]+$|&&|\|\||\{\{|\\u[\da-f]{4}|\(\?|^[a-z][\w+]*:\/\/|^arn:|^os\.environ\b|^\d{4}-\d\d-\d\dT|^([a-z_]+([:=][\w.]+)?[|,])+[a-z_]+([:=][\w.]+)?$/i; // what stands in code and settings in place of a value: a selector, a condition, an address, a date, a rule for passwords
-const DUMMY = /^[$%<{]|^\.{0,2}\/|[\w.]\/\w|[$#%]\{|:\/\/|pa(ss|55)w|secret|kennwort|example|beispiel|change.?me|dummy|your|xxx|\*{3}|^\d{4}-\d\d-\d\d|^0?12345\d*$|\\x[\da-f]{2}/i, CODE = /==|=>|->|::|^[!*&+-]?[a-z_$][\w$]*[.[?(]|^[!*&]\w+$|^0x[\da-f]+$|^(?:Big)?(?:Ui|I)nt\d+\w*$/i;
-const plain = (value) => /^[\w./-]+$/.test(value) && !/\d{4}|(?<![a-z\d])(?!v\d)[a-z](?![a-z])/.test(value) && value.match(/[A-Z][a-z]{3}/g)?.length > 1; // a class or a model: at least two words with a capital, no longer number, no letter alone
-function chosen(value, bare) { // letters and digits, or many digits; not a reference, a rule for passwords, a date, a dummy, the name of a constant, or code
+const RULE = /^[@.#][\w./-]+$|^\w+\?\.\w|&&|\|\||\{\{|\\u[\da-f]{4}|\(\?|^[a-z][\w+.-]*:\/\/|^arn:|^os\.environ\b|^\d{4}-\d\d-\d\dT|^([a-z_]+([:=][\w.]+)?[|,])+[a-z_]+([:=][\w.]+)?$/i; // what stands in code and settings in place of a value: a selector, a condition, an address, a date, a rule for passwords
+const PATH = /^\.{0,2}\/|[\w.]\/\w/, DUMMY = /^[$%<{]|[$#%]\{|:\/\/|\*{3}|^\d{4}-\d\d-\d\d|^0?12345\d*$|\\x[\da-f]{2}/i, CODE = /==|=>|->|::|^[!*&+-]?[a-z_$][\w$]*(?:[.[(]|\?.|(?<!\d{4})\?$)|^[!*&]\w+$|^0x[\da-f]+$|^(?:Big)?(?:Ui|I)nt\d+\w*$/i;
+const plain = (value) => /^[\w./-]+$/.test(value) && !odd(value) && !/\d{4}|(?<![a-z\d])(?!v\d)[a-z](?![a-z])/.test(value) && value.match(/[A-Z][a-z]{3}/g)?.length > 1; // a class or a model: at least two words with a capital, no longer number, no letter alone
+function chosen(value, bare) { // letters and digits, many digits, or letters that make no words; not a reference, a rule for passwords, a date, a dummy, the name of a constant, or code
   const word = value.replace(/[,;.]+$/, '');
-  return word.length >= 10 && /\d/.test(word) && (/[a-z]/i.test(word) || /^\d{16,}$/.test(word)) && !MADE_UP.test(word) && !RULE.test(word) && !DUMMY.test(word) && !NAME.test(word) && !(bare && CODE.test(word));
+  const strange = odd(word) || (!/[^\x20-\x7e]/.test(word) && /[a-z]/.test(word) && /[A-Z]/.test(word) && (word.match(/[A-Z]?[a-z]+|[A-Z]+|\d+|[!@#%^&*+=?~]/g)?.length ?? 0) > word.length / 2.2); // or letters with signs among them
+  return word.length >= 10 && (strange || (/\d/.test(word) && (/[a-z]/i.test(word) || /^\d{16,}$/.test(word)) && !PATH.test(word))) && !MADE_UP.test(word) && !RULE.test(word) && !DUMMY.test(word) && !MANUAL.test(word) && !NAME.test(word) && !(bare && CODE.test(word));
 }
 // A table with a column for passwords, in Markdown or CSV: [value, where it stands]. Its head holds plain names only, and each row below it, up to 500, has as many cells.
 const WORD = new RegExp(`${PASS}|pass|pw`, 'i'), CELLS = /^[\w \t."*/äöüßÄÖÜ\x80-\xff-]*\r?$/i, HEAD = new RegExp(`^[\\s"*]*(?:${PASS}|pass|pw)[\\s"*]*$`, 'i');
@@ -149,21 +191,38 @@ export function* columns(text) { // one way through the lines, so that a long ta
     at += line.length + 1; n++;
   }
 }
-const counts = ({ key, loose, quoted, bare, said }, name) => (key ? mixed(key, /^[A-Z_]+[^a-zA-Z_]/.test(name)) && !named(key, name) : loose ? random(loose) && !RULE.test(loose) && !plain(loose) && !named(loose, name) : said ? /[\d\W]/.test(said) && !DUMMY.test(said) : chosen(quoted ?? bare, bare));
-export function secrets(text) { // -> [{ kind, value, line, loose }]
+// A name in small letters that only begins like a key: behind its first words it goes on in words (tss_ecdsa_secp256k1_keygen_round1). Not when it holds a long hex number
+const spelled = (value) => { const rest = value.replace(/^[a-z]+([_-][a-z]+)*[_-]/i, ''), [all, rare] = pairs(rest); return !(/[a-z]/.test(rest) && /[A-Z]/.test(rest)) && all > 9 && rare < all * 0.3 && !/[\da-f]{20}/i.test(value); };
+// Letters alone behind a name that says what stands there: secretName, password_field
+const LABEL = /(?:name|header|field|input|label|hint|ref|file|path|store|provider|type)[\\"'\]]{0,4}[\s:=>("'`]*$/i, label = (value, name) => !/\d/.test(value) && LABEL.test(name);
+const counts = ({ first, key, loose, quoted, bare, said, four, phrase }, name) => (first ? random(first) && !spelled(first) : four ? random(four.replace(/[^a-z\d]/gi, '')) : phrase ? !/\b([a-z]+)[ ,]+\1[ ,]+\1\b|^(?:[a-z]+[ ,]+){0,11}(?:the|and|these|them|your|are|for|with|down|words)\b/i.test(phrase) : key ? mixed(key, /^[A-Z_]+[^a-zA-Z_]/.test(name)) && !named(key, name) : loose ? random(loose) && !RULE.test(loose) && !plain(loose) && !named(loose, name) && !label(loose, name) : said ? (/[\d\W]/.test(said) || odd(said)) && !DUMMY.test(said) && !MANUAL.test(said) && (odd(said) || !PATH.test(said)) : chosen(quoted ?? bare, bare) && !label(quoted ?? bare, name));
+// What every page of an app may show: the anon key of Supabase, whose middle part says so, and the public keys of Stripe, Clerk, Mapbox, Langfuse, PostHog and RevenueCat (pk_ alone is none: Klaviyo and ClickUp begin their secret ones so). The first is taken out before the search, sign for sign, so that a secret beside it is still seen
+const PUBLIC = /^(?:pk_(?:live|test)_|pk\.eyJ|pk-lf-|phc_|sb_publishable_|(?:appl|goog)_)/, ANON = new RegExp(`${BEGIN}eyJ(?:(?!-eyJ)[\\w-]){10,2000}\\.(eyJ[\\w-]{10,4000})\\.[\\w-]{10,1000}`, 'g');
+const without = (text) => (text.includes('eyJ') ? text.replace(ANON, (all, middle) => { try { const says = JSON.parse(Buffer.from(middle, 'base64url')); return says.role === 'anon' && (says.iss === undefined ? says.exp - says.iat > 1e8 /* its first projects: ten years, and a guest of another app stays for hours */ : /^supabase(?:-demo)?$/.test(says.iss)) && Object.keys(says).every((k) => ['iss', 'ref', 'role', 'iat', 'exp'].includes(k)) ? '.'.repeat(all.length) : all; } catch { return all; } }) : text);
+// Words and numbers behind sk-: the folder C:\repos\tsk-1234-fix-the-login, or a branch of a team called SK. Elsewhere somebody can have made a key of words. Measured: of 220,000 drawn keys of eleven kinds it took one for words
+const SPOKEN = /^sk-(?:(?:[a-z]{1,30}\d{0,4}[a-z]{0,3}|\d{1,14}[a-z]{0,2})[-_])+(?:[a-z]{1,30}\d{0,4}[a-z]{0,3}|\d{1,14}[a-z]{0,2})$/i;
+export function secrets(text, name = false) { // -> [{ kind, value, line, loose }]; name: the text is a name of a file or a branch
+  const seenText = without(text);
   const found = [], sure = [], seen = new Set(), call = (end, value) => /^[([]/.test(text[end] ?? '') && !/["'`]/.test(text[end - value.length - 1]);
-  for (const [kind, shape] of KINDS) for (let m = (shape.lastIndex = 0, shape.exec(text)); m; m = shape.exec(text)) {
+  for (const [kind, shape] of kinds()) for (let m = (shape.lastIndex = 0, shape.exec(seenText)); m; m = shape.exec(seenText)) {
     let value = m.groups ? Object.values(m.groups).find(Boolean) : m[0] === m[1] + m[2] ? m[0] : m[2] || m[1] || m[0], end = m.index + m[0].length; const at = m.index; // of a key with headers: the lines below them
-    if (m.groups && (!counts(m.groups, m[0].slice(0, -value.length)) || call(end, value) || seen.has(end - value.length) || sure.some((f) => f.at < end && f.end > at))) { if (/["'`\\]/.test(text[end] ?? '')) shape.lastIndex = end - value.length; continue; } // found already, by its shape or another name; or no secret: words in quotes can be the next name
-    if (m.groups) { seen.add(end - value.length); while (value.length > 500 && /[\w+/=-]/.test(text[end] ?? '')) value += text[end++]; } // the whole of a very long one
-    const f = { kind, value, loose: !!m.groups, at, end }; found.push(f); if (!f.loose) sure.push(f);
+    if (m.groups && (PUBLIC.test(value) || !counts(m.groups, m[0].slice(0, -value.length)) || call(end, value) || seen.has(end - value.length) || sure.some((f) => f.at < end && f.end > at))) { if (/["'`\\]/.test(text[end] ?? '')) shape.lastIndex = Math.max(at + 1, end - value.length); continue; } // found already, by its shape or another name; or no secret: words in quotes can be the next name
+    if (m.groups) { seen.add(end - value.length); value = text.slice(end - value.length, end); while (value.length > 500 && /[\w+/=-]/.test(text[end] ?? '')) value += text[end++]; } // the whole of a very long one
+    if ((name || /\\[nrt]/.test(seenText.slice(Math.max(0, at - 2), at))) && SPOKEN.test(value)) continue;
+    const f = { kind, value, loose: !!m.groups && !m.groups.first, at, end }; found.push(f); if (!f.loose) sure.push(f);
   }
   for (const [value, at] of columns(text)) if (!found.some((f) => f.at < at + value.length && f.end > at)) found.push({ kind: 'password in a table', value, loose: true, at, end: at + value.length });
   let line = 1, from = 0;
   for (const f of found.sort((a, b) => a.at - b.at)) { line += text.slice(from, f.at).split('\n').length - 1; from = f.at; f.line = line; }
   return found;
 }
-export const mask = (text, loose = true) => [...new Map(secrets(text).filter((f) => loose || !f.loose).map((f) => [f.value, f])).values()].sort((a, b) => b.value.length - a.value.length) // each value once
+const shut = new Set(); // values that stand in names: hidden wherever the answer repeats them
+export function keysIn(names) { // -> [value, kind, name]: the keys in names of files, branches and tags. wget keeps ?token=... in a name; each of those is read by itself, so that two names make no pair
+  const plain = names.map((n) => n.replace(/[\r\n]+/g, ' ')), at = (n, loose) => secrets(n, true).filter((h) => h.loose === loose || !loose && !h.loose);
+  const sure = at(lined(plain), false).map((h) => [h.value, h.kind, plain[h.line - 1]]), odd = plain.filter((n) => n.includes('=')).flatMap((n) => at(n, true).map((h) => [h.value, h.kind, n]));
+  const hits = [...new Map([...sure, ...odd].map((h) => [h[0], h])).values()]; for (const [value] of hits) shut.add(value); return hits;
+}
+export const mask = (text, loose = true, name = false) => [...new Map(secrets(text, name).filter((f) => loose || !f.loose).map((f) => [f.value, f])).values()].sort((a, b) => b.value.length - a.value.length) // each value once
   .reduce((t, f) => t.replaceAll(f.value, `[hidden: ${f.kind}]`), text);
 export const quoted = (text) => { // it cannot end its own quotes
   const words = mask(text).replaceAll('"', "'"); return `"${words.length > 72 ? `${words.slice(0, 70)}...` : words}"`;
@@ -175,11 +234,11 @@ const SECRET = [['environment file', /^(\.env(\d+|[^a-z0-9].*)?|.+\.env|\.envrc|
   ['key file', /^(id_(rsa|dsa|ecdsa|ed25519)(_sk)?|.+\.(pem|key|p8|p12|pfx|jks|keystore|kdbx?|ppk|ovpn))$/i],
   ['credentials file', /^(\.(npmrc|pypirc|netrc|pgpass|my\.cnf|htpasswd|dockercfg|git-credentials|s3cfg|boto|dev\.vars)|_netrc|kubeconfig(\.\w+)?)$/i],
   ['credentials file', /^(.+\.tfvars(\.json)?|.+\.tfstate(\..+)?|\.?vault[._-]?(pass\w*|token)(\.txt)?|passwords?\.(txt|docx?|xlsx?|csv))$/i],
-  ['credentials file', /^(credentials|secrets?\.\w+|.*(credential|client.?secret|service.?account).*\.(json|ya?ml|toml|ini|csv|txt|cfg|conf))$/i]];
+  ['sign-in of a browser', /(^|\/)\.auth\/.+\.json$|(^|\/)storage[._-]?state[^/]*\.json$/i], ['credentials file', /^(credentials|secrets?\.\w+|.*(credential|client.?secret|service.?account).*\.(json|ya?ml|toml|ini|csv|txt|cfg|conf))$/i]];
 const ASK = [['data', /\.(csv|tsv|xlsx?|ods|parquet|avro|jsonl|ndjson|sqlite3?|db3?|mdb|accdb|rdb|mbox|pst|eml|vcf)$/i],
   ['dump', /(dump|backup).*\.sql$|\.(du?mp|bak|hprof|sql\.\w+)$/i], ['log', /\.(log(\.\d+)?|har)$/i], ['archive', /\.(zip|tar|t?gz|t?bz2?|xz|zst|7z|rar)$/i]];
-export function privacy(e) { // -> { kind, secret } or undefined; of a renamed file both names count
-  for (const path of [e.path, ...e.old.map((x) => x.path)]) {
+export function privacy(e) { // -> { kind, secret } or undefined; of a renamed file both names count, and what an earlier commit called it (`was`)
+  for (const path of [e.path, ...e.old.map((x) => x.path), ...(e.was ? [e.was] : [])]) {
     const name = basename(path), names = [name, name.replace(COPY, ''), path], kind = (list) => list.find(([, x]) => names.some((n) => x.test(n)))?.[0];
     const secret = kind(SECRET);
     if (!/(^|[._-])(example|sample|template|dist)([._-]|$)/i.test(name) && (secret ?? kind(ASK))) return { kind: secret ?? kind(ASK), secret: !!secret };
@@ -225,7 +284,12 @@ export function diff([command, ...args], input) { // -> [{ commit, status, mode,
   return list;
 }
 const EACH = ['diff-tree', '--stdin', '--root', '-c', '-M', '--combined-all-paths']; // of a merge: what no parent had
-export const byCommit = (commits) => (commits.length ? diff(EACH, lined(commits)) : []);
+export const byCommit = (commits) => followed(commits.length ? diff(EACH, lined(commits)) : []);
+export function followed(list, seen = list) { // a private file stays private under the name that a later commit gives it, also in `seen`: other views of the same files
+  const was = new Map(); for (const e of list) for (const { path } of e.old) if (path !== e.path && (was.has(path) || privacy({ path, old: [] }))) was.set(e.path, was.get(path) ?? path);
+  for (const e of was.size ? seen : []) if (was.has(e.path)) e.was = was.get(e.path);
+  return list;
+}
 export function contents(specs) { // the id of each `<commit>:<path>`, or null
   if (specs.some((s) => s.includes('\n'))) cannot('a file has a line break in its name');
   return rows(git(['cat-file', '--batch-check'], { input: lined(specs) })).map((l) => (/ (missing|ambiguous)$/.test(l) ? null : l.split(' ')[0]));
@@ -239,7 +303,12 @@ export function status(all) { // -> [{ status, path }] of the files that are not
     return { status: conflict ? 'U' : /D/.test(letters) ? 'D' : /A/.test(letters) ? 'A' : 'M', path, old: [] };
   });
 }
-export function read(ids, use, most = 5e6) { // calls use(id, its text, or null and why it was not read) for each stored file or message; most: bytes
+// The text of a file, byte by byte, or null when it is binary. wide: Windows PowerShell writes UTF-16, told by its first two bytes, and that is given as it would stand in UTF-8, like all the others.
+export function textOf(body, wide) {
+  const mark = wide && body.length > 1 ? body.readUInt16BE(0) : 0, two = (mark === 0xfffe || mark === 0xfeff) && Buffer.from(body.subarray(2, body.length - (body.length % 2)));
+  const all = two ? Buffer.from((mark === 0xfeff ? two.swap16() : two).toString('utf16le')) : body; return all.subarray(0, 8000).includes(0) ? null : all.toString('latin1');
+}
+export function read(ids, use, most = 5e6, wide) { // calls use(id, its text, or null and why it was not read) for each stored file or message; most: bytes; wide: also what is in UTF-16
   const sizes = ids.length ? rows(git(['cat-file', '--batch-check=%(objectsize)'], { input: lined(ids) })).map(Number) : [];
   const size = new Map(ids.map((id, i) => [id, sizes[i]])), fits = (id) => size.get(id) <= most; // NaN: not in this clone
   for (const id of ids) if (!fits(id)) use(id, null, size.get(id) ? `over ${most / 1e6} MB` : 'not in this clone');
@@ -247,7 +316,7 @@ export function read(ids, use, most = 5e6) { // calls use(id, its text, or null 
     const out = git(['cat-file', '--batch'], { input: lined(group), bytes: true });
     for (let at = 0; at < out.length;) { // `<id> <type> <size>`, a new line, the bytes, a new line
       const start = out.indexOf(10, at) + 1, [id, , n] = out.toString('latin1', at, start - 1).split(' '), body = out.subarray(start, start + Number(n));
-      const binary = body.subarray(0, 8000).includes(0); use(id, binary ? null : body.toString('latin1'), binary ? 'binary' : '');
+      const text = textOf(body, wide); use(id, text, text === null ? 'binary' : '');
       at = start + Number(n) + 1;
     }
   }
@@ -373,9 +442,15 @@ export function pushedTo(server, other) { // the branch checked out here -> { ho
 // One form that a POSIX shell and PowerShell read alike, or '': a branch can be named x$(command), and PowerShell takes typographic quotes for quotes and loses a "
 export const typed = (x) => (/^[\w./:+-][\w./:+=@-]*$/.test(x) ? x : !/["'\u2018-\u201b]/.test(x) ? `'${x}'` : /["\u201c-\u201e$`\\!]/.test(x) ? '' : `"${x}"`);
 export const shell = (...parts) => { // a text with commands in it: each list holds the words of one
-  const odd = parts.filter(Array.isArray).flat().find((x) => !typed(x)); return odd === undefined ? parts.map((p) => (Array.isArray(p) ? p.map(typed).join(' ') : p)).join('')
+  const words = parts.filter(Array.isArray).flat(), odd = words.find((x) => !typed(x)); if (words.some((x) => [...shut].some((v) => x.includes(v)))) return 'no command, because a name in it holds what looks like a key: it needs another name first';
+  return odd === undefined ? parts.map((p) => (Array.isArray(p) ? p.map(typed).join(' ') : p)).join('')
     : `no command, because ${odd} holds signs that shells read in different ways: it needs another name first`;
 };
+export function ours(name) { // one of these programs, as a command from here names it: with its folder -> '' when it is not here: each skill has only what it needs
+  const file = join(dirname(fileURLToPath(import.meta.url)), name); if (!existsSync(file)) return '';
+  const near = relative(process.cwd(), file), path = (near.startsWith('..') || isAbsolute(near) ? file : near).split('\\').join('/');
+  return path.startsWith('-') ? `./${path}` : path; // shell() tells when no shell takes it as it stands
+}
 export const howMuch = (commits, files, tags) => `${plural(commits.length, 'commit')} (${plural(files, 'file')})${
   tags.length ? ` and ${plural(tags.length, 'tag message')}` : ''}`;
 // ---- The answer: a first line with the result, then one fact on each line, `label: subject (note, note)`
@@ -425,11 +500,11 @@ export function openIn(ref) {
   return found.find((x) => x.why) ?? found[0];
 }
 export function start(help, options, answer) { // runs one question; `answer` gives the first line, an exit code and a patch
-  let first, code = 0, patch = '', o = {};
+  let first, code = 0, patch = '', o = {}; const old = parseInt(process.versions.node, 10) < 24; // such a Node cannot build the patterns that `mask` needs
   process.stdout.on('error', () => process.exit()); // nobody reads on, as with `| head`
   try {
     if (/^(-h|(--)?help)$/.test(process.argv.slice(2).join(' '))) { process.stdout.write(`${help}\n`); return; }
-    if (parseInt(process.versions.node, 10) < 24) cannot(`this needs Node.js 24 or later, and this is Node ${process.versions.node}`);
+    if (old) cannot(`this needs Node.js 24 or later, and this is Node ${process.versions.node}`);
     const types = Object.fromEntries(['all', ...options].map((k) => [k.replace('=', ''), { type: k.endsWith('=') ? 'string' : 'boolean' }]));
     try { o = util.parseArgs({ options: types, allowPositionals: true }); } catch (e) { wrong(e.message.split(/\.\s/)[0]); }
     // Started where .git is: in a folder of the project that is laid out as a repository, a git before 2.38 would take the settings that lie there.
@@ -444,6 +519,6 @@ export function start(help, options, answer) { // runs one question; `answer` gi
   }
   const lines = [first, ...(code === 2 ? [] : (o.values?.all ? facts : shorten()).map((f) => line(f.label, f.subject, f.notes)))].map(visible);
   const end = patch || (o.values?.patch && code < 2) ? `${patch}end of patch\n` : ''; // also when no file can be shown
-  process.stdout.write(`${mask(uniq(lines).join('\n'), false)}\n${code === 2 ? `${help}\n` : ''}${end}`);
+  process.stdout.write([...shut].sort((a, b) => b.length - a.length).reduce((t, v) => t.replaceAll(v, '[hidden: value in a name]'), `${old ? first : mask(uniq(lines).join('\n'), false, true)}\n${code === 2 ? `${help}\n` : ''}${end}`));
   process.exitCode = code;
 }

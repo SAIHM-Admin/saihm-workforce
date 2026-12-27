@@ -1,6 +1,6 @@
 ---
 name: saihm-what-worked
-description: "Keeps what worked, what failed and why, looks it up before the step where it helps, and gathers the lessons that the user's agents have learned. Use when a task or an incident ends, before a push, a release, a migration, a long test run or a brief for another agent, or when agents should learn from each other. Load this skill with no other call beside it."
+description: "Saves what worked and what failed for all of the user's agents, not only in this app's own memory, and looks it up before the step where it helps. Use when a task or a problem is over and something was learned, and before a push, release, migration or long run. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

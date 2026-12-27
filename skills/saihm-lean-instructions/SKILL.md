@@ -1,6 +1,6 @@
 ---
 name: saihm-lean-instructions
-description: "Trims CLAUDE.md, AGENTS.md, GEMINI.md and other instruction files: removes repeats and stale lines, moves detailed workflows into skills or linked files, and lists every line moved or cut, editing only on a yes. Use when instruction files grow long or rules buried in a long file get ignored. For rule checks, see saihm-rules-check. Load this skill with no other call beside it."
+description: "Proposes shorter instruction files, lists every line moved or cut, and edits only on a yes. Use when CLAUDE.md, AGENTS.md or GEMINI.md is too long, or the agent ignores parts of it. Rule checks: saihm-rules-check. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -14,7 +14,7 @@ Print no key, password or token, not even inside an error message. Where others 
 2. **Look up every name** in them, those in hard rules too: is the command, script, file, folder or version still there?
 3. **Sort every line:**
    - It stays, word for word: a hard rule (never, must, always, do not, only, before X do Y), even when what it names is gone, and a line that sets up SAIHM or SHM memory.
-   - It is cut: a repeat of a line that the same tool loads (CLAUDE.md, AGENTS.md and GEMINI.md can serve different tools), a line about something that is gone, not just missing here (a tool, an ignored or built file, another project's file), and what the agent sees in the code anyway.
+   - It is cut: a repeat of a line that the same tool loads (CLAUDE.md, AGENTS.md and GEMINI.md can serve different tools; of a line in the file of a folder and of the one above it, the upper one stays), a line about something that is gone, not just missing here (a tool, an ignored or built file, another project's file), and what the agent sees in the code anyway.
    - It moves, only to where the same tools find it: the detailed steps of one job into a skill or a linked document, a rule for one folder into that folder's file, a personal preference into the user's personal file or, through saihm-configure, their SAIHM profile. Unless the user names it, a team's rule stays in the project's files, and a line of the personal file goes into no repository.
    - It is a secret: it is cut, and the diff shows its kind in its place.
 

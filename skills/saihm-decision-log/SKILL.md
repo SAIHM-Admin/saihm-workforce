@@ -1,6 +1,6 @@
 ---
 name: saihm-decision-log
-description: "Records each decision with its reasons, rejected options, owner, date and revisit condition, and checks past decisions before a change that might contradict one, across repositories and tools. Use when deciding, when a change touches earlier work, or when someone asks why something was built that way. For an options menu, use saihm-decision-menus. Load this skill with no other call beside it: it says what to call first."
+description: "Looks up and records decisions with reasons and rejected options. Use when the user asks \"why did we do it this way?\", decides something, or wants to change or remove what somebody may have done on purpose. To choose from a menu: saihm-decision-menus. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

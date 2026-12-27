@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: see LICENSE.txt of this skill
 // where.mjs: does the work of a commit stand in the branch that is checked out here? It compares each file with what the commit left there and gives
 // facts, no verdict. When something differs it asks every server too (git fetch).
-import { WORDS, byCommit, byId, cannot, clean, commitOf, contents, covers, deepen, diff, edge, emptyTree, fetchAll, git, groups, isIn, lined, mask, peel,
-  plural, privacy, quoted, read, remotes, rows, run, say, short, start, status, uniq, wrong } from './git.mjs';
+import { WORDS, byCommit, byId, cannot, clean, commitOf, contents, covers, deepen, diff, edge, emptyTree, fetchAll, git, groups, isIn, keysIn, lined, mask, peel,
+  plural, privacy, quoted, read, remotes, rows, run, say, shell, short, start, status, uniq, wrong } from './git.mjs';
 
 const HELP = `node where.mjs <commit> [<path>...]   does the work of that commit stand in the branch checked out here? Paths: only these files of it
 "here: all 3 files": each is exactly as the commit left it
@@ -24,10 +24,12 @@ function about(id) { // a commit: its id, day and title
   return cards.get(id);
 }
 function workOf(commit, want) { // the files that the commit changed: as it left them, `old`: before it, `now`: here, when that is not the same
-  const did = diff(['diff-tree', '--no-renames', peel(`${commit}^1`) || emptyTree(), commit]).filter((e) => !want.length || want.some((p) => covers(p, e.path)));
+  const all = diff(['diff-tree', '--no-renames', peel(`${commit}^1`) || emptyTree(), commit]), did = all.filter((e) => !want.length || want.some((p) => covers(p, e.path)));
+  keysIn(uniq([...want, ...all.map((e) => e.path)])); const moved = all.some((e) => e.status === 'D' && privacy(e)); // one of the others can be the private one that went, under another name
   if (!did.length && want.length) wrong("that commit did not change these paths (paths count from the project's top folder)");
+  for (const p of want) if (!all.some((e) => covers(p, e.path))) say('not in this commit', p, [`run this again with the commit that changed it: ${shell(['git', 'log', '-1', '--format=%h', '--', `:(top,literal)${p}`])}`]);
   const now = new Map(diff(['diff-tree', '--no-renames', commit, 'HEAD']).map((e) => [e.path, e]));
-  return did.map((e) => ({ ...e, now: now.get(e.path) }));
+  return did.map((e) => ({ ...e, now: now.get(e.path), closed: moved }));
 }
 function branches(...only) { // [name, commit] of the other branches, here and on the servers, and of the tags
   const current = branch(), gone = (r) => r.startsWith('refs/remotes/') && !asked.there.has(r);
@@ -69,7 +71,7 @@ function compare(e, text) { // e.sum: how many of the lines that the commit adde
   const { now, old: [was], spot } = e, texts = [e, was, spot ?? now].map((x) => (stored(x) ? text.get(x.id) : ['', ''])); e.why = texts.map(([, w]) => w).find(Boolean);
   const [left, before, here] = texts.map(([t]) => count(e.why ? '' : t)), added = over(left, before), out = over(before, left), have = over(here, before);
   e.sum = [both(added, have), both(added, added), both(out, over(before, here)), both(out, out)]; e.empty = !left.size; e.lacks = over(added, have); // the missing lines
-  const some = privacy(e) ? [] : [...e.lacks.keys()].sort((a, b) => before.has(a) - before.has(b)).slice(0, 3), safe = some.length && count(mask(texts[0][0]));
+  const some = privacy(e) || e.closed ? [] : [...e.lacks.keys()].sort((a, b) => before.has(a) - before.has(b)).slice(0, 3), safe = some.length && count(mask(texts[0][0]));
   e.not = uniq(some.map((l) => (safe.has(l) ? quoted(l) : '"[hidden]"'))).join(', '); // no part of a key
 }
 const utf8 = (t) => { const u = Buffer.from(t, 'latin1').toString(); return u.includes('\ufffd') ? t : u; };

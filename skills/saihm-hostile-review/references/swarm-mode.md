@@ -6,4 +6,4 @@ Several agents review together, one of them the lead.
 - Each agent saves what it found, also when it found nothing, as one record with the first line `FINDINGS <project>: <topic> at <commit>, round <two digits>, <angle>`, the commit as the lead wrote it.
 - The lead reads a round with one search, for example `"FINDINGS acme/shop: checkout 14:05 at 3f2a91c, round 02"`. An angle without a record did not run, so its round is not clean.
 - The lead decides on each finding: right, or rejected with a reason. The user gets one report with both, as in steps 4 and 5 of the skill, which also say when anything may be edited.
-- Without SAIHM, or when an agent has another SAIHM identity than the lead, it gives the lead its findings, or that it found none, in its answer: that counts as its record.
+- An agent without SAIHM, with another SAIHM identity than the lead, or whose save fails gives the lead its findings, or that it found none, in its answer: that counts as its record.

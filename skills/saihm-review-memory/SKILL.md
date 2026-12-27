@@ -1,6 +1,6 @@
 ---
 name: saihm-review-memory
-description: "Records review findings accepted, dismissed or fixed, with the reasons, so later reviews mark known items, look harder where bugs were found before, and flag only what is new. Use when recording a review verdict, before a review to check past verdicts, or when a reviewer keeps raising the same issue. For the review itself, use saihm-hostile-review. Load this skill with no other call beside it: it says what to call first."
+description: "Records what was accepted, dismissed or fixed and why, so that only new findings come up. Use when the user says that a review finding is wrong, intended or already known, a reviewer keeps raising it, or a new review is about to start. The review itself: saihm-hostile-review. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

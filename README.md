@@ -10,27 +10,27 @@ Browse all skills by the problem they solve: https://workforce.saihm.net
 
 New to these skills? Begin with one of these:
 
-- `saihm-save-tokens`: cuts token use in long or repeated work
+- `saihm-keep-secrets-out`: looks for keys and private data in what a push would send, old commits included
+- `saihm-explain-the-change`: writes commit messages and release notes with the real reasons, from your notes and decisions
+- `saihm-vet-dependencies`: checks a package before it goes in: its exact name, license, upkeep and known security problems
 - `saihm-continue-anywhere`: saves where the work stands, to go on in another session, tool or machine (needs SAIHM)
-- `saihm-rules-check`: checks finished work against the rules the agent was given
-- `saihm-hostile-review`: reviews code, prose or configuration as an adversary would: one round for a small job, more for a release
 - `saihm-decision-log`: records decisions with their reasons, and checks them before a change (needs SAIHM)
 
-To add one, put its name in this command and run it in your project's folder, or ask your AI agent to run it there:
+To add one, put its name in this command and run it in your project's folder (with Node.js 24 or later), or ask your AI agent to run it there:
 
 ```
-npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-save-tokens -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-secrets-out -a claude-code codex -y
 ```
 
 It adds the skill for Claude Code, Codex, Cursor and Gemini CLI, with no questions to answer. The screen names only Codex (`universal`) and Claude Code (`symlink`): Cursor and Gemini CLI read the same folder as Codex, `.agents/skills`, so the skill is there for them too. Then start a new session in your agent, so that it finds the skill.
 
-Your agent can choose a fitting skill by itself. To make sure that it looks for one, ask it to add this line to your instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI):
+Your agent can choose a fitting skill by itself. Codex needs the line below for that, even with a single skill, because it shows its model only the names of skills; in the other agents, the line makes sure that they look for one. Ask your agent to add it to your instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI):
 
 ```
 Before you start a task, and before every push, share or erase, check whether one of the saihm- skills fits, and use it.
 ```
 
-It helps most when you have many skills, use a small model or work in Codex. To start a skill yourself, type `/` and its name in Claude Code and Cursor, or `$` and its name in the Codex CLI and IDE extension (`@` in ChatGPT), for example `$saihm-save-tokens`. In an agent without either, such as Gemini CLI, ask for it by name. For the skills that need SAIHM, [SAIHM memory](#saihm-memory) shows how to add it.
+It helps most when you have many skills or use a small model. To start a skill yourself, type `/` and its name in Claude Code and Cursor, or `$` and its name in the Codex CLI and IDE extension (`@` in ChatGPT), for example `$saihm-keep-secrets-out`. In an agent without either, such as Gemini CLI, ask for it by name. For the skills that need SAIHM, [SAIHM memory](#saihm-memory) shows how to add it.
 
 ## Skills
 
@@ -155,7 +155,7 @@ Two skills do one job for all the others: `saihm-pass-work-on` shares a memory a
 
 ## Install
 
-Each command adds one category; take the categories you need. If you have the skills of `SAIHM-Admin/saihm-skills`, the [changelog](CHANGELOG.md) shows what is new in them and how to switch.
+Each command adds one category. Begin with one, or with the few skills that fit your work: an agent finds the right skill more easily among a few than among seventy, above all with a small, fast model. If you have the skills of `SAIHM-Admin/saihm-skills`, the [changelog](CHANGELOG.md) shows what is new in them and how to switch.
 
 Save tokens:
 
@@ -211,15 +211,9 @@ Set up SAIHM:
 npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-get-started saihm-connect-my-agents saihm-configure saihm-collect-tool-memories saihm-memory-checkup saihm-build-agents-with-memory saihm-agent-mailbox saihm-export-memories -a claude-code codex -y
 ```
 
-Every skill:
-
-```
-npx -y skills add SAIHM-Admin/saihm-workforce --skill "*" -a claude-code codex -y
-```
-
 To add one skill, name only that one: `npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-erase-safely -a claude-code codex -y`. Add `-g` at the end to install for every project; for another agent, put its name after `-a`. `npx -y skills` needs Node.js 22.20 or later; without it, download this repository and copy a folder from its `skills/` directory into your agent's skills folder.
 
-To bring the skills you added to a project up to date, run `npx -y skills update --source SAIHM-Admin/saihm-workforce` in its folder; to remove one, run `npx -y skills remove <its name>` there. Each asks one question: press Enter. For skills that you added with `-g`, put `-g` at the end here too.
+To bring the skills you added to a project up to date, run `npx -y skills update --source SAIHM-Admin/saihm-workforce -p` in its folder. To remove one, run `npx -y skills remove <its name>` there; it asks one question: press Enter. For skills that you added with `-g`, put `-g` at the end of both, in place of `-p`.
 
 Some skills bring small scripts that do one job the same way every time: they show what a push would send, stop a push in which they find a secret once you switch that on, or tell your agent what changed in another place. They need Node.js 24 or later, and git where they look at your repository; your AI client may ask you before it runs one.
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-weigh-options
-description: "Compares two or more approaches against agreed criteria such as cost, risk, effort and reversibility, with evidence for every score, recommends one and says what would change the answer. Use when asked which option is better or which one to take: a library, design, vendor, tool or approach. To record the choice, see saihm-decision-log. Load this skill with no other call beside it."
+description: "Compares options by agreed criteria with evidence, recommends one, and says what would change the answer. Use when the user asks \"A or B?\" or \"which is better?\", or cannot decide between tools, libraries, vendors or ways to do it. To record it: saihm-decision-log. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-architecture-health
-description: "Reviews a codebase's structure for tight coupling, unclear boundaries and growing complexity, finds hotspots from change history, and proposes up to five high-value improvements, each checked against recorded design decisions first. Use when a codebase feels hard to change, before a large feature, or when planning a refactor. Load this skill with no other call beside it: it says what to call first."
+description: "Finds the hotspots in the change history and proposes up to five improvements, checked against recorded decisions. Use when code is hard to change, the same files break again and again, somebody asks what to clean up or refactor first, or before a big feature. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

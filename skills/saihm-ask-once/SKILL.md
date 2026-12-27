@@ -1,6 +1,6 @@
 ---
 name: saihm-ask-once
-description: "Interviews the user before building, one question per message with a recommended answer, until goals, limits and acceptance criteria are clear, then saves them for later sessions; with nobody to ask, it lists its assumptions. Use for a new feature, a vague request, or a user tired of repeating context. For a choice, see saihm-decision-menus. Load this skill with no other call beside it: it says what to call first."
+description: "Asks one question per message with a recommended answer, then saves goals and limits so that nobody asks again. Use when a request is still vague, the user has an idea but has not thought it through, or wants all questions asked before the work starts. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

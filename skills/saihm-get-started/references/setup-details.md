@@ -6,7 +6,7 @@ First let the user run `npx -y @saihm/mcp-server-pro@latest --version` once: it 
 
 - **Claude Code:** `claude mcp add --scope user saihm -- npx -y @saihm/mcp-server-pro@latest` adds it for every project. SAIHM can also come as a plugin (`claude plugin list`): keep one of the two, never both.
 - **Codex:** `codex mcp add saihm -- npx -y @saihm/mcp-server-pro@latest`.
-- **Claude Desktop, Cursor, Gemini CLI and others:** the user adds this entry to the settings file, inside the list mcpServers that is there already:
+- **Claude Desktop, Cursor, Gemini CLI and others:** the user adds this entry to the settings file. Where the list mcpServers is there already, only the part `"saihm": { ... }` goes into it, beside the others:
 
   ```json
   {

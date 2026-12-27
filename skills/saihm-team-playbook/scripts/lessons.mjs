@@ -192,8 +192,8 @@ function records(lines) { // their texts, from JSON, or from text with "|" befor
 const words = (s) => ` ${s.normalize('NFKC').split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ')} `;
 const names = (list) => uniq(list.flatMap((who) => who.replace(/\([^)]*\)/g, '').split(/[,;&]|\sand\s/i).map((x) => x.trim()).filter(Boolean)));
 function calls(people, rule) { // the name that stands in the rule, also a given name alone
-  const first = (n) => (/^\p{Lu}\p{Ll}{2,}(?=\s)/u.exec(n) ?? []).filter((w) => !STEPS.includes(w.toLowerCase()));
-  return people.filter((n) => n.length > 1).flatMap((n) => [n, n[0].toUpperCase() + n.slice(1), ...first(n)]).find((n) => words(rule).includes(words(n)));
+  const first = (n) => (/^\p{Lu}(?:\p{Ll}{2,}|\p{Lu}{2,})(?=\s)/u.exec(n) ?? []).filter((w) => !STEPS.includes(w.toLowerCase()));
+  return people.filter((n) => n.length > 1).flatMap((n) => [n, n[0].toUpperCase() + n.slice(1), ...first(n)]).flatMap((n) => (n.length > 2 ? [n, n.toUpperCase(), n[0] + n.slice(1).toLowerCase()] : [n])).find((n) => words(rule).includes(words(n)));
 }
 function team([name, ...more]) {
   if (more.length || !/^[^:\p{Cc}]{1,60}$/u.test(name ?? '')) wrong('team needs the name of the team, in quotes when it has spaces, without a colon');
@@ -206,7 +206,8 @@ function team([name, ...more]) {
     const who = names(had.filter((x) => same(x[1]) === same(name)).map((x) => x[2])); if (!who.length) { leave(`no line "had by ${name}: <names>", so not for this team`, ''); continue; }
     const [step, rule, why] = form(first); if (all(/^withdrawn\b/i).length) why.unshift('withdrawn');
     if (why.length) { leave(why.join('; '), why.includes(KEY) || secrets(text).length ? '(not shown)' : rule); continue; }
-    const id = `${step}${words(rule)}`.toLowerCase(), x = lessons.get(id) ?? { step, rule, who: new Set(), cost: 0, seen: new Set(), newest: '' };
+    const id = `${step} ${rule.normalize('NFKC').toLowerCase().replace(/[,;:!?"'“”‘’()]|\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim()}`, // 10 and 10% are two rules
+      x = lessons.get(id) ?? { step, rule, who: new Set(), cost: 0, seen: new Set(), newest: '' };
     lessons.set(id, x); if (rule < x.rule) x.rule = rule; // always the same one
     for (const w of who) x.who.add(same(w));
     for (const date of all(/^seen\s*:.*/i).join().match(/\d{4}-\d\d-\d\d/g) ?? []) x.seen.add(date);

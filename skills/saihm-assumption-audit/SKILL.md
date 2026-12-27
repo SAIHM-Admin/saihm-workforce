@@ -1,6 +1,6 @@
 ---
 name: saihm-assumption-audit
-description: "Checks claims in an answer, plan or document against primary sources: each verified, contradicted or unsourced, with a quote. Use when asked to double-check claims or whether you are sure, when about to rely on a number, date, version, price or legal claim, or before an irreversible step. Not for finding bugs in code (saihm-hostile-review). Load this skill with no other call beside it."
+description: "Checks a claim at its source instead of from memory, and marks it right, wrong or without a source. Use when the user asks \"is that true?\" or \"are you sure?\", shows a claim, a number, an ad or an argument to check, or before relying on a date, price, version or legal claim. Bugs in code: saihm-hostile-review. Load this skill with no other call beside it."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 

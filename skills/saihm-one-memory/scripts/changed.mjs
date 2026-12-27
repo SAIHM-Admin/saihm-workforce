@@ -80,7 +80,7 @@ function answer({ agent, folders }, { why, journals }, here = true) {
   const there = journals.filter((j) => !j.erased), unsure = there.filter((j) => why || j.gap || !j.seq), facts = [why ? `Not looked yet: ${why}.` : 'SAIHM is looking for changes.'], asks = [];
   if (there.length) facts.push(`Newest versions: ${there.map(({ name, cell, seq, at, gap }) => `${name} (cellId ${cell}, ${seq ? `seq ${seq}, saved ${time(at)}${gap ? ', something may be missing after it' : ''}` : 'not in the list before its next save'})`).join(', ')}.`);
   if (unsure.length < there.length) asks.push('read with saihm_recall each one that you have not read or saved in this conversation in that version');
-  if (unsure.length) asks.push(`read ${unsure.map((j) => j.name).join(', ')} with saihm_recall in any case, because SAIHM's list does not tell the newest version`);
+  if (unsure.length) asks.push(`read ${unsure.map((j) => j.name).join(', ')} with saihm_recall in any case, because SAIHM's list does not tell the newest version${why ? ', and again before each later answer, until a line like this one says that SAIHM is looking for changes' : ''}`);
   for (const { name, cell, erased } of journals) if (erased) {
     facts.push(`By SAIHM's list the journal of ${name} (cellId ${cell}) was erased.`);
     asks.push(`search for a new journal, "NOW ${name}:", and remember its id with node ${HERE} places ${agent.slice(0, 8)} "${name}=<cell id>", or ask the user when there is none`);

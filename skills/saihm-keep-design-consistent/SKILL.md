@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-design-consistent
-description: "Keeps UI work consistent with the project's design system and the user's taste: reads tokens, components and recorded design feedback, checks new or changed screens against them, and turns design corrections into rules. Use when building or changing UI, or when the design keeps drifting. For other corrections, see saihm-learn-from-corrections. Load this skill with no other call beside it: it says what to call first."
+description: "Checks screens against the project's design system and the user's taste, and turns corrections into rules. Use when the user builds or changes a screen, page, popup or other interface, or says that it looks wrong, ugly or different from the rest. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

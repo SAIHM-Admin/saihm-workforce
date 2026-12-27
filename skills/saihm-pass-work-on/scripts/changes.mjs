@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: see LICENSE.txt of this skill
 // changes.mjs: which files change with a branch, a pull request, a commit, a push, or with what is not committed yet?
 // Private files are named only. What a branch did and undid again is named too: it stays in the history.
-import { SIGNS, WORDS, bare, between, byCommit, byId, cannot, columns, commitOf, deepen, diff, emptyTree, facts, git, groups, howMuch, lacking, line, lined, live,
-  mask, onServer,
-  peel, plural, privacy, pushedTo, read, rows, run, say, secrets, shallow, shell, short, start, status, toPush, uniq, visible, whole, wrong, zs } from './git.mjs';
+import { lstatSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SIGNS, WORDS, bare, between, byCommit, byId, cannot, commitOf, deepen, diff, emptyTree, facts, followed, git, groups, howMuch, keysIn, lacking, line, lined, live, mask,
+  onServer, ours, peel, plural, privacy, pushedTo, read, root, rows, run, say, secrets, shallow, shell, short, start, status, textOf, toPush, uniq, visible, whole, wrong, zs } from './git.mjs';
 
 const HELP = `node changes.mjs <base> <branch>   the files that change on the base when the branch is merged. Or in place of the names:
   --pr <server> <base> [<branch> or <number>]   a pull request, both ends as the server has them now; without a branch: from this folder
@@ -27,8 +28,8 @@ const some = (list) => list.slice(0, 5).join(', ') + (list.length > 5 ? ` and ${
 // Each of these three returns { entries, commits, patch: the git command that prints it, and what it compares, none: why nothing changes,
 // same: files that the base has already, more: what the server has besides }.
 function notCommitted(staged) {
-  const head = peel('HEAD') || emptyTree(), how = staged ? ['--cached'] : [], entries = diff(['diff-index', ...how, '-M', head]);
-  const from = new Map(entries.map((e) => [e.path, e.old.filter((x) => x.path !== e.path)])); // after `git mv` the old name can be private
+  const head = peel('HEAD') || emptyTree(), how = staged ? ['--cached', '--ita-invisible-in-index'] : [] /* git add -N puts no text into a commit */, entries = diff(['diff-index', ...how, '-M', head]);
+  const from = new Map(entries.map((e) => [e.path, e.old])); // the last commit's version can be binary, and after `git mv` the old name private
   say('compared', staged ? 'what is staged, with the last commit' : 'the folder, staged or not, with the last commit');
   return { entries: staged ? entries : status(true).map((e) => ({ ...e, old: from.get(e.path) ?? [] })), patch: ['diff-index', ...how, head],
     none: staged ? 'nothing is staged' : 'everything is committed' };
@@ -102,58 +103,66 @@ function thisFolder(branch, tip) { // the pull request is read from the server: 
 
 const unread = new Map(); // the id of a stored file -> why its text is not shown
 // A patch can show some lines of a private key without the mark above them: these are the lines of each key in the files, and their first 80 signs: git can name one above a change.
-const RUN = /[\w/][\w+/]{19,}={0,2}/g, keyLines = new Set(), cells = new Set(); // cells: the passwords of a table, whose head a patch may not show
+const RUN = /[\w/][\w+/]{19,}={0,2}/g, keyLines = new Set(), known = new Map(); // known: each secret of the files, and its kind: a patch may not show what it is known by, such as the head of a table, or its name in the line above
+let hiding = false; // only for a patch
+const hidden = (shown) => [...known].sort(([a], [b]) => b.length - a.length).reduce((t, [value, kind]) => t.replaceAll(value, `[hidden: ${kind}]`), shown.replace(RUN, (l) => (keyLines.has(l) ? '[hidden: private key]' : l))); // the longest first: a short one can be a part of it
 function learn(text) {
-  for (const [value] of columns(text)) cells.add(value);
-  for (const f of text.includes('PRIVATE KEY') ? secrets(text) : []) {
+  for (const f of secrets(text)) {
+    if (!f.value.includes('\n')) known.set(Buffer.from(f.value, 'latin1').toString().replace(/\ufffd$/, ''), f.kind); // as git() gives the patch: in UTF-8
     const all = (f.kind === 'private key' && f.value.split('-----END')[0].match(RUN)) || []; // the name of a variable between two marks is no key
     if (all.some((l) => /\d/.test(l) && /[a-z]/.test(l) && /[A-Z]/.test(l))) for (const l of all) keyLines.add(l).add(l.slice(0, 80));
   }
 }
+function unseen(path) { // a file as it lies in the folder, which git has not stored: why its text is not shown
+  let text; try { const file = join(root, path), s = lstatSync(file); return !s.isFile() ? undefined : s.size > 5e6 ? 'over 5 MB' : (text = textOf(readFileSync(file))) === null ? 'binary' : void (hiding && learn(text)); } catch { return undefined; } // deleted
+}
 function list(entries, tell, same) { // one line for each file -> the entries whose text can be shown
-  const stored = entries.flatMap((e) => [e, ...e.old]).filter((x) => x.id && !/^0+$/.test(x.id) && x.mode !== '160000').map((x) => x.id);
-  read(uniq(stored), (id, text, why) => { if (text === null) unread.set(id, why); else learn(text); });
+  keysIn(uniq(entries.flatMap(pathsOf))); const stored = entries.flatMap((e) => [e, ...e.old]).filter((x) => x.id && !/^0+$/.test(x.id) && x.mode !== '160000').map((x) => x.id);
+  read(uniq(stored), (id, text, why) => { if (text === null) unread.set(id, why); else if (hiding) learn(text); });
   return entries.filter((e) => {
     const from = pathsOf(e).at(-1), name = from === e.path ? e.path : `${from} -> ${e.path}`, word = WORDS[e.status], kind = privacy(e)?.kind;
     const why = e.mode === '160000' ? 'a submodule: a repository of its own' : e.status === '?' ? 'not in git yet: read the file itself'
-      : [e, ...e.old].map((x) => unread.get(x.id)).find(Boolean);
-    if (kind) tell('private, named only', name, [kind, word], e.path);
+      : [e, ...e.old].map((x) => unread.get(x.id)).find(Boolean) ?? (e.id ? undefined : unseen(e.path));
+    if (kind) tell('private, named only', name, [kind, e.was && e.was !== from && `${e.was} before`, word], e.path);
     else tell(word, name, [why, same?.has(e.path) && 'the base has it already'], e.path);
     return !kind && !why;
   });
 }
 function answer(o, names) {
+  hiding = Boolean(o.patch);
   if (names.length && (o.staged || o.worktree || o.commit)) wrong('--staged, --worktree and --commit take no other names');
   o.each = o.each || o.push; if ((o.each && (o.staged || o.worktree)) || (o.after && !o.each)) wrong('--each needs commits, and --after needs --each');
   if (o.push) return aPush(o, names);
   const c = o.staged || o.worktree ? notCommitted(o.staged) : o.commit ? oneCommit(o.commit) : twoEnds(o, names), { entries, commits = [] } = c;
-  const shown = list(entries, say, c.same), secret = entries.filter(privacy).length, count = {}, all = byCommit(commits);
+  const all = byCommit(commits), shown = (followed(all, entries), list(entries, say, c.same)), secret = entries.filter(privacy).length, count = {};
   for (const { status: s } of entries) count[WORDS[s]] = (count[WORDS[s]] ?? 0) + 1;
   const named = new Set(entries.flatMap(pathsOf)), seen = new Set(), passed = []; // the first change of such a path added it, and it is no change of the whole
   for (const e of all) { if (/[ACR]/.test(e.status) && !seen.has(e.path) && !named.has(e.path)) passed.push(e); seen.add(e.path); }
-  const now = new Set(passed.length ? zs(git(['ls-tree', '-r', '-z', '--name-only', c.patch[c.patch.length - 1]])) : []); // what the new version has: a rebased file
+  keysIn(passed.map((e) => e.path)); const now = new Set(passed.length ? zs(git(['ls-tree', '-r', '-z', '--name-only', c.patch[c.patch.length - 1]])) : []); // what the new version has: a rebased file
   for (const e of passed) if (!now.has(e.path)) say('added and removed again, still in the history', e.path, [privacy(e)?.kind, `commit ${short(e.commit)}`], e.path);
   const files = plural(entries.length, 'file'), first = (!entries.length ? `nothing changes: ${c.none}`
     : c.same?.size === entries.length ? `nothing new: the base has the ${files} of the branch already, just as they are (a squash or rebase merge?)`
       : `${files}${c.commits ? ` in ${plural(commits.length, 'commit')}` : ''}: ${Object.entries(count).map(([w, n]) => `${n} ${w}`).join(', ')}`
         + `${c.same?.size ? `; the base has ${c.same.size} of them already` : ''}${secret ? `; ${secret} private, named only` : ''}`) + (c.more ?? '');
-  if (o.each) return [first, 0, each(commits, all, o)];
+  if (o.each) return [first, 0, sent(commits, [], all, o)];
   const patch = o.patch ? patchOf(c.patch, entries, shown, say) : '';
   if (o.patch) say('patch', `${plural(rows(patch).length, 'line')} below, up to "end of patch"`);
   return [first, 0, patch];
 }
 function aPush(o, [server, ...names]) { // the commits that outgoing.mjs --push checks, here to be read; the files are named with each of them
   const { none, commits, tags, refs, stop } = toPush(server, names); if (none) return none;
-  const all = byCommit(commits), files = uniq(all.flatMap(pathsOf)).length, secret = uniq(all.filter(privacy).map((e) => e.path)).length;
+  keysIn(uniq(refs.flatMap((x) => [x.from, x.to]))); const all = byCommit(commits), files = uniq(all.flatMap(pathsOf)).length, secret = uniq(all.filter(privacy).map((e) => e.path)).length;
   const apart = refs.filter((x) => x.stops && x.was);
   for (const x of apart) say('gone apart', `${x.from}: ${plural(x.lost.length, 'commit')} only on ${server}, ${x.mine.length} only here`);
-  const same = refs.map((x) => `${x.byId ? x.id : x.from}${x.plain ? '' : `:${x.to}`}`);
-  say('before a push', shell(['node', 'outgoing.mjs', '--push', server, ...same]), ['secrets, what stands where, and the command']);
+  const twice = (n) => rows(git(['for-each-ref', '--format=%(refname)', `refs/heads/${n}`, `refs/tags/${n}`])).length > 1; // a branch and a tag of one name: the full one
+  const same = refs.map((x) => `${x.byId ? x.id : twice(x.from) ? x.ref : x.from}${x.plain ? '' : `:${x.to}`}`);
+  const check = ours('outgoing.mjs'); if (check) say('before a push', shell(['node', check, '--push', server, ...same]), ['secrets, what stands where, and the command']);
   const first = `${stop && `${stop}; `}${howMuch(commits, files, tags)} would go out${secret ? `; ${secret} private, named only` : ''}`;
   return [first, stop ? 1 : 0, sent(commits, tags, all, o)];
 }
 function sent(commits, tags, all, o) {
-  for (const [name, id] of tags) for (const l of rows(mask(git(['cat-file', 'tag', id])))) say(`tag ${name}`, l); // goes out too
+  hiding = true; list(all, () => {}); hiding = false; // a later commit can name what an earlier one brought, and so can a message
+  for (const [name, id] of tags) for (const l of rows(hidden(mask(git(['cat-file', 'tag', id]))))) say(`tag ${name}`, l); // goes out too
   return each(commits, all, o);
 }
 let most = Infinity; const few = (text) => (text.length > most ? cannot('too long') : text); // look() hides no secrets in what is far too long to be shown: that would take as long as the check itself
@@ -164,7 +173,7 @@ export function look(staged, { commits, tags, entries }, args) {
   try { if (n <= 40) text = staged ? answer({ staged, patch: true }, [])[2] : sent(commits, tags, entries, { patch: true }); } catch { /* as above */ }
   const shown = (list) => mask(lined(uniq(list.map((f) => visible(line(f.label, f.subject, f.notes))))), false), own = shown(facts.splice(was)), all = shown(facts) + own + text;
   if (text !== undefined && rows(all).length <= 80 && all.length <= 6000) return own + text;
-  say('read the changes with', shell(['node', 'changes.mjs', ...args, '--patch'])); return '';
+  say('read the changes with', shell(['node', ours('changes.mjs'), ...args, '--patch'])); return '';
 }
 function each(commits, all, o) { // the history keeps every message, and what a later commit takes out again
   const own = new Map(commits.map((id) => [id, []])); for (const e of all) own.get(e.commit).push(e);
@@ -181,7 +190,7 @@ function each(commits, all, o) { // the history keeps every message, and what a 
     const told = [], tell = (...fact) => told.push(line(...fact)), shown = list(own.get(id), tell);
     const patch = o.patch ? patchOf(['diff-tree', peel(`${id}^1`) || emptyTree(), id], own.get(id), shown, tell) : ''; // a merge: what no parent had
     if (told.length > 20 && !o.all) told.splice(20, told.length, `${told.length - 20} more files: --commit ${short(id)} names them`);
-    const part = mask(lined([head, ...message.split('\n').map((l) => `    ${l}`), ...told].map(visible))) + patch;
+    const part = hidden(mask(lined([head, ...message.split('\n').map((l) => `    ${l}`), ...told].map(visible)))) + patch;
     if (long(part)) break; text += part; n++;
   }
   const more = n < left.length && `go on with --after ${short(left[n - 1])}`;
@@ -189,13 +198,12 @@ function each(commits, all, o) { // the history keeps every message, and what a 
   return text;
 }
 function patchOf([command, ...ends], entries, shown, tell) { // a file that became a folder would take the private files in it along
-  const closed = entries.filter((e) => !shown.includes(e)).map((e) => e.path);
-  const open = uniq(shown.flatMap(pathsOf)).filter((p) => !closed.some((c) => c.startsWith(`${p}/`)));
+  const closed = entries.filter((e) => !shown.includes(e)).flatMap(pathsOf); // both names: under the old one, too, git would show what a private file held
+  const open = uniq(shown.flatMap(pathsOf)).filter((p) => !closed.some((c) => c === p || c.startsWith(`${p}/`)));
   const ask = (how) => groups(open).map((paths) => git([command, ...how, ...ends, '--', ...paths])), text = mask(few(ask(PATCH).join('')));
-  if (!ends[1]) learn(ask([...PATCH, '-U999']).join('')); // the folder: git has not stored these files
-  const patch = [...cells].reduce((t, value) => t.replaceAll(value, '[hidden: password in a table]'), text.replace(RUN, (l) => (keyLines.has(l) ? '[hidden: private key]' : l))).replace(HIDDEN, visible);
+  const patch = hidden(text).replace(HIDDEN, visible);
   const named = new Set(ask(['-r', '-z', '-M', '--name-only', '--ignore-submodules=none']).flatMap(zs)); // git takes some names in another form
-  for (const e of shown) if (open.includes(e.path) && !named.has(e.path)) tell('not in the patch', e.path, ['read the file itself'], e.path);
+  for (const e of shown) if (!named.has(e.path)) tell('not in the patch', e.path, [e.status === 'D' ? 'deleted' : 'read the file itself'], e.path);
   return patch;
 }
 

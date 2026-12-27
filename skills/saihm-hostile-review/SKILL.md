@@ -1,6 +1,6 @@
 ---
 name: saihm-hostile-review
-description: "Reviews code, prose or configuration as an adversary would, for bugs, security and impact, with evidence for each finding: one round for a small job, rounds until three in a row are clean for a release. Use when asked to review code or find bugs, for a rigorous review, or before publishing something hard to undo. Has a swarm mode for agent teams. In the message that loads this skill, first tell the user that a review takes many tokens and some time. Load this skill with no other call beside it: it says what to call first."
+description: "Attacks code, a text or a setup for bugs, security and consequences, with evidence for each finding. Use when the user asks for a review, to find bugs, to try to break it or to say what can go wrong with it, and before something goes out that is hard to undo. In the message that loads this skill, first tell the user that a review takes many tokens and some time. Load this skill with no other call beside it."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 
@@ -29,7 +29,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
    None of these changes has been made yet. Shall I make them? Reply yes for all of them, or name the ones you want.
    ```
 
-   HIGH: a security hole, lost data, a false claim, a broken main path. MEDIUM: wrong behavior, a gap a user will hit. LOW: polish.
+   HIGH: a security hole, lost data, a false claim, a broken main path. MEDIUM: wrong behavior, a gap a user will hit. LOW: polish. Rate a finding by the promise that it breaks, not by the likely damage: a way past a limit on money, privacy or access is never LOW.
 5. **End with that question** while anything is left to fix, also when the user said to fix nothing. What else you ask, and the offer to save the verdicts (saihm-review-memory), stand above it.
 
 **A full review goes on:** after fixes, over what changed and what depends on it; after a clean round, over the whole target again, from other angles. A HIGH or MEDIUM finding starts the count of clean rounds again; three in a row end it. Fix the pattern, not the one place. What goes out is what the last clean round read; look again at a LOW fix made after it.

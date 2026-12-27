@@ -119,7 +119,7 @@ function inFolder(path) { // 'file', '' for nothing, or 'other': a folder, or a 
   return 'file';
 }
 
-start(HELP, ['commit='], ({ commit }, [question, ...rest]) => {
-  if (question === 'save') return save(uniq(rest.map(clean)));
+start(HELP, ['commit='], (o, [question, ...rest]) => {
+  const { commit } = o; if (question === 'save') { o.all = true; return save(uniq(rest.map(clean))); } // check needs every line of it
   return question === 'check' ? check(rest, commit) : wrong('ids.mjs has two questions, save and check');
 });

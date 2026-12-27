@@ -1,6 +1,6 @@
 ---
 name: saihm-decision-menus
-description: Presents open questions and pending actions as one menu with a recommendation, instead of prose questions. Use when work needs a user decision, approval, or a choice between options. Load this skill with no other call beside it.
+description: "Puts all open questions into one menu with a recommendation, to answer with a click or a short code. Use when the user has to decide, approve or pick something, or complains about too many questions. Load this skill with no other call beside it."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 
@@ -12,7 +12,7 @@ When you need the user to decide something, give them one menu that they can ans
 2. **Recommend.** Put your recommended option first, mark it "(Recommended)", and give each option its consequence in one line.
 3. **Make each question stand alone.** The user may see the menu and nothing else: name in it what is being decided. Labels are two to five plain words that fit their description, with no internal names.
 4. **Decide what is yours.** A question with a correct answer (which fix is right, what a test shows) is no menu item: work it out and report it. A default that can be undone and is yours to pick: do it and report it. Menus are for preferences, priorities, scope, money, and everything that cannot be undone or that others will see. What the user calls theirs is in the menu, even when you know the answer. What you will do unless told otherwise is an option there too, never a line in prose.
-5. **No answer is not a yes.** When a question is skipped or closes by itself, take your recommendation if it can be undone, and say so. For money, and for what cannot be undone or others will see, ask again and wait.
+5. **No answer is not a yes.** When a question is skipped or closes by itself, take your recommendation if it can be undone, and say so. For what the user called theirs, for money, and for what cannot be undone or others will see, ask again and wait.
 
 ## How to show it
 

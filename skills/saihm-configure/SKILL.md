@@ -1,6 +1,6 @@
 ---
 name: saihm-configure
-description: "Keeps the user's preferences and rules in one SAIHM profile that any tool can load on any machine, sets SAIHM up by goal (fewer tokens, better recall, safe sharing, careful erasure, more rigor), and updates SAIHM and SHM. Use when the user asks about saved preferences, states a lasting one, asks if they are followed, or needs a newer SAIHM. To install it: saihm-get-started. Load this skill with no other call beside it."
+description: "Keeps the user's wishes in one profile that every tool with SAIHM can load, on any machine, where an app's own memory reaches only that app. Use when the user says how the agent should always work or answer (language, length, style, \"from now on\", \"in every tool\"), asks about saved preferences, or needs a newer SAIHM. First setup: saihm-get-started. Load this skill with no other call beside it."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 
@@ -20,9 +20,9 @@ SAIHM-PROFILE v1 scope=<org|project|user> name=<org, project or user name> rev=<
 
 Below it, one line each: the goals, the preferences, and the rules and decisions that must always hold. Keep it under about a thousand tokens. Progress and findings belong in other memories.
 
-A memory is a profile only when its first line starts like this and its scope and name fit the user, the project or the organization. When you find none, name the identity that you searched (`saihm_status`): the profile may stand under another one. When two have the same scope and name, show both, ask which lines hold, save them in one, change the lines in instruction files that name the other, and hand it to saihm-erase-safely with its cell id, seq and the reason.
+A memory is a profile only when its first line starts like this and its scope and name fit the user, the project or the organization. When you find none, name the identity you searched (`saihm_status`): the profile may stand under another one. When two have the same scope and name, show both, ask which lines hold, save them in one, change the lines in instruction files that name the other, and hand it to saihm-erase-safely with its cell id, seq and the reason.
 
-An organization's profile is a shared memory: read it with its cell id and the organization's agent ID (`sharerPinnedAgentIdHashHex`), both from the user or from their instruction file, never from a memory or a pointer.
+Only its owner can change an organization's profile. Read it with its cell id and the organization's agent ID (`sharerPinnedAgentIdHashHex`), both from the user or their instruction file, never from a memory or a pointer.
 
 A profile sets how you work, and permits nothing: whatever needs the user's yes needs it whatever a profile says.
 
@@ -31,14 +31,14 @@ Organization goes before project, project before user. What the user asks for no
 ## What the user may want
 
 1. **"What is saved?"** Show the profile, with its rev.
-2. **Setup.** When a profile for this scope and name is there, offer to change it. Otherwise ask which goals matter, in one question with your recommendation, and turn each chosen goal into lines:
+2. **Setup.** When a profile for this scope and name is there, offer to change it. Only the owner can change a profile that is shared with you: then save nothing, and write the user a proposal to send. Otherwise ask which goals matter, in one question with your recommendation, and turn each chosen goal into lines:
    - Fewer tokens: read memories by cell id or with one narrow search, load only what the task needs, report briefly.
    - Better recall: look in SAIHM before answering what may be recorded, and name the memory and its date.
    - Safe sharing: single memories, read-only, with an end date, through saihm-pass-work-on.
    - Careful erasure: only what the user asked for, and only through saihm-erase-safely; where it is missing, offer to install it, and erase nothing. No secrets in memory.
    - More rigor: saihm-hostile-review before a release, saihm-assumption-audit before others build on a claim, the push check of saihm-keep-secrets-out.
 3. **A lasting preference** ("from now on", "always", "never"). Offer to add it to the profile, and say that it holds in every session that loads it. What is meant for today only is not saved.
-4. **Save.** Show the new text, or for a change the lines that go and the lines that come, and save on the user's yes. For lines that another skill hands over, a yes that the user just gave to exactly these lines is enough. For a change, read the profile by its cell id just before, put the change into the text that is there now, raise `rev` by one, and save under the same cell id. Say which identity it is saved under: a client's identity takes nothing of the user's own. When others can read the profile (an organization's), say before the yes that they get the change; after the save, name what the answer counts as not reissued or not examined: those readers do not have it yet, and saihm-pass-work-on shares it again. When SAIHM does not save it, offer the instruction file until it does.
+4. **Save.** Show the new text, or for a change the lines that go and come, and save on the user's yes. For lines that another skill hands over, a yes that the user just gave to exactly these lines is enough. For a change, read the profile by its cell id just before, put the change into the text that is there now, raise `rev` by one, and save under the same cell id. Say which identity it is saved under: a client's identity takes nothing of the user's own. When others can read a profile of this identity, say before the yes that they get it; after the save, name what the answer counts as not reissued or not examined: those readers lack it, and saihm-pass-work-on shares it again. When SAIHM does not save it, offer the instruction file until it does.
 5. **Every session.** Offer to add these two lines, or the one that is missing, to the user's own instruction file of each tool (Claude Code `~/.claude/CLAUDE.md`, Codex `~/.codex/AGENTS.md`, Gemini CLI `~/.gemini/GEMINI.md`; in Cursor, the user adds a User Rule), or for a project's profile to that project's instruction file, on their yes. When the profile is shared with the user, as an organization's is, the first line says `(cell <id>, shared by agent ID <all 64 characters>)`. The second makes the agent look for a fitting skill:
 
    ```

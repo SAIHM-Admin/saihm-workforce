@@ -1,6 +1,6 @@
 ---
 name: saihm-digest-documents
-description: "Reads a long document once, such as a contract, specification, report or standard, and saves a digest of facts, obligations, dates and definitions with page references, so later questions in any tool are answered from it and checked against the page only when needed. Use when a long document will be consulted repeatedly. Load this skill with no other call beside it: it says what to call first."
+description: "Reads a long document once and saves a digest with page references, so that most later questions need no second reading. Use when the user gives a contract, manual, report or other long PDF and will ask about it more than once. Load this skill with no other call beside it."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
