@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 (2026-12-28)
+
+- **`saihm-keep-clients-apart` starts by itself in a client's folder.** The line that it writes into the folder's instruction file now also tells your agent to load the skill before its first reply, to open and tell nothing about another client there, and to save and look up nothing in the memory while another client's identity is active. A line that you have already still names the identity. To add the rest, tell your agent in that folder: "Use saihm-keep-clients-apart and add the rest to this folder's SAIHM line."
+- **Its setup says who an identity is for:** one person, or a few who may all read, change and erase everything in it.
+
 ## 1.0.4 (2026-12-28)
 
 - **Each skill says why it is read first.** Its checks come before any other step.
