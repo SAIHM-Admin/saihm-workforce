@@ -1,6 +1,6 @@
 ---
 name: saihm-rules-check
-description: "Lists each rule that was missed, with file and line. Use when the user asks whether work follows the rules, conventions or handbook, an agent ignored instructions, or finished work is about to go in. Bugs: saihm-hostile-review. Load this skill with no other call beside it."
+description: "Lists each rule that was missed, with file and line. Use when the user asks whether work follows the rules, conventions or handbook, an agent ignored instructions, or finished work is about to go in. Bugs: saihm-hostile-review. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

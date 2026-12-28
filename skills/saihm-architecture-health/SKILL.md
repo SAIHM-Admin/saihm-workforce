@@ -1,6 +1,6 @@
 ---
 name: saihm-architecture-health
-description: "Finds the hotspots in the change history and proposes up to five improvements, checked against recorded decisions. Use when code is hard to change, the same files break again and again, somebody asks what to clean up or refactor first, or before a big feature. Load this skill with no other call beside it."
+description: "Finds the hotspots in the change history and proposes up to five improvements, checked against recorded decisions. Use when code is hard to change, the same files break again and again, somebody asks what to clean up or refactor first, or before a big feature. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

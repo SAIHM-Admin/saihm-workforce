@@ -1,6 +1,6 @@
 ---
 name: saihm-access-review
-description: "Reviews what this SAIHM identity has shared, with whom, at what scope and until when, from its share log and the user's records, and proposes keeping, shortening or revoking each share; the user decides. Use when reviewing access monthly, when a project ends, when a teammate or contractor leaves, or before a security review. Load this skill with no other call beside it."
+description: "Reviews what this SAIHM identity has shared, with whom, at what scope and until when, from its share log and the user's records, and proposes keeping, shortening or revoking each share; the user decides. Use when reviewing access monthly, when a project ends, when a teammate or contractor leaves, or before a security review. Load this skill on its own, so that its checks come before any other step."
 disable-model-invocation: true
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---

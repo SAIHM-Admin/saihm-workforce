@@ -90,7 +90,7 @@
     },
     {
       "name": "saihm-terse",
-      "description": "Cuts answers to results, decisions and next steps, with exact numbers and errors, and drops the talk between tool calls. Use when the user wants shorter or simpler answers, or only results. What the agent reads: saihm-save-tokens.",
+      "description": "Cuts answers to results, decisions and next steps, with exact numbers and errors, and reports at the end instead of between the steps. Use when the user wants shorter or simpler answers, or only results. What the agent reads: saihm-save-tokens.",
       "shelf": "Save tokens",
       "saihm": "optional",
       "shm": false,

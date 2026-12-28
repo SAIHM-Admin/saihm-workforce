@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-clients-apart
-description: "Gives each client or project a SAIHM identity of its own, checks the active one before saving, and closes it out. Use when the user works for several whose data must not mix, switches between them, asks which one is active, or ends work for one. Load this skill with no other call beside it."
+description: "Gives each client or project a SAIHM identity of its own, checks the active one before saving, and closes it out. Use when the user works for several whose data must not mix, switches between them, asks which one is active, or ends work for one. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

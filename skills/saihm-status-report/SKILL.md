@@ -1,6 +1,6 @@
 ---
 name: saihm-status-report
-description: "Writes what is done, next, at risk and needed, from the journal, decisions, the plan and commits, fitted to the reader. Use when the user asks what got done or what is left, or needs an update for a boss, client or team. Load this skill with no other call beside it."
+description: "Writes what is done, next, at risk and needed, from the journal, decisions, the plan and commits, fitted to the reader. Use when the user asks what got done or what is left, or needs an update for a boss, client or team. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

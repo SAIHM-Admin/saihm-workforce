@@ -1,6 +1,6 @@
 ---
 name: saihm-research-once
-description: "Uses earlier findings while they are fresh, and saves new ones with source and date. Use when anything is about to be looked up on the web or in docs, one quick question included, or the user asks for the latest on something. Other past work: saihm-find-past-work. Load this skill with no other call beside it."
+description: "Uses earlier findings while they are fresh, and saves new ones with source and date. Use when anything is about to be looked up on the web or in docs, one quick question included, or the user asks for the latest on something. Other past work: saihm-find-past-work. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

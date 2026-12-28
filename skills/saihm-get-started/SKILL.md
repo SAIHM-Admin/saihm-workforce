@@ -1,6 +1,6 @@
 ---
 name: saihm-get-started
-description: "Sets SAIHM up in an AI client, or finds out why it does not work or does not remember. Use when the user wants to try or install SAIHM, says that it forgets or fails, or memory tools are missing. Load this skill with no other call beside it."
+description: "Sets SAIHM up in an AI client, or finds out why it does not work or does not remember. Use when the user wants to try or install SAIHM, says that it forgets or fails, or memory tools are missing. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -24,4 +24,4 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 5. **A first memory,** after a join or when the user asks for one. Say: "Saving and reading SAIHM memories counts toward your SAIHM plan's usage; saihm.net/pricing shows what each plan includes." Then ask for one thing that their agents should know about them or their work. Show it, save it on the yes with the first line `ABOUT <project or subject>: <topic>`, and read it back by its cell id.
 6. **Next.** So that the agent looks for a fitting skill by itself, offer to add this line to the user's own instruction file (Claude Code `~/.claude/CLAUDE.md`, Codex `~/.codex/AGENTS.md`, Gemini CLI `~/.gemini/GEMINI.md`; in Cursor, the user adds a User Rule), on their yes: `Before you start a task, and before every push, share or erase, check whether one of the saihm- skills fits, and use it.` Offer saihm-configure for lasting preferences (where it is missing: conventions 17), saihm-collect-tool-memories for what other tools remember, and saihm-connect-my-agents, which the user starts, for their other agents. When the user works with git, offer the push check of saihm-keep-secrets-out (its step 7). To a user with Markdown notes, mention SHM once: it finds notes by meaning ("SHM" in setup-details).
 
-When the user does not want SAIHM, say in one line what it adds (memory across sessions, tools and machines), and stop.
+When the user does not want SAIHM, stop: nothing is installed or joined.

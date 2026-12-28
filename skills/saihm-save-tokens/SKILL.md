@@ -1,6 +1,6 @@
 ---
 name: saihm-save-tokens
-description: "Reads less, briefs helpers tightly and reuses what was found. Use when tokens, credits or a usage limit run out too fast, the same files are read again and again, or before long or multi-agent work. Shorter answers: saihm-terse. Where they went: saihm-token-report. Load this skill with no other call beside it."
+description: "Reads less, briefs helpers tightly and reuses what was found. Use when tokens, credits or a usage limit run out too fast, the same files are read again and again, or before long or multi-agent work. Shorter answers: saihm-terse. Where they went: saihm-token-report. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-configure
-description: "Keeps the user's wishes in one profile that every tool with SAIHM can load, on any machine, where an app's own memory reaches only that app. Use when the user says how the agent should always work or answer (language, length, style, \"from now on\", \"in every tool\"), asks about saved preferences, or needs a newer SAIHM. First setup: saihm-get-started. Load this skill with no other call beside it."
+description: "Keeps the user's wishes in one profile that every tool with SAIHM can load, on any machine, where an app's own memory reaches only that app. Use when the user says how the agent should always work or answer (language, length, style, \"from now on\", \"in every tool\"), asks about saved preferences, or needs a newer SAIHM. First setup: saihm-get-started. Load this skill on its own, so that its checks come before any other step."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 

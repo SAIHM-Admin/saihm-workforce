@@ -1,6 +1,6 @@
 ---
 name: saihm-ask-once
-description: "Asks one question per message with a recommended answer, then saves goals and limits so that nobody asks again. Use when a request is still vague, the user has an idea but has not thought it through, or wants all questions asked before the work starts. Load this skill with no other call beside it."
+description: "Asks one question per message with a recommended answer, then saves goals and limits so that nobody asks again. Use when a request is still vague, the user has an idea but has not thought it through, or wants all questions asked before the work starts. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

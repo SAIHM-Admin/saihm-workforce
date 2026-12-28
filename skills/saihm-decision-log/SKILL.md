@@ -1,6 +1,6 @@
 ---
 name: saihm-decision-log
-description: "Looks up and records decisions with reasons and rejected options. Use when the user asks \"why did we do it this way?\", decides something, or wants to change or remove what somebody may have done on purpose. To choose from a menu: saihm-decision-menus. Load this skill with no other call beside it."
+description: "Looks up and records decisions with reasons and rejected options. Use when the user asks \"why did we do it this way?\", decides something, or wants to change or remove what somebody may have done on purpose. To choose from a menu: saihm-decision-menus. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

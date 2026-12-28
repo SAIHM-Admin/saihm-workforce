@@ -1,6 +1,6 @@
 ---
 name: saihm-incident-timeline
-description: "Keeps one timeline of an outage, who saw and did what and when, then drafts a blameless review. Use when a site, service or system is down, an urgent problem runs, or it needs a write-up afterwards. The cause: saihm-debug-trail. Load this skill with no other call beside it."
+description: "Keeps one timeline of an outage, who saw and did what and when, then drafts a blameless review. Use when a site, service or system is down, an urgent problem runs, or it needs a write-up afterwards. The cause: saihm-debug-trail. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-prompt-library
-description: "Keeps prompts, checklists and snippets once for every tool and machine, with each change noted. Use when the user wants to keep one for later, repeats a long instruction, or asks to run a saved one by name. Load this skill with no other call beside it."
+description: "Keeps prompts, checklists and snippets once for every tool and machine, with each change noted. Use when the user wants to keep one for later, repeats a long instruction, or asks to run a saved one by name. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

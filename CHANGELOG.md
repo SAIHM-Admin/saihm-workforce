@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 (2026-12-28)
+
+- **Each skill says why it is read first.** Its checks come before any other step.
+- **A new team playbook waits for your yes.** When the owner of your team's playbook has changed it, your agent tells you what is in it and follows it after you agree. To get this, ask your agent to write the team's text in your instruction file anew, with `saihm-team-playbook`.
+- **New schedules in Codex leave your SAIHM memories as they are.** With `saihm-watch-a-topic`, each check writes a report of its own and marks what is new. When you read the reports together, your agent offers to bring the watch up to date. A schedule that you have already keeps its settings until you replace it.
+- **`saihm-terse` reports at the end.** The report names all that was changed, what failed, and what differs from what you asked for.
+
 ## 1.0.3 (2026-12-28)
 
 To bring the skills you have to this version, run `npx -y skills update --source SAIHM-Admin/saihm-workforce -p` in the folder of your project, or with `-g` in place of `-p` if you added them for every project.

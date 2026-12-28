@@ -1,6 +1,6 @@
 ---
 name: saihm-connect-my-agents
-description: "Brings the user's other AI agents onto their SAIHM memory, one by one: other AI apps on this computer, other computers, agents that run by themselves, and colleagues' agents. Writes each a short brief and checks that it reads the right memory. Use when several agents, a swarm or a fleet should share what they know. Load this skill with no other call beside it."
+description: "Brings the user's other AI agents onto their SAIHM memory, one by one: other AI apps on this computer, other computers, agents that run by themselves, and colleagues' agents. Writes each a short brief and checks that it reads the right memory. Use when several agents, a swarm or a fleet should share what they know. Load this skill on its own, so that its checks come before any other step."
 disable-model-invocation: true
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---

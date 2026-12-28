@@ -1,6 +1,6 @@
 ---
 name: saihm-test-first
-description: "Writes a failing test, the least code that passes it, then tidies up. Use when the user wants the test before the code, small tested steps, TDD, or a known bug fixed so that it stays fixed. Unknown cause: saihm-debug-trail. Load this skill with no other call beside it."
+description: "Writes a failing test, the least code that passes it, then tidies up. Use when the user wants the test before the code, small tested steps, TDD, or a known bug fixed so that it stays fixed. Unknown cause: saihm-debug-trail. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

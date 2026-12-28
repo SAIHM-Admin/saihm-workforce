@@ -1,6 +1,6 @@
 ---
 name: saihm-subagent-brief
-description: "Writes each sub-agent a tight brief (goal, what is known, what to skip, length of the report) and merges what they find once. Use when work is split up, run in parallel or given to sub-agents or helpers. A session's tokens: saihm-save-tokens. Load this skill with no other call beside it."
+description: "Writes each sub-agent a tight brief (goal, what is known, what to skip, length of the report) and merges what they find once. Use when work is split up, run in parallel or given to sub-agents or helpers. A session's tokens: saihm-save-tokens. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

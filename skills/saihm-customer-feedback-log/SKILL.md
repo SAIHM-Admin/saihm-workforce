@@ -1,6 +1,6 @@
 ---
 name: saihm-customer-feedback-log
-description: "Keeps one log of requests in themes, counted by source. Use when customers ask for, miss or complain about something, or the user wants to know how many asked for it. To sort bug reports or answer support questions: saihm-triage-with-history. Load this skill with no other call beside it."
+description: "Keeps one log of requests in themes, counted by source. Use when customers ask for, miss or complain about something, or the user wants to know how many asked for it. To sort bug reports or answer support questions: saihm-triage-with-history. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

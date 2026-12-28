@@ -1,6 +1,6 @@
 ---
 name: saihm-prove-it-works
-description: "Runs tests, build and linters, tries what changed, and says what passed, failed or was not checked. Use when work is about to be called done, or the user asks \"did you run it?\", \"does it work?\" or \"is it finished?\". Rules: saihm-rules-check. Load this skill with no other call beside it."
+description: "Runs tests, build and linters, tries what changed, and says what passed, failed or was not checked. Use when work is about to be called done, or the user asks \"did you run it?\", \"does it work?\" or \"is it finished?\". Rules: saihm-rules-check. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

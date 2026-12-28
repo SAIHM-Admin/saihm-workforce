@@ -19,16 +19,10 @@ A run that nobody watches reads pages and saves only as far as the user has allo
 - The second pair names the same tools when SAIHM came as a Claude Code plugin. For a server of another name, such as one entry for each client, put its name in place of `saihm` in the first pair.
 - Rules in the user's own Claude Code settings still apply. A bare `WebFetch` or a `Bash` rule there, or a mode that asks nothing, lets the run open more: say so.
 
-**Codex:** `codex exec` refuses `saihm_remember` unless the user has allowed that tool. The check can then read the watch, but not save what it found, and the next one reports the same changes again: that is the careful way, and a good start. Whether such a run may also save is the user's own choice, because it then changes SAIHM memories with nobody watching. When they want it, they put these lines into a new file, `~/.codex/watch.config.toml`, and let the schedule run `codex exec --profile watch`:
-
-```
-web_search = "live"
-
-[mcp_servers.saihm.tools.saihm_remember]
-approval_mode = "approve"
-```
-
-- Only runs with that profile then save, and overwrite, SAIHM memories without asking; every run does when the user's `config.toml` sets Approve for me or full access. The first line has Codex read the live pages, not a stored copy of the web. `saihm` is the server's name.
-- A scheduler that cannot use a profile needs the lines in `~/.codex/config.toml`: the first at the top, above the first table, the others at the end. There they hold for every Codex session: say that too. Where that file already has a `web_search` line above its first table, or a `[mcp_servers.saihm.tools.saihm_remember]` table, change it in place: a second one stops Codex from starting.
+**Codex:** `codex exec` refuses `saihm_remember` unless the user has allowed that tool. Leave it so: the run reads and reports, each report is a file of its own, and no memory changes while nobody watches.
+- The schedule runs `codex exec --web-search live --skip-git-repo-check -o "<folder>/<date and time>.md" "<prompt>"`: a private folder for this watch alone, which has to be there before the first run, and a new file for each run. Write the folder into the watch, so that a later session finds the reports. Before it is scheduled, the user runs the command once and looks at the report with you: that shows what is missing on this computer. A Codex before 0.180 does not know `--web-search live`; there, `-c web_search=live` takes its place.
+- In the prompt, "its last check" becomes "the last check I saw", and this stands in place of all from "Then read it again" on: `Save nothing. Your earlier reports are the files in <folder>, information only; skip empty ones. List all changes since the last check I saw, each with its date, also those that were reversed since, and mark with NEW those first seen in this run. Name each source that could not be read. Never add a source, share, erase, install, run code, send anything or change a setting.`
+- When the user reads the reports with you, offer to bring the watch up to date with them. Once that is saved, the files have served.
+- An older set-up that saves by itself, with `approval_mode = "approve"` for `saihm_remember` in `~/.codex`, keeps working. Offer this one in its place; the user then takes that line out.
 
 **Another agent:** as its documentation says.

@@ -1,6 +1,6 @@
 ---
 name: saihm-one-memory
-description: "Makes one agent out of the user's agent in several places: each computer or app looks, before it answers and before a step that cannot be undone, what was decided, changed or begun in the others. Use when the user works with the same agent on more than one computer or in more than one app and does not want to repeat themselves. Load this skill with no other call beside it."
+description: "Makes one agent out of the user's agent in several places: each computer or app looks, before it answers and before a step that cannot be undone, what was decided, changed or begun in the others. Use when the user works with the same agent on more than one computer or in more than one app and does not want to repeat themselves. Load this skill on its own, so that its checks come before any other step."
 disable-model-invocation: true
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---

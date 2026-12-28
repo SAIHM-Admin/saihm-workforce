@@ -1,6 +1,6 @@
 ---
 name: saihm-decision-menus
-description: "Puts all open questions into one menu with a recommendation, to answer with a click or a short code. Use when the user has to decide, approve or pick something, or complains about too many questions. Load this skill with no other call beside it."
+description: "Puts all open questions into one menu with a recommendation, to answer with a click or a short code. Use when the user has to decide, approve or pick something, or complains about too many questions. Load this skill on its own, so that its checks come before any other step."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 

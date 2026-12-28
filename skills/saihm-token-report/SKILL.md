@@ -1,6 +1,6 @@
 ---
 name: saihm-token-report
-description: "Shows where tokens went, from the app's own meters, with the three largest sources and what helps against each. Use when the user asks where the tokens, credits or money went, or why a limit came so early. To spend fewer: saihm-save-tokens. Load this skill with no other call beside it."
+description: "Shows where tokens went, from the app's own meters, with the three largest sources and what helps against each. Use when the user asks where the tokens, credits or money went, or why a limit came so early. To spend fewer: saihm-save-tokens. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

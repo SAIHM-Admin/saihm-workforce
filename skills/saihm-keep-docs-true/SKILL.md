@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-docs-true
-description: "Checks a README, guide or help page line by line against the code and proposes exact fixes. Use when the user asks whether one is still right, instructions did not work, or a command, flag, setting or API changed. Release notes: saihm-explain-the-change. Load this skill with no other call beside it."
+description: "Checks a README, guide or help page line by line against the code and proposes exact fixes. Use when the user asks whether one is still right, instructions did not work, or a command, flag, setting or API changed. Release notes: saihm-explain-the-change. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

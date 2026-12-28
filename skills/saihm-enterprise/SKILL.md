@@ -1,6 +1,6 @@
 ---
 name: saihm-enterprise
-description: "Explains sharing and erasure in plain words, looks at what is set up, and passes on what the user picks. Use when the user asks what SAIHM can do for a team or company, or about team plans. The end of a client's work: saihm-keep-clients-apart. Load this skill with no other call beside it."
+description: "Explains sharing and erasure in plain words, looks at what is set up, and passes on what the user picks. Use when the user asks what SAIHM can do for a team or company, or about team plans. The end of a client's work: saihm-keep-clients-apart. Load this skill on its own, so that its checks come before any other step."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 

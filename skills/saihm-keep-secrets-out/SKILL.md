@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-secrets-out
-description: "Use whenever the user says push, commit, send, upload, publish or open a pull request, or asks what others must not see, and before every git push: looks for secrets, keys, personal data and client material in what leaves, also in older commits, which the latest changes do not show, and stops or redacts what it finds. Also before a memory is saved or shared, or when a secret leaked. Load this skill with no other call beside it."
+description: "Use whenever the user says push, commit, send, upload, publish or open a pull request, or asks what others must not see, and before every git push: looks for secrets, keys, personal data and client material in what leaves, also in older commits, which the latest changes do not show, and stops or redacts what it finds. Also before a memory is saved or shared, or when a secret leaked. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

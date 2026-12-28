@@ -1,6 +1,6 @@
 ---
 name: saihm-client-file
-description: "Keeps one dated file for each client and gives a short brief. Use when a call, a meeting or work for a client is coming, the user asks what was agreed with or promised to them, or makes a new promise. An update to send: saihm-status-report. Load this skill with no other call beside it."
+description: "Keeps one dated file for each client and gives a short brief. Use when a call, a meeting or work for a client is coming, the user asks what was agreed with or promised to them, or makes a new promise. An update to send: saihm-status-report. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

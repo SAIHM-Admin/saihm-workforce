@@ -1,6 +1,6 @@
 ---
 name: saihm-know-your-data
-description: "Looks up and records what data means: verified definitions, joins and traps, so that every tool starts from them. Use when the user asks what a column, amount or metric means or includes, two figures do not match, or before a query or report is written. Load this skill with no other call beside it."
+description: "Looks up and records what data means: verified definitions, joins and traps, so that every tool starts from them. Use when the user asks what a column, amount or metric means or includes, two figures do not match, or before a query or report is written. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

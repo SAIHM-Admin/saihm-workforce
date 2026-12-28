@@ -1,6 +1,6 @@
 ---
 name: saihm-prototype-to-learn
-description: "Builds a small throwaway test apart from the real code, and records what it showed. Use when the user asks \"will this work?\" or \"can it do that?\" and only trying will tell, or a trial is over and its files should go. To compare options first: saihm-weigh-options. Load this skill with no other call beside it."
+description: "Builds a small throwaway test apart from the real code, and records what it showed. Use when the user asks \"will this work?\" or \"can it do that?\" and only trying will tell, or a trial is over and its files should go. To compare options first: saihm-weigh-options. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

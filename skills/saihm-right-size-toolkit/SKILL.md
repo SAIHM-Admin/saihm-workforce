@@ -1,6 +1,6 @@
 ---
 name: saihm-right-size-toolkit
-description: "Says which skills, plugins and MCP servers to keep, switch off or start by hand; the user applies each change. Use when too many of them or of other add-ons are installed, the agent picks the wrong one, or descriptions get cut. Load this skill with no other call beside it."
+description: "Says which skills, plugins and MCP servers to keep, switch off or start by hand; the user applies each change. Use when too many of them or of other add-ons are installed, the agent picks the wrong one, or descriptions get cut. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

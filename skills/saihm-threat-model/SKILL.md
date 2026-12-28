@@ -1,6 +1,6 @@
 ---
 name: saihm-threat-model
-description: "Keeps a short list of threats and missing protections. Use when the user asks how somebody could attack, cheat or steal data, or builds or changes sign-in, payments, uploads, permissions or personal data. Project risks: saihm-risk-watch. Bugs: saihm-hostile-review. Load this skill with no other call beside it."
+description: "Keeps a short list of threats and missing protections. Use when the user asks how somebody could attack, cheat or steal data, or builds or changes sign-in, payments, uploads, permissions or personal data. Project risks: saihm-risk-watch. Bugs: saihm-hostile-review. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

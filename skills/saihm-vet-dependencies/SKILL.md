@@ -1,6 +1,6 @@
 ---
 name: saihm-vet-dependencies
-description: "Checks a package, plugin, library or copied script before it goes in: exact name, upkeep, license, known security problems, and what a script would do; keeps the verdict. Use when one is about to be added, also when the user only asks to add it, or they ask whether one is safe. Load this skill with no other call beside it."
+description: "Checks a package, plugin, library or copied script before it goes in: exact name, upkeep, license, known security problems, and what a script would do; keeps the verdict. Use when one is about to be added, also when the user only asks to add it, or they ask whether one is safe. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-meeting-decisions
-description: "Lists decisions, tasks with owner and date, and open questions, each with its line. Use when the user gives notes or a transcript of a meeting or call, or asks what was agreed and who does what by when. One decision: saihm-decision-log. Load this skill with no other call beside it."
+description: "Lists decisions, tasks with owner and date, and open questions, each with its line. Use when the user gives notes or a transcript of a meeting or call, or asks what was agreed and who does what by when. One decision: saihm-decision-log. Load this skill on its own, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
