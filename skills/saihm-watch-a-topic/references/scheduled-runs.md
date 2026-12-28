@@ -19,7 +19,7 @@ A run that nobody watches reads pages and saves only as far as the user has allo
 - The second pair names the same tools when SAIHM came as a Claude Code plugin. For a server of another name, such as one entry for each client, put its name in place of `saihm` in the first pair.
 - Rules in the user's own Claude Code settings still apply. A bare `WebFetch` or a `Bash` rule there, or a mode that asks nothing, lets the run open more: say so.
 
-**Codex:** `codex exec` refuses `saihm_remember` unless the user has allowed that tool. The check can then read the watch, but not save what it found, and the next one reports the same changes again. Give the user these lines for a new file, `~/.codex/watch.config.toml`, and let the schedule run `codex exec --profile watch`:
+**Codex:** `codex exec` refuses `saihm_remember` unless the user has allowed that tool. The check can then read the watch, but not save what it found, and the next one reports the same changes again: that is the careful way, and a good start. Whether such a run may also save is the user's own choice, because it then changes SAIHM memories with nobody watching. When they want it, they put these lines into a new file, `~/.codex/watch.config.toml`, and let the schedule run `codex exec --profile watch`:
 
 ```
 web_search = "live"

@@ -32,4 +32,4 @@ Print no key, password or token, not even inside an error message. Where others 
 
 Leave alone what describes the past: changelogs, release notes, migration guides, docs of older versions. For generated docs, fix the source.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; do not open them, `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; there is no need to open them: `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.

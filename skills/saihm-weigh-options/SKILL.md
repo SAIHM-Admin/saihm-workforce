@@ -20,4 +20,4 @@ Print no key, password or token, not even inside an error message. Where others 
 
    > Shall I record this choice with saihm-decision-log: the options rejected and why, the evidence, and what would change the answer?
 
-   When that skill is missing, add that a yes also installs it: `npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log -a <claude-code or codex> -y`.
+   When that skill is missing, ask this instead, as one question: "Shall I write this choice into `docs/decisions/`, with the options rejected and why, the evidence, and what would change the answer?" Add that saihm-decision-log would keep such records from then on, and that the user can say "install it": `npx skills add SAIHM-Admin/saihm-workforce --skill saihm-decision-log`. A yes to the question installs nothing.

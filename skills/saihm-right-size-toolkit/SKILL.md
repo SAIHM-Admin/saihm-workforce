@@ -18,7 +18,7 @@ Print no key, password or token, not even inside an error message. Where others 
    - manual only: it deploys, publishes, erases or shares, so it must not start by itself (a setting of Claude Code; in Codex, keep it or turn it off);
    - one of two that look alike: read these two skills, and no others, and say what only the one you would drop can do.
 
-   Keep a skill that asks before such a step, like saihm-erase-safely, saihm-pass-work-on or saihm-keep-secrets-out: the erase and share tools work without it too, and other skills hand work to it. Keep a memory server (SAIHM, SHM) after a quiet week too, because later sessions need it: it goes off only when the user no longer wants it.
+   Keep a skill that asks before such a step, like saihm-erase-safely, saihm-pass-work-on or saihm-keep-secrets-out: the erase and share tools work without it too, and other skills hand work to it. A memory server, whichever it is, can look idle for a week and still hold what later sessions need: propose to switch it off only when the user no longer wants what it holds.
 4. **Look for what would break.** Search the folders of the skills that stay, the instruction files and the definitions of sub-agents for what names or needs a skill, plugin or server that you would turn off or make manual only.
 5. **Show the table** in the reply, before any change:
 

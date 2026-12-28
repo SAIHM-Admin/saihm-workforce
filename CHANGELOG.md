@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3 (2026-12-28)
+
+To bring the skills you have to this version, run `npx -y skills update --source SAIHM-Admin/saihm-workforce -p` in the folder of your project, or with `-g` in place of `-p` if you added them for every project.
+
+- **Skills keep to your task.** A skill names SAIHM memory when you want something in other tools or on another computer too, and no longer by itself.
+- **Nothing gets installed along the way.** When a step needs another skill, your agent asks about the installation separately. A yes to the step is no yes to an installation.
+- **Plain words on what a skill can do.** It guides your agent, but it is no lock. The skills now say so when you rely on one.
+- **You decide what runs without you.** In Codex, a scheduled check of `saihm-watch-a-topic` saves by itself only when you allow that. The skill now says so first.
+- **Secrets stay out of saved review notes.** `saihm-review-memory` writes what kind of secret it was in its place.
+
 ## 1.0.2 (2026-12-27)
 
 To bring the skills you have to this version, run `npx -y skills update --source SAIHM-Admin/saihm-workforce -p` in the folder of your project, or with `-g` in place of `-p` if you added them for every project. It no longer asks a question.
