@@ -1,6 +1,6 @@
 ---
 name: saihm-digest-documents
-description: "Reads a long document once and saves a digest with page references, so that most later questions need no second reading. Use when the user gives a contract, manual, report or other long PDF and will ask about it more than once. Load this skill on its own, so that its checks come before any other step."
+description: "Reads a long document once and saves a digest with page references, so that most later questions need no second reading. Use when the user gives a contract, manual, report or other long PDF and will ask about it more than once. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

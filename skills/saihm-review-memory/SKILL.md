@@ -1,6 +1,6 @@
 ---
 name: saihm-review-memory
-description: "Records what was accepted, dismissed or fixed and why, so that only new findings come up. Use when the user says that a review finding is wrong, intended or already known, a reviewer keeps raising it, or a new review is about to start. The review itself: saihm-hostile-review. Load this skill on its own, so that its checks come before any other step."
+description: "Records what was accepted, dismissed or fixed and why, so that only new findings come up. Use when the user says that a review finding is wrong, intended or already known, a reviewer keeps raising it, or a new review is about to start. The review itself: saihm-hostile-review. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

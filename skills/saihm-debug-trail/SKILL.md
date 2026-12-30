@@ -1,6 +1,6 @@
 ---
 name: saihm-debug-trail
-description: "Finds the cause of a bug: looks for it in earlier work, tests one idea at a time, and saves cause and fix for next time. Use when something is broken or gives a wrong result and the cause is unknown, comes back, or a quick fix failed. Load this skill on its own, so that its checks come before any other step."
+description: "Finds the cause of a bug: looks for it in earlier work, tests one idea at a time, and saves cause and fix for next time. Use when something is broken or gives a wrong result and the cause is unknown, comes back, or a quick fix failed. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -81,6 +81,7 @@ Two skills do one job for all the others: `saihm-pass-work-on` shares a memory a
 | `saihm-review-memory` | Remembers past review verdicts, so known false alarms stay quiet and new issues stand out | Optional |
 | `saihm-prove-it-works` | Shows evidence before calling work done: what passed, what failed, what was not checked | No |
 | `saihm-keep-secrets-out` | Checks pushes, commits, shared memories and outgoing text for secrets, personal data and client material, and redacts them or stops; brings a push check that runs by itself once you switch it on; hands a secret already saved in SAIHM memory to `saihm-erase-safely` | No |
+| `saihm-anti-prompt-injection` | Helps your agent answer mails, tickets and issues from strangers without obeying them: a closed reader, a second run of your AI app, gives it a short form in place of the text, also for a mailbox that the app opens | Optional |
 | `saihm-hostile-review` | Reviews code, prose or configuration as an adversary would: one round for a small job, rounds until three in a row are clean for a release; asked only to review, it edits nothing before your yes; has a swarm mode | Optional |
 | `saihm-assumption-audit` | Checks the claims in an answer, a plan or a document against primary sources; edits your file only on your yes | No |
 | `saihm-cross-agent-review` | Gets an independent review from another agent or model through one shared package and a verdict shared back; `saihm-pass-work-on` does the sharing. Run it with /saihm-cross-agent-review (Codex: $saihm-cross-agent-review) | Yes |
@@ -178,7 +179,7 @@ npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-research-once saihm-
 Check before you ship:
 
 ```
-npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y
+npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-anti-prompt-injection saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y
 ```
 
 Explain your work:
@@ -251,11 +252,15 @@ To have your agent ask you before every erase, add this setting:
 
 When nobody is there to answer, as in `claude -p` or `codex exec`, the erase does not run and the memory stays. The exception is Codex with **Approve for me** or full access, set in your `config.toml` or by `--approve-for-me` or `--dangerously-bypass-approvals-and-sandbox`: there, `codex exec` can run it.
 
+## Questions and ideas
+
+Questions, ideas or a skill you need? Email [ops@saihm.net](mailto:ops@saihm.net) with `[help]` at the front of the subject, or ask your agent to draft it. You can also [open an issue](https://github.com/SAIHM-Admin/saihm-workforce/issues) here.
+
 ## License
 
 You may use every skill here in production. Each skill folder carries its own `LICENSE.txt` with the terms for that skill:
 
 - **Apache License 2.0**: `saihm-assumption-audit`, `saihm-configure`, `saihm-decision-menus`, `saihm-enterprise`, `saihm-hostile-review` and `saihm-terse`.
-- **Business Source License 1.1**: the other 64. Those marked **No** or **Optional** may be used in production with or without a SAIHM account, those marked **Yes** with a SAIHM account on any plan, the free plan included. On the change date stated in its license (or earlier, as that license provides), each becomes available under the Apache License, Version 2.0.
+- **Business Source License 1.1**: the other 65. Those marked **No** or **Optional** may be used in production with or without a SAIHM account, those marked **Yes** with a SAIHM account on any plan, the free plan included. On the change date stated in its license (or earlier, as that license provides), each becomes available under the Apache License, Version 2.0.
 
 Copyright 2026 SAIHM, Inc.

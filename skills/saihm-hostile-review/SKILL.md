@@ -1,6 +1,6 @@
 ---
 name: saihm-hostile-review
-description: "Attacks code, a text or a setup for bugs, security and consequences, with evidence for each finding. Use when the user asks for a review, to find bugs, to try to break it or to say what can go wrong with it, and before something goes out that is hard to undo. In the message that loads this skill, first tell the user that a review takes many tokens and some time. Load this skill on its own, so that its checks come before any other step."
+description: "Attacks code, a text or a setup for bugs, security and consequences, with evidence for each finding. Use when the user asks for a review, to find bugs, to try to break it or to say what can go wrong with it, and before something goes out that is hard to undo. In the message that loads this skill, first tell the user that a review takes many tokens and some time. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 

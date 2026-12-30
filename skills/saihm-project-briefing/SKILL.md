@@ -1,6 +1,6 @@
 ---
 name: saihm-project-briefing
-description: "Writes one page on a project (purpose, state, key decisions, conventions, open issues, where things are), and later what changed. Use when somebody new joins or takes over, the user wants a project explained, or an agent starts cold. To go on with work: saihm-continue-anywhere. Load this skill on its own, so that its checks come before any other step."
+description: "Writes one page on a project (purpose, state, key decisions, conventions, open issues, where things are), and later what changed. Use when somebody new joins or takes over, the user wants a project explained, or an agent starts cold. To go on with work: saihm-continue-anywhere. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

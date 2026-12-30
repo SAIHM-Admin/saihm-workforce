@@ -1,6 +1,6 @@
 ---
 name: saihm-learn-from-corrections
-description: "Turns a correction into one checkable rule and, on a yes, saves it for the project or for every tool, not only in this app's own memory. Use when the user corrects the agent: \"no\", \"that is wrong\", \"stop doing that\", \"I told you before\", \"don't make that mistake again\". A new preference: saihm-configure. Load this skill on its own, so that its checks come before any other step."
+description: "Turns a correction into one checkable rule and, on a yes, saves it for the project or for every tool, not only in this app's own memory. Use when the user corrects the agent: \"no\", \"that is wrong\", \"stop doing that\", \"I told you before\", \"don't make that mistake again\". A new preference: saihm-configure. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-watch-a-topic
-description: "Checks agreed public sources on a topic, when asked or on a schedule that the user sets up, and reports only what changed. Use when the user wants prices, a rule, releases or a competitor watched, or asks what is new since last time. One question: saihm-research-once. Load this skill on its own, so that its checks come before any other step."
+description: "Checks agreed public sources on a topic, when asked or on a schedule that the user sets up, and reports only what changed. Use when the user wants prices, a rule, releases or a competitor watched, or asks what is new since last time. One question: saihm-research-once. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

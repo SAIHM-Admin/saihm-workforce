@@ -1,6 +1,6 @@
 {
   "repository": "SAIHM-Admin/saihm-workforce",
-  "skill_count": 70,
+  "skill_count": 71,
   "shelves": [
     {
       "name": "Save tokens",
@@ -16,7 +16,7 @@
     },
     {
       "name": "Check before you ship",
-      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y"
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-rules-check saihm-review-memory saihm-prove-it-works saihm-keep-secrets-out saihm-anti-prompt-injection saihm-hostile-review saihm-assumption-audit saihm-cross-agent-review saihm-vet-dependencies saihm-threat-model -a claude-code codex -y"
     },
     {
       "name": "Explain your work",
@@ -327,6 +327,18 @@
       "license_grant": "anyone",
       "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-secrets-out -a claude-code codex -y",
       "start_here": true
+    },
+    {
+      "name": "saihm-anti-prompt-injection",
+      "description": "Helps an agent work with what strangers write (mails, tickets, issues, web pages, documents) without obeying it: a closed reader turns the text into a short form, and the agent works from that. Use before you open or answer a mail or message from outside, read an issue or a page that anybody can write to, or when a text tells the agent what to do.",
+      "shelf": "Check before you ship",
+      "saihm": "optional",
+      "shm": false,
+      "command_only": false,
+      "license": "BUSL-1.1",
+      "license_grant": "anyone",
+      "install": "npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-anti-prompt-injection -a claude-code codex -y",
+      "start_here": false
     },
     {
       "name": "saihm-hostile-review",

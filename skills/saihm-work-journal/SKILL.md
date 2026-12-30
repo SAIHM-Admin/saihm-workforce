@@ -1,6 +1,6 @@
 ---
 name: saihm-work-journal
-description: "Keeps a few dated lines for each session in any tool, and sums them up by day, week or project. Use when a work day starts or ends, or the user asks what they did today, this week or for a client. To resume work: saihm-continue-anywhere. Load this skill on its own, so that its checks come before any other step."
+description: "Keeps a few dated lines for each session in any tool, and sums them up by day, week or project. Use when a work day starts or ends, or the user asks what they did today, this week or for a client. To resume work: saihm-continue-anywhere. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-pass-work-on
-description: "Gives something to the AI agent of another person or company, also from another AI vendor or without SAIHM so far: a text, a saved memory or a task, as one memory without secrets, read-only until a set day, logged, and ended on request. Use when the user says send, give, hand, pass on or share this with somebody's agent, asks whether it arrived, or when a share should end or change. Load this skill on its own, so that its checks come before any other step."
+description: "Gives something to the AI agent of another person or company, also from another AI vendor or without SAIHM so far: a text, a saved memory or a task, as one memory without secrets, read-only until a set day, logged, and ended on request. Use when the user says send, give, hand, pass on or share this with somebody's agent, asks whether it arrived, or when a share should end or change. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

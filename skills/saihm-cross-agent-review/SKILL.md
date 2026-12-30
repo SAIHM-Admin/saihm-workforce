@@ -1,6 +1,6 @@
 ---
 name: saihm-cross-agent-review
-description: "Gets an independent review from another agent or model: packages the change, its intent and questions into one memory, hands it to saihm-pass-work-on to share read-only until a set date, and merges the verdict that comes back; the reviewer runs it too. Use when work is high-stakes or a second opinion from another tool is wanted. Load this skill on its own, so that its checks come before any other step."
+description: "Gets an independent review from another agent or model: packages the change, its intent and questions into one memory, hands it to saihm-pass-work-on to share read-only until a set date, and merges the verdict that comes back; the reviewer runs it too. Use when work is high-stakes or a second opinion from another tool is wanted. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 disable-model-invocation: true
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---

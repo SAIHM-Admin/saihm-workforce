@@ -1,6 +1,6 @@
 ---
 name: saihm-fact-sheet
-description: "Keeps one sheet of approved facts with source and date, and checks drafts against it. Use when a text for others states numbers, prices or claims, or the user asks which figure is the right one to use. The agent's own claims: saihm-assumption-audit. Load this skill on its own, so that its checks come before any other step."
+description: "Keeps one sheet of approved facts with source and date, and checks drafts against it. Use when a text for others states numbers, prices or claims, or the user asks which figure is the right one to use. The agent's own claims: saihm-assumption-audit. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

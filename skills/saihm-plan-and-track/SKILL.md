@@ -1,6 +1,6 @@
 ---
 name: saihm-plan-and-track
-description: "Writes a short plan with a check for each step and keeps it current in every tool. Use when work will take many steps or several sessions, such as a migration or a big feature, the user wants it broken down to tick off, or asks to go on with a plan. Load this skill on its own, so that its checks come before any other step."
+description: "Writes a short plan with a check for each step and keeps it current in every tool. Use when work will take many steps or several sessions, such as a migration or a big feature, the user wants it broken down to tick off, or asks to go on with a plan. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

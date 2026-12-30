@@ -1,6 +1,6 @@
 ---
 name: saihm-triage-with-history
-description: "Sorts tickets, issues, bug reports and support mails: duplicates and known answers first, then what is missing, then the order. Use when they pile up and need sorting or an answer. Load this skill on its own, so that its checks come before any other step."
+description: "Sorts tickets, issues, bug reports and support mails: duplicates and known answers first, then what is missing, then the order. Use when they pile up and need sorting or an answer. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

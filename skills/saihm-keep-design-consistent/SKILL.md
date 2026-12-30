@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-design-consistent
-description: "Checks screens against the project's design system and the user's taste, and turns corrections into rules. Use when the user builds or changes a screen, page, popup or other interface, or says that it looks wrong, ugly or different from the rest. Load this skill on its own, so that its checks come before any other step."
+description: "Checks screens against the project's design system and the user's taste, and turns corrections into rules. Use when the user builds or changes a screen, page, popup or other interface, or says that it looks wrong, ugly or different from the rest. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

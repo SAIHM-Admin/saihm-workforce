@@ -1,6 +1,6 @@
 ---
 name: saihm-shared-vocabulary
-description: "Keeps one glossary (meaning, what it is not, words to avoid) and flags where a term is used differently. Use when people, code or reports use one word for different things, the user asks what a term means here, or names drift. Load this skill on its own, so that its checks come before any other step."
+description: "Keeps one glossary (meaning, what it is not, words to avoid) and flags where a term is used differently. Use when people, code or reports use one word for different things, the user asks what a term means here, or names drift. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

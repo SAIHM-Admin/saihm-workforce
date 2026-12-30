@@ -1,6 +1,6 @@
 ---
 name: saihm-trim-command-output
-description: "Runs tests, builds, installs, linters and log searches quietly or into a file, and reads only the lines that matter. Use when one of them starts or a log is to be read, and the output can be hundreds of lines. Load this skill on its own, so that its checks come before any other step."
+description: "Runs tests, builds, installs, linters and log searches quietly or into a file, and reads only the lines that matter. Use when one of them starts or a log is to be read, and the output can be hundreds of lines. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

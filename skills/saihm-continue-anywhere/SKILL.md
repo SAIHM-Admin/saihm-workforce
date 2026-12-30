@@ -1,6 +1,6 @@
 ---
 name: saihm-continue-anywhere
-description: "Saves where the work stands, or picks it up. Use when the user stops for today, says \"continue later\", switches tool, machine or chat, or comes back to earlier work, and before compacting or a usage limit. To search old work: saihm-find-past-work. Load this skill on its own, so that its checks come before any other step."
+description: "Saves where the work stands, or picks it up. Use when the user stops for today, says \"continue later\", switches tool, machine or chat, or comes back to earlier work, and before compacting or a usage limit. To search old work: saihm-find-past-work. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

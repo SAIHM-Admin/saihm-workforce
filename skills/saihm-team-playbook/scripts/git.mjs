@@ -121,6 +121,9 @@ const kinds = () => built || (built = [
   ['SendGrid key', /\bSG\.[\w-]{16,64}\.[\w-]{32,64}/g], ['signed token (JWT)', /\beyJ(?:(?!-eyJ)[\w-]){10,2000}\.eyJ[\w-]{10,4000}\.[\w-]{10,1000}/g],
   ['service token', new RegExp('(?:\\b|bot)\\d{8,10}:AA[\\w-]{33}|\\b(?:(?:hf|api_org)_[A-Za-z0-9]{30,50}|xapp-[\\w-]{20,255}|dckr_[po]at_[\\w-]{20,64}|glsa_\\w{32,60})|discord(?:app)?\\.com/api/webhooks/\\d{5,30}/[\\w-]{30,100}', 'g')],
   ['service token', new RegExp(`(?<=^|[^\\w-]|\\\\[nrt]|\\n-)(?=[\\w.~!|%+/=@:,-]{20})(?<first>${FIRST})(?!\\w)`, 'g')],
+  ['SAIHM identity', /\bsaihm-id1[\s>\u203a]{0,6}(?:\.|%2e)[\s>\u203a]{0,6}(?:(?:[\da-f][\s>\u203a]{0,6}){16}(?:\.|%2e)[\s>\u203a]{0,6})?(?:[\w-]{40,4096}|[\w-]{1,39}(?=[\s>\u203a]{1,6}[\w-]{40}))(?:[\s>\u203a]{1,6}[\w-]{20,4096}(?![\w=:-])){0,80}/gi], // also broken over lines: SAIHM reads it like that, too
+  ['passphrase of a SAIHM identity, or a license key', // as SAIHM prints it: four groups of five with a digit and a letter among them, also with the dashes of a text program. Five groups are the key of another program, and three of figures alone the number of a Windows
+    /(?<![\dA-Za-z](?<!\\[nrt]))(?<![\dA-Z]{5}-)(?!(?:\d{5}-){3})(?=(?:[A-Z\s\u2010-\u2015-]|\xe2\x80[\x90-\x95]){0,22}\d)(?=(?:[\d\s\u2010-\u2015-]|\xe2\x80[\x90-\x95]){0,22}[A-Z])[\dA-HJKMNP-TV-Z]{5}(?:(?:[-\u2010-\u2015]|\xe2\x80[\x90-\x95])\s{0,3}[\dA-HJKMNP-TV-Z]{5}){3}(?!-?[\dA-Za-z])/g],
   ['Wi-Fi key', /(?:schl\S{1,2}ssel|key|passwor[dt]|kennwort)[^\n\d]{0,20}(\d{4}(?:[ -]\d{4}){4})\b/gi], ['password in an address', // not a place for one, such as ${DB_PASS}, and not on this computer
     /:\/\/(?:[^\s/:@'"<>]{0,100}:(?![$*{[]|%\(|%\w+%@|#\{|(?:pass(?:word|wd)?|pwd|secret|tiger|changeme|x{3,}|\.{3})@)[^\s/@'"<>]{3,200}|(?<!\bssh:\/\/)[^\s/:@'"<>$*{}]{20,200}(?!@o\d+\.ingest\.(?:[a-z]{2}\.)?sentry\.))@(?!localhost|127\.|\[?::1|host(?:name)?\b|[\w.-]*example\.)/gi],
   ['random value named secret, token, password or key',

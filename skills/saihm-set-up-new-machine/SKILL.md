@@ -1,6 +1,6 @@
 ---
 name: saihm-set-up-new-machine
-description: "Records a development environment (tools, versions, config locations, steps; never secret values), compares a machine with that record, and walks through rebuilding it on a new laptop, cloud dev box or container, asking before each install. Use when moving to a new machine or after changing the setup. To connect SAIHM alone, use saihm-get-started. Load this skill on its own, so that its checks come before any other step."
+description: "Records a development environment (tools, versions, config locations, steps; never secret values), compares a machine with that record, and walks through rebuilding it on a new laptop, cloud dev box or container, asking before each install. Use when moving to a new machine or after changing the setup. To connect SAIHM alone, use saihm-get-started. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 disable-model-invocation: true
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---

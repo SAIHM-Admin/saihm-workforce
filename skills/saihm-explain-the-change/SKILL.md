@@ -1,6 +1,6 @@
 ---
 name: saihm-explain-the-change
-description: "Writes commit messages, pull request texts and release notes with the real reasons, the risk and the checks that ran. Use when the user commits, opens a pull request, or needs a text on what changed. To record a decision: saihm-decision-log. Load this skill on its own, so that its checks come before any other step."
+description: "Writes commit messages, pull request texts and release notes with the real reasons, the risk and the checks that ran. Use when the user commits, opens a pull request, or needs a text on what changed. To record a decision: saihm-decision-log. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

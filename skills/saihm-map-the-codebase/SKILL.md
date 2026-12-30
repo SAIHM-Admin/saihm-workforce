@@ -1,6 +1,6 @@
 ---
 name: saihm-map-the-codebase
-description: "Builds a short map once (layout, entry points, how to build, run and test), then refreshes only what changed. Use when work starts in a repository, the user inherited code, or complains that all files are read again. Load this skill on its own, so that its checks come before any other step."
+description: "Builds a short map once (layout, entry points, how to build, run and test), then refreshes only what changed. Use when work starts in a repository, the user inherited code, or complains that all files are read again. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-terse
-description: "Cuts answers to results, decisions and next steps, with exact numbers and errors, and reports at the end instead of between the steps. Use when the user wants shorter or simpler answers, or only results. What the agent reads: saihm-save-tokens. Load this skill on its own, so that its checks come before any other step."
+description: "Cuts answers to results, decisions and next steps, with exact numbers and errors, and reports at the end instead of between the steps. Use when the user wants shorter or simpler answers, or only results. What the agent reads: saihm-save-tokens. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: Apache-2.0. Complete terms in LICENSE.txt
 ---
 

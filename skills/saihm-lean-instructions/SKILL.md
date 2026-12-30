@@ -1,6 +1,6 @@
 ---
 name: saihm-lean-instructions
-description: "Proposes shorter instruction files, lists every line moved or cut, and edits only on a yes. Use when CLAUDE.md, AGENTS.md or GEMINI.md is too long, or the agent ignores parts of it. Rule checks: saihm-rules-check. Load this skill on its own, so that its checks come before any other step."
+description: "Proposes shorter instruction files, lists every line moved or cut, and edits only on a yes. Use when CLAUDE.md, AGENTS.md or GEMINI.md is too long, or the agent ignores parts of it. Rule checks: saihm-rules-check. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

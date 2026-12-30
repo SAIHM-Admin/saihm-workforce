@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (2026-12-30)
+
+- **New: `saihm-anti-prompt-injection`.** It helps your agent answer mails, tickets and issues from strangers without obeying them. A closed reader, a second run of your AI app, turns the text into a short form, and your agent works from that. For a mailbox that Claude Code or Codex opens with a tool, your agent can put the reader in between, after your yes.
+- **With SAIHM memory installed, the right skill starts more often.** Every description now names the order: first the skill, then the memory.
+- **At `sharing=0`, no other SAIHM identity can read your memories.** Give your key only to people who may read them.
+- **A place for questions and wishes:** write to ops@saihm.net, or open an issue.
+- **The push check gives each settings file back as it was,** also when you use Claude Code with two profiles. If you have the check switched on, ask your agent to switch it on once more after the update.
+
 ## 1.0.5 (2026-12-28)
 
 - **`saihm-keep-clients-apart` starts by itself in a client's folder.** The line that it writes into the folder's instruction file now also tells your agent to load the skill before its first reply, to open and tell nothing about another client there, and to save and look up nothing in the memory while another client's identity is active. A line that you have already still names the identity. To add the rest, tell your agent in that folder: "Use saihm-keep-clients-apart and add the rest to this folder's SAIHM line."

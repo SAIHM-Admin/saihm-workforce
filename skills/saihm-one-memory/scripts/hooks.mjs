@@ -2,6 +2,7 @@
 // hooks.mjs: how a program beside this file gets started by Claude Code and Codex: one entry in the settings file of the app, and a folder of its own for
 // the programs, so that they work when the skill or the project is gone. It is never started by itself. The entry goes in as text, so that nothing else in
 // the file changes: no key, no order, no number, no line end. Words of the file are never shown: it can hold keys.
+import { createHash } from 'node:crypto';
 import { chmodSync, closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, realpathSync, renameSync, rmdirSync, rmSync, statSync,
   writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -76,7 +77,7 @@ function take(t, box, item) { // the opposite
 // code 3 that says why the file stays as it is. h.install() and h.remove(): the folder; h.older(): it holds other programs than the ones here.
 export function hooks({ name, event, matcher, command, timeout, programs, more = {}, project }) {
   const folder = join(homedir(), '.saihm-workforce', name), mark = `.saihm-workforce/${name}/`;
-  const fileOf = (app) => join(APPS[app].at(), APPS[app].file), copyOf = (app) => join(folder, `${APPS[app].file}.before`);
+  const fileOf = (app) => join(APPS[app].at(), APPS[app].file), old = (app) => join(folder, `${APPS[app].file}.before`), copyOf = (app) => join(folder, `${createHash('sha256').update(fileOf(app)).digest('hex').slice(0, 12)}-${APPS[app].file}.before`), note = (app) => read(copyOf(app)) ?? read(old(app)); // how the file was before: one note for each settings file, since an app can have several. An older version had one for each app
   const entry = (app) => { const how = command(app, folder); return { ...(matcher ? { matcher } : {}), hooks: [{ type: 'command', ...(how.command ? how : { command: how }), timeout }] }; };
   function look(app, t) { // the places in this text, or why it cannot be changed. Claude Code reads a file with a byte order mark, Codex does not
     if (!body(t).trim()) return { json: {}, found: [] };
@@ -124,15 +125,17 @@ export function hooks({ name, event, matcher, command, timeout, programs, more =
     const { title, at } = APPS[app], file = fileOf(app), conf = join(at(), 'config.toml'), toml = app === 'codex' ? read(conf) ?? '' : ''; const t = read(file) ?? ''; let found = [], broken = read(file) === null && existsSync(file) ? 'it may not be opened' : '';
     try { ({ found } = look(app, t)); } catch (e) { broken = e.message; }
     const [x] = found, lines = t.split('\n').flatMap((l, k) => (l.replace(/\\\\/g, '/').includes(mark) ? [k + 1] : [])), place = x && `hooks\\.json:${event.replace(/\B[A-Z]/g, '_$&').toLowerCase()}:${x.k}:${x.n}["'\\]]`;
+    const yes = x && app === 'codex' ? new RegExp(`${place}[^[]*?trusted_hash\\s*=\\s*["']([^"']*)`).exec(toml)?.[1] ?? '' : '';
     return { title, file, setUp: existsSync(at()), folder: at(), link: existsSync(file) && lstatSync(file).isSymbolicLink() ? realpathSync(file) : '', entry: entry(app), there: x ? signs(x.h) : null, broken, lines: x || broken ? lines : [],
       ...switched(app, app === 'codex' ? conf : file, project),
-      waits: app === 'codex' && !!x && !new RegExp(`${place}[^[]*trusted_hash`).test(toml) };
+      waits: app === 'codex' && !!x && !yes, yes, yeses: [...toml.matchAll(/trusted_hash\s*=\s*["']([^"']*)/g)].map((m) => m[1]) }; // yes: what Codex noted for the entry at this place; it can belong to an older one
   }
   // What off has to know of the file as it was: whether these two places were there, and a file without a word as it stood. Never the rest: settings can hold keys
   const sketch = (app, t) => { if (!body(t).trim()) return t; const had = theirs(look(app, t).json).hooks; return JSON.stringify(had ? { hooks: had[event] ? { [event]: [] } : {} } : {}); };
   return { folder, see, read, write,
-    on(app) { return edit(app, (t) => { const next = withEntry(app, t), kept = next === t || look(app, t).found.length ? read(copyOf(app)) : t; if (kept !== null) write(copyOf(app), sketch(app, kept), 0o600); return next; }) !== null; }, // noted first: a run can be cut off in between. An older version kept the whole file
-    off(app) { const was = see(app).there || see(app).broken ? edit(app, (t) => without(app, t, read(copyOf(app)))) : null; rmSync(copyOf(app), { force: true }); return was !== null; },
+    on(app) { return edit(app, (t) => { const next = withEntry(app, t), there = next === t || look(app, t).found.length, kept = there ? note(app) : t, before = read(old(app)), moves = there && !existsSync(copyOf(app)); if (kept !== null) write(copyOf(app), sketch(app, kept), 0o600);
+      if (before !== null) { if (moves) rmSync(old(app), { force: true }); else write(old(app), sketch(app, before), 0o600); } return next; }) !== null; }, // noted first: a run can be cut off in between. An older version kept the whole file, with its words: they go here, too
+    off(app) { const was = see(app).there || see(app).broken ? edit(app, (t) => without(app, t, note(app))) : null; rmSync(existsSync(copyOf(app)) ? copyOf(app) : old(app), { force: true }); return was !== null; },
     install() { mkdirSync(folder, { recursive: true, mode: 0o700 }); for (const [f, t] of files()) if (read(join(folder, f)) !== t) write(join(folder, f), t, 0o600); }, // each file whole: a session that is running finds the old one or the new one
     older: () => existsSync(folder) && read(join(folder, programs[0])) !== OFF && files().some(([f, t]) => !(f in more) && read(join(folder, f)) !== t),
     remove() { // on Windows an empty program stays, for sessions that still start it; elsewhere the entry itself can look whether it is there

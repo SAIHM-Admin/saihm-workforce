@@ -1,6 +1,6 @@
 ---
 name: saihm-agent-role-cards
-description: "Writes a short role card for each agent in a multi-agent setup (purpose, scope, what to ask about, who to hand to), checks the set for overlaps and gaps, and gives each agent a line that loads its card at session start. Use when running several agents on one project, or adding one. To brief an agent for one task, use saihm-subagent-brief. Load this skill on its own, so that its checks come before any other step."
+description: "Writes a short role card for each agent in a multi-agent setup (purpose, scope, what to ask about, who to hand to), checks the set for overlaps and gaps, and gives each agent a line that loads its card at session start. Use when running several agents on one project, or adding one. To brief an agent for one task, use saihm-subagent-brief. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 disable-model-invocation: true
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---

@@ -1,6 +1,6 @@
 ---
 name: saihm-find-past-work
-description: "Searches SAIHM, notes and the project's history. Use when the user asks \"did we do this before?\" or \"where did I...?\", or mentions something this conversation does not show (\"as we decided\", \"like last week\"). A saved checkpoint: saihm-continue-anywhere. Load this skill on its own, so that its checks come before any other step."
+description: "Searches SAIHM, notes and the project's history. Use when the user asks \"did we do this before?\" or \"where did I...?\", or mentions something this conversation does not show (\"as we decided\", \"like last week\"). A saved checkpoint: saihm-continue-anywhere. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

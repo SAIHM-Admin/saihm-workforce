@@ -1,6 +1,6 @@
 ---
 name: saihm-collect-tool-memories
-description: "Gathers what Claude Code, Codex, Cursor and other tools keep in files, and what the user exports from ChatGPT, and on a yes saves the useful items as SAIHM memories for every tool that runs SAIHM. Use when the user switches AI tools, uses several, or wants what they know in one place. Load this skill on its own, so that its checks come before any other step."
+description: "Gathers what Claude Code, Codex, Cursor and other tools keep in files, and what the user exports from ChatGPT, and on a yes saves the useful items as SAIHM memories for every tool that runs SAIHM. Use when the user switches AI tools, uses several, or wants what they know in one place. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: saihm-memory-checkup
-description: "Finds old, double, contradicting or unlabeled SAIHM memories, and merges, updates and labels them on a yes. Use when SAIHM gives too many or different answers, or the user wants the memory cleaned up. Erasing: saihm-erase-safely. A leaked secret: saihm-keep-secrets-out. Load this skill on its own, so that its checks come before any other step."
+description: "Finds old, double, contradicting or unlabeled SAIHM memories, and merges, updates and labels them on a yes. Use when SAIHM gives too many or different answers, or the user wants the memory cleaned up. Erasing: saihm-erase-safely. A leaked secret: saihm-keep-secrets-out. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
