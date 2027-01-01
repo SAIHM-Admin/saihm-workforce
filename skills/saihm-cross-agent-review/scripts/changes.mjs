@@ -14,7 +14,7 @@ const HELP = `node changes.mjs <base> <branch>   the files that change on the ba
   --commit <c>   one commit; of a merge, what it brought
   --staged, --worktree   what the next commit holds; everything that is not committed yet
 --from <server>: the names mean what that server has now, not what this clone remembers
---patch: the changes themselves too, up to the line "end of patch"; without that line the output was cut
+--patch: the changes themselves too, also of files not in git yet, up to the line "end of patch"; without that line the output was cut
 --each: each commit that lands, oldest first, with its whole message, and with --patch its own changes; --after <commit>: go on behind it
 The first line says "7 files in 3 commits: 2 new, 5 changed", or "nothing changes: ..." with the reason.
 Files with secrets or data (.env, keys, .csv, logs) are named, never shown; other private text in a file is not recognized.
@@ -27,11 +27,18 @@ const pathsOf = (e) => uniq([e.path, ...e.old.map((x) => x.path)]);
 const some = (list) => list.slice(0, 5).join(', ') + (list.length > 5 ? ` and ${list.length - 5} more` : '');
 // Each of these three returns { entries, commits, patch: the git command that prints it, and what it compares, none: why nothing changes,
 // same: files that the base has already, more: what the server has besides }.
+const fresh = new Map(); // each new folder by its topmost name -> how many files it holds; one of over 100, such as node_modules, is named and not shown
+const under = (path, set) => { for (let i = path.length; i > 0; i = path.lastIndexOf('/', i - 1)) if (set.has(path.slice(0, i))) return path.slice(0, i); }; // the file, or the folder above it, that the set has
 function notCommitted(staged) {
   const head = peel('HEAD') || emptyTree(), how = staged ? ['--cached', '--ita-invisible-in-index'] : [] /* git add -N puts no text into a commit */, entries = diff(['diff-index', ...how, '-M', head]);
   const from = new Map(entries.map((e) => [e.path, e.old])); // the last commit's version can be binary, and after `git mv` the old name private
   say('compared', staged ? 'what is staged, with the last commit' : 'the folder, staged or not, with the last commit');
-  return { entries: staged ? entries : status(true).map((e) => ({ ...e, old: from.get(e.path) ?? [] })), patch: ['diff-index', ...how, head],
+  const now = staged ? [] : status(true); if (hiding) {
+    for (const x of staged ? [] : zs(git(['status', '--porcelain=v2', '-z', '--untracked-files=normal']))) if (/^\? [^]*\/$/.test(x)) fresh.set(x.slice(2, -1), 0);
+    for (const e of now) if (e.status === 'D' && !under(e.path, fresh)) fresh.set(e.path, 0); // a folder can stand where a file was
+    for (const e of now) if (e.status === '?') { const at = under(e.path, fresh); if (at) fresh.set(at, fresh.get(at) + 1); }
+  }
+  return { entries: staged ? entries : now.map((e) => ({ ...e, old: from.get(e.path) ?? [] })), patch: ['diff-index', ...how, head],
     none: staged ? 'nothing is staged' : 'everything is committed' };
 }
 function oneCommit(name) {
@@ -113,18 +120,25 @@ function learn(text) {
     if (all.some((l) => /\d/.test(l) && /[a-z]/.test(l) && /[A-Z]/.test(l))) for (const l of all) keyLines.add(l).add(l.slice(0, 80));
   }
 }
-function unseen(path) { // a file as it lies in the folder, which git has not stored: why its text is not shown
-  let text; try { const file = join(root, path), s = lstatSync(file); return !s.isFile() ? undefined : s.size > 5e6 ? 'over 5 MB' : (text = textOf(readFileSync(file))) === null ? 'binary' : void (hiding && learn(text)); } catch { return undefined; } // deleted
+const folder = new Set(); let size = 0; // what the patch can take from the folder, and how much of it is new: after 1 MB nobody reads on
+const asNew = (path) => { const text = `${readFileSync(join(root, path))}`, end = text.endsWith('\n'), name = visible(path); // as git shows a new file
+  return `diff --git a/${name} b/${name}\nnew file\n${text && `--- /dev/null\n+++ b/${name}\n@@ -0,0 +1,${text.split('\n').length - end} @@\n+${text.replace(/\n(?!$)/g, '\n+')}${end ? '' : '\n\\ No newline at end of file\n'}`}`; };
+function unseen({ path, status }, kind) { // a file as it lies in the folder, which git has not stored: why its text is not shown
+  const own = status === '?'; try {
+    const file = join(root, path), s = lstatSync(file); if (!s.isFile()) return own && (s.isDirectory() ? 'a repository of its own' : 'a link'); if (s.size > (own ? 1e5 : 5e6)) return own ? 'over 100 KB' : 'over 5 MB';
+    const raw = textOf(readFileSync(file)); if (raw === null) return 'binary'; if (!hiding) return; learn(raw);
+    if (own && !kind && (size += s.size) > 1e6) return size -= s.size, 'over 1 MB with the new files before it'; folder.add(path);
+  } catch { return own && 'could not be read'; }
 }
 function list(entries, tell, same) { // one line for each file -> the entries whose text can be shown
   keysIn(uniq(entries.flatMap(pathsOf))); const stored = entries.flatMap((e) => [e, ...e.old]).filter((x) => x.id && !/^0+$/.test(x.id) && x.mode !== '160000').map((x) => x.id);
   read(uniq(stored), (id, text, why) => { if (text === null) unread.set(id, why); else if (hiding) learn(text); });
   return entries.filter((e) => {
     const from = pathsOf(e).at(-1), name = from === e.path ? e.path : `${from} -> ${e.path}`, word = WORDS[e.status], kind = privacy(e)?.kind;
-    const why = e.mode === '160000' ? 'a submodule: a repository of its own' : e.status === '?' ? 'not in git yet: read the file itself'
-      : [e, ...e.old].map((x) => unread.get(x.id)).find(Boolean) ?? (e.id ? undefined : unseen(e.path));
+    const why = e.mode === '160000' ? 'a submodule: a repository of its own' : e.status === '?' ? hiding && (fresh.get(under(e.path, fresh)) > 100 ? 'in a new folder of over 100 files' : unseen(e, kind))
+      : [e, ...e.old].map((x) => unread.get(x.id)).find(Boolean) ?? (e.id ? undefined : unseen(e, kind));
     if (kind) tell('private, named only', name, [kind, e.was && e.was !== from && `${e.was} before`, word], e.path);
-    else tell(word, name, [why, same?.has(e.path) && 'the base has it already'], e.path);
+    else tell(word, name, [e.status === '?' ? `not in git yet${why ? `, ${why}` : ''}` : why, same?.has(e.path) && 'the base has it already'], e.path);
     return !kind && !why;
   });
 }
@@ -198,13 +212,12 @@ function each(commits, all, o) { // the history keeps every message, and what a 
   return text;
 }
 function patchOf([command, ...ends], entries, shown, tell) { // a file that became a folder would take the private files in it along
-  const closed = entries.filter((e) => !shown.includes(e)).flatMap(pathsOf); // both names: under the old one, too, git would show what a private file held
-  const open = uniq(shown.flatMap(pathsOf)).filter((p) => !closed.some((c) => c === p || c.startsWith(`${p}/`)));
-  const ask = (how) => groups(open).map((paths) => git([command, ...how, ...ends, '--', ...paths])), text = mask(few(ask(PATCH).join('')));
-  const patch = hidden(text).replace(HIDDEN, visible);
+  const seen = new Set(shown), closed = new Set(entries.filter((e) => e.status === '?' || !seen.has(e)).flatMap(pathsOf)); // both names: under the old one, too, git would show what a private file held
+  const held = new Set([...closed].flatMap((c) => c.split('/').map((_, i, all) => all.slice(0, i + 1).join('/')))), open = uniq(shown.flatMap(pathsOf)).filter((p) => !held.has(p)); // a closed file, or a folder that holds one
+  const ask = (how) => groups(open).map((paths) => git([command, ...how, ...ends, '--', ...paths])); let text = few(ask(PATCH).join(''));
   const named = new Set(ask(['-r', '-z', '-M', '--name-only', '--ignore-submodules=none']).flatMap(zs)); // git takes some names in another form
-  for (const e of shown) if (!named.has(e.path)) tell('not in the patch', e.path, [e.status === 'D' ? 'deleted' : 'read the file itself'], e.path);
-  return patch;
+  for (const { path, status } of shown) if (!named.has(path)) try { if (status === 'D' || !folder.has(path)) throw status; text += asNew(path); } catch { tell('not in the patch', path, [status === 'D' ? 'deleted' : 'git did not show it: count it as not checked'], path); }
+  return hidden(mask(text)).replace(HIDDEN, visible);
 }
 
 if (/changes\.mjs$/.test(process.argv[1])) start(HELP, ['pr', 'push', 'between', 'staged', 'worktree', 'patch', 'each', 'after=', 'commit=', 'from='], answer);

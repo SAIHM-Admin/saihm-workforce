@@ -29,7 +29,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 
 Leave these as they are; only report a problem: records that prove something (SHARES, RECEIPT, APPROVAL, ATTRIBUTION, INCIDENT), those named elsewhere by cell id (PLAYBOOK, ROLE, WATCH), memories whose first line starts with `SHM-`, and texts that a program wrote for itself, such as JSON. Changes to the SAIHM-PROFILE go to saihm-configure.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; nothing counts as checked then, and plain git hides no secrets: no `git diff`, names only (`git status --short`).
 
 The reply says what was read, found, changed, handed over, and what is open.
 

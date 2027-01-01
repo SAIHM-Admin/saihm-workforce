@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 (2027-01-01)
+
+- **Your agent needn't see your keys to work with your files:** in a review, a commit, a threat model, a check of your rules or of a text that you want to paste, it now gets new files and whole files with everything hidden that looks like a key, a token or a password, and can still tell you on which line it stands.
+- **You decide about private mail:** without the closed reader, your agent asks again before it opens strangers' mail whose subject speaks of a code or a password (`saihm-anti-prompt-injection`).
+
 ## 1.2.0 (2027-01-01)
 
 - **Ten more skills start by themselves when your request fits:** `saihm-set-up-new-machine`, `saihm-one-memory`, `saihm-connect-my-agents`, `saihm-export-memories`, `saihm-access-review`, `saihm-erasure-receipt`, `saihm-cross-agent-review`, `saihm-team-playbook`, `saihm-agent-mailbox` and `saihm-agent-role-cards`. You can still start each one by its name.

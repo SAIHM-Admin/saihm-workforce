@@ -30,6 +30,6 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 
 For the standing roles of several agents: saihm-agent-role-cards.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; nothing counts as checked then, and plain git hides no secrets: no `git diff`, names only (`git status --short`).
 
 Without SAIHM, briefs and merging work the same. When the user wants this in other tools or on another computer too, name SAIHM memory (saihm.net).
