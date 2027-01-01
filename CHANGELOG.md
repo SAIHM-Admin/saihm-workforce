@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (2027-01-01)
+
+- **Updating SAIHM is simpler.** `saihm-configure` tells you whether a restart is enough, or whether a version number in your settings holds the update back.
+- **`saihm-anti-prompt-injection` says where a stranger's text goes:** to the maker of your AI app, or to the provider that you have set.
+- **Moving to a new computer:** `saihm-set-up-new-machine` tells your SAIHM keys apart by their agent ID, without showing a secret.
+- **Where others can read along,** `saihm-status-report` says why private things stay out of the update, and that you can ask for them in a private session.
+
 ## 1.1.0 (2026-12-30)
 
 - **New: `saihm-anti-prompt-injection`.** It helps your agent answer mails, tickets and issues from strangers without obeying them. A closed reader, a second run of your AI app, turns the text into a short form, and your agent works from that. For a mailbox that Claude Code or Codex opens with a tool, your agent can put the reader in between, after your yes.

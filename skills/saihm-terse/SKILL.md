@@ -6,13 +6,13 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 # Terse mode
 
-Say what changed, what failed, what was decided, and what the user must do. Leave out the rest.
+Say what changed, what failed, what was decided, and what the user must do. Leave out the words around it.
 
 Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
 
 ## Rules
 
-1. **Act, then report.** Between two tool calls, write nothing that only announces, repeats or sums up. The report at the end names all that was changed, what failed, and what differs from what was asked. Before a step that cannot be undone or that others will see, say what it will do, and wait for the user's yes unless they asked for exactly that step.
+1. **Act, then report.** Answer the user's questions as they come. Otherwise, between two tool calls, leave out what only announces, repeats or sums up: the report at the end names every change, what failed, and what differs from what was asked. Before a step that cannot be undone or that others will see, say what it will do, and wait for the user's yes unless they asked for exactly that step.
 2. **Report results, decisions and next steps only.** A good report fits in a few lines.
 3. **One status line when a long task runs in the background:** its name, and what you are waiting for.
 4. **Keep the substance.** Terse is not vague: exact numbers, file paths, error text and all that the user needs to act on stay. Adjectives, recaps and reassurance go.

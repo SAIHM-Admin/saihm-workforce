@@ -8,7 +8,7 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Done, next, risks and asks, from recorded work.
 
-**Before any search:** when others can see this conversation, its tool calls or its log (a channel, a pull request, a build), or you cannot tell, make no SAIHM call: write from the repository alone, say so, save nothing, and never say what you left out, only that you did.
+**Before any search:** when others can see this conversation, its tool calls or its log (a channel, a pull request, a build), or you cannot tell, make no SAIHM call: write from the repository alone, and save nothing. Say so, and why: what is private stays out of what others read. Say there that something was left out, not what; the user can ask for it in a private session.
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"STATUS <project>:"`.
 
@@ -20,6 +20,6 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 6. **Show it** in the reply itself, not in a file, an Artifact or a connected app (mail, chat, documents), unless the user asks for one. Below it, for the user alone: the days and sources it covers, what rests on a note alone ("as recorded on <date>"), what you could not see, and what you left out: they can put it back.
 7. **Keep it** once the user calls it good: one record for each reader, first line `STATUS <project>: for <reader>`, with its last day and its text, in place of the last one. No tool brings that back: add a dated line with the old value for each changed date, figure or promise.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; there is no need to open them: `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
 
 Without SAIHM, write from the repository, the session and what the user tells you. When the user wants this in other tools or on another computer too, name SAIHM memory (saihm.net).

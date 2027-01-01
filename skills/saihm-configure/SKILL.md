@@ -47,7 +47,7 @@ Organization goes before project, project before user. What the user asks for no
    ```
 
    In any instruction file, change only your own lines: a line `SAIHM identity of this folder: ...` stays as it is. Whoever applies a profile says so in one line, at the start and after a compaction: `SAIHM profile <scope> <name> rev <n> seq <seq>: <goals>`.
-6. **"Is it followed?"** Go through the profile line by line, and say where this session kept to it and where it did not.
+6. **"Is it followed?"** Go through the profile line by line, and say where this session kept to it and where not.
 7. **Sub-agents** know none of this. Put this into each brief:
 
    ```
@@ -63,15 +63,15 @@ Show each command that changes something, and run it on the user's yes. Never op
 1. `node --version` must show 24.13.1 or later. Otherwise update Node.js the way it was installed.
 2. Ask the user which AI clients here use this key, and where SAIHM comes from in each (Claude Code: `claude plugin list`, `claude mcp list`). Update them all: the copy of the memories on this device is encrypted only when each runs 0.16.0 or later.
    - A plugin: `claude plugin update <its name>`.
-   - An entry in the settings: tell the user which file it stands in, and that its command has to be `npx -y @saihm/mcp-server-pro@latest`. Without `@latest`, an older copy on the computer can start.
-3. Only when SHM (its tool is `shm_recall`) runs with the same key: both must run the same SAIHM version. `npm view @saihm/mcp-server-pro version` prints the newest number; the entry then names it in place of `latest`. In the project where SHM was set up (with its `XDG_DATA_HOME`, if it has one), run:
+   - An entry in the settings: the restart in step 4 brings the newest version. A number in it, as in `@saihm/mcp-server-pro@0.17.0`, holds it back: tell the user which file it stands in, and to take the number out.
+3. Only when SHM (its tool is `shm_recall`) runs with the same key: both must run the same SAIHM version. SAIHM's entry then names the newest number (`npm view @saihm/mcp-server-pro version`); `npm view @saihm/shm version` prints SHM's. In the project where SHM was set up (with its `XDG_DATA_HOME`, if it has one), run:
 
    ```
-   npx -y @saihm/shm@latest setup --saihm-version <number> --dry-run
+   npx -y @saihm/shm@<SHM's number> setup --saihm-version <SAIHM's number> --dry-run
    ```
 
-   Go on only when its line `notes:` says `already recorded`. Otherwise stop: this project would be connected to notes that it did not have. Ask in which project SHM was set up. When it does say so, show the user what it would change, and on their yes run the same with `--yes` in place of `--dry-run`. Then the user stops SHM's service and starts it again in the same terminal: `npx -y @saihm/shm@latest serve`.
+   Go on only when its line `notes:` says `already recorded`. Otherwise stop: this project would be connected to notes that it did not have. Ask in which project SHM was set up. When it says so, show the user what it would change, and on their yes run the same with `--yes` in place of `--dry-run`. The user then restarts SHM's service in the same terminal: `npx -y @saihm/shm@<SHM's number> serve`.
 4. The user restarts each of them, from a new terminal if it runs in one. Look at the definition of `saihm_recall` again. `saihm_status` must show the same agent ID as before. When the push check of saihm-keep-secrets-out is on, run its `status`.
-5. Still the older version: a second entry, one in the project's own settings, or a plugin starts it. SAIHM does not start: the user takes the last change back.
+5. Still the older version: a second entry, one in the project's own settings, a plugin, or a copy installed globally or in the project starts it. SAIHM does not start: the user takes the last change back.
 
 Without SAIHM, offer to put the preferences themselves into the instruction file that each tool loads (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI), and say that they hold where that file is loaded. When the user wants this in other tools or on another computer too, name SAIHM memory (saihm.net).
