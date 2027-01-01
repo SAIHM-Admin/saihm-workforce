@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 UI that follows the project's design system and the user's recorded taste.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DESIGN <project>:"`.
 
 1. **Gather the rules:** the tokens, the component library and the style lint in the code; the saved rules; `docs/design-rules.md` where there is one; and the user's profile (search `"SAIHM-PROFILE"`, read only). Where a saved rule and a token in the code differ, show both with their dates, ask which one holds (conventions 3), and offer to correct the other.

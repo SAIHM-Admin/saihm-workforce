@@ -8,6 +8,8 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"REVIEW <project>:"`. Beside it, one with `"SAIHM-PROFILE"`, for a line `review levels:` (an organization's profile: as saihm-configure says).
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 **Then name the level and what it costs,** before you read the target. What the user asks for decides, else that line, else this table; of two that fit, the higher. An organization's line is the least: when the user asks for less, name it instead:
 
 | Level | What is done | For |

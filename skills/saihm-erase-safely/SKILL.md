@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Erase only what the user has seen and said yes to, and call erased only what SAIHM confirmed.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`: it shows the identity that the memories belong to.
 
 **Your first reply erases nothing,** even when the request says yes already, or "do not ask me": the user has not seen what goes. In that case put this line right above the question of step 3:

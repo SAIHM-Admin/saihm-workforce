@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Where the tokens went, by the AI client's own meters, and the skill for each source.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"USAGE <YYYY-Www>:"`.
 
 1. **Read the meters.** The user types slash commands: ask for their output where you cannot see it.

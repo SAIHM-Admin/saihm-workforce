@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One checkpoint for each line of work: stop here, go on anywhere.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"CHECKPOINT <project>:"`.
 
 1. **Save** it as one record, first line `CHECKPOINT <project>: <workstream>`: the goal, the rules the user set for it, what is done and how that was checked, what is open, the next step, the branch and commit that hold the work (or "not committed" or "not pushed", and the machine), what would be lost if the computer restarted (files in a temporary folder; a service or timer started by hand: note the command that starts it), and, for the files it rests on, the lines that `ids.mjs save <path>...` prints. Steps that a plan holds stay in the plan: name it. When the work is finished, make the label `CHECKPOINT-DONE` and add the date. Its plan gets `PLAN-DONE` and the date only when every step there is done or dropped.

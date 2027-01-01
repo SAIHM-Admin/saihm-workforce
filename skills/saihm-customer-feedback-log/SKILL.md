@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One log of what customers ask for, in themes, counted from its references.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"FEEDBACK <product>:"`.
 
 1. **Take in** what the user pastes, names or points to, nothing else. An item that reports a defect or asks for help is no feedback: list it apart, for saihm-triage-with-history.

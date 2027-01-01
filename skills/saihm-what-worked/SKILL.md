@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Learn once, in every agent.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"LESSON <step>:"`. The step, always this English word, is the one before which the lesson helps: push, merge, release, migrate, test, command (or script), save (a memory or note), review, erase, share, report, brief (any text that an agent obeys) or install, else `other`.
 
 1. **Before such a step,** make that search, then one without quotes for LESSON and the project or component. Show the best three with dates, and how many more there are. A team's lessons: saihm-team-playbook.

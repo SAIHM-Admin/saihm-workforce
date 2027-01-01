@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.4 (2027-01-01)
+
+- **Your agent looks before it asks:** with most skills, it now looks in the folder first for the note, the list or the result that you name.
+- **An order counts at once:** "Fix the README" or "Correct the newsletter" is carried out right away, and you see each change (saihm-keep-docs-true, saihm-assumption-audit). saihm-export-memories starts without a second question when your request already told it to go ahead.
+- **saihm-anti-prompt-injection works in an editor, too:** where Claude Code runs inside VS Code or another editor, its closed reader now finds it.
+
 ## 1.2.3 (2027-01-01)
 
 - **Ask for a log or a table by its name:** with "I want to paste app.log into a public ticket. Does anything in it have to stay here?" or "Review delivery.csv", your agent reads the file with everything hidden that its check recognizes as a key, a token or a password.

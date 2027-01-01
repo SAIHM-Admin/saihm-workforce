@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 What you know about one client and what was promised, and a short brief before client work.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`: its agent ID shows whose memory is open.
 
 1. **Be sure of the client.** Compare that agent ID with the line in the folder's instruction file (conventions 13). When the line names another identity, read and save nothing here: say so, and name saihm-keep-clients-apart. Without such a line, do not hold back a brief that the user wants now: show at once what stands under exactly this client's name (steps 3 and 6), and say where it comes from. If this client has a memory of its own, newer facts may be there: they show in that client's folder. **A similar name is another client:** name it, show nothing of what stands there, and ask which one is meant.

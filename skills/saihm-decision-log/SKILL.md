@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Why things were decided, checked before anything contradicts it.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DECISION <project>:"`.
 
 1. **Check first.** Before you suggest a way, record a decision or change earlier work, read this project's decisions: that search, and the repository's ADR files (`docs/decisions` or similar). For a choice beyond this project, such as a vendor or a price, search once more without quotes for DECISION and its most distinctive word. When the new one contradicts a saved one, show that one's reason and date, and ask before you go on.

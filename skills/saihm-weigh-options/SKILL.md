@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Compare approaches against agreed criteria, with evidence for every score, and recommend one with what would change the answer.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"CRITERIA <project>:"`.
 
 1. **Options.** Name each one in a line, and add "do nothing" when it is a real choice. Ask before you add one that the user did not raise.

@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One meaning for each word, written down once.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"GLOSSARY <domain>:"`.
 
 1. **Read the glossary there is:** that search, and `docs/glossary.md`. When you do not know under which domain it stands, search for `GLOSSARY` with a term from the text, without quotes.

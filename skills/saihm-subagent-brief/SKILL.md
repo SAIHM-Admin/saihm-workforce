@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 A sub-agent starts with none of your context. Give it what it needs, and merge what it finds once.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"<project>:" <a distinctive word of the task>`.
 
 1. **Delegate only what repays it.** Small steps, and steps that wait for each other, stay with you. Parallel sub-agents get scopes that do not overlap.

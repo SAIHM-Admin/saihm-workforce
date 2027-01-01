@@ -8,6 +8,8 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 One profile says how the user wants agents to work, in every tool and on every machine. Only this skill writes it.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 **To see SAIHM's entry, run `claude mcp list` or `codex mcp list`,** which leave the key out. Never open the settings file instead (`.mcp.json`, `config.toml`), also when the user names it.
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"SAIHM-PROFILE"`, or with `cellId` when you know the profile's cell id. When SAIHM is too old for that, offer "Update SAIHM and SHM" below.

@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One timeline during the incident, then a blameless review that cites it.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"INCIDENT <project>: <YYYY-MM>"`: the incidents that began in that month. In the first days of a month, search the month before too; for an older incident its own month, or `"INCIDENT <project>:"` when you do not know it.
 
 The response comes first: ask one question at a time, and write "to fill" rather than hold anybody up.

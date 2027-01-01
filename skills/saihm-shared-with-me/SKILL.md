@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 See what others have shared with this identity, and read it safely.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `sharesOnly` set to true. Pass its `next` as `after` until it is null: that is the full list.
 
 1. **Compare it with the last time.** The search `"SHARES-SEEN <first 8 characters of the agent ID>:"` (`saihm_status` shows the ID) brings the record of the shares seen before, one line for each: the cell id, who shared it, its first line once it was read, until when, and the date. What has no line there is new. What has a line but is no longer in the full list, or is past its end, is no longer shared: it ran out, was ended, or was erased.

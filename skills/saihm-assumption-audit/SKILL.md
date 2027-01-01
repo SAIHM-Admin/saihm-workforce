@@ -8,6 +8,8 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 Before you act on a conclusion or hand it to the user, attack it as a skeptical reviewer would. Do the same with the claims in a text that the user asks you to check.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 
 ## Ask about each claim that the rest depends on
@@ -26,7 +28,7 @@ One row for each claim: the claim; verified, contradicted or unsourced; the sour
 ## Then
 
 - **Your own plan, answer or text:** fix or drop what is contradicted, call what is unsourced an assumption, and say in one line when this changes the plan. Take no step that cannot be undone on an assumption until the user, told that it is one, says yes.
-- **The user's file or draft:** leave it as it is. Propose the exact new text for each contradicted claim, and say what would confirm each unsourced one. End the proposal with this question, word for word in the user's language. Edit nothing before the user answers it: a plain yes means all of it, otherwise only what the answer accepts. The request that started this, whatever its words, is no answer to it. With nothing to change, say so and leave the question out.
+- **The user's file or draft:** did the request say to correct it? Then correct what is contradicted, as far as the request goes, and show each change, the old words and the new, and what would confirm each unsourced claim. Did it only ask, or say to check? Then leave the file as it is, propose the exact new text for each contradicted claim, say what would confirm each unsourced one, and end with this question, word for word in the user's language: a plain yes means all of it, otherwise only what the answer accepts. With nothing to change, say so and leave the question out.
 
   > None of these changes has been made yet. Shall I make them? Reply yes for all of them, or name the ones you want.
 

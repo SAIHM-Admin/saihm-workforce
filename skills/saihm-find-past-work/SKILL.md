@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Look before you redo.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` set to the rarest word that names the thing, such as an error code, a file name or an ID; where only a common one fits, add a second one that says what you look for.
 
 1. **Search the memories** with that. A query brings every memory that holds all of its words, each in full: for a common word alone that can be dozens. When nothing fits, try another word for the same thing, then one for a part of it.

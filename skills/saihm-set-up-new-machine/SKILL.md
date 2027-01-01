@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`, then `saihm_recall` with `query` `"SETUP <first 8 characters of the agent ID>:"`.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 1. **Ask** whether to record this machine, rebuild one from a record, or compare, and whether an old machine will be wiped, sold or returned: then step 6 comes first.
 2. **Names, never values.** Open no file with keys, sign-ins or variables (`.env`), no shell history. The record names a settings file by its path, a variable by its name (from `.env.example` or the code). Leave out host names, addresses, user names and license keys. What a repository pins is only named.
 3. **Record.** Show the commands (versions, package lists, editor extensions), and run them on one yes. One record for each environment, first line `SETUP <first 8 characters of the agent ID>: <environment name>`: each tool's version, exact package and place of its settings, what the user adds, and the steps in their order. Show it; save it on the yes.

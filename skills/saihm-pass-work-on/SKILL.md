@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One memory, for one person or agent, until a set time.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`, which shows the agent ID; then `saihm_recall` with `query` `"SHARES <first 8 characters of the agent ID>:"`: the log of what this identity shares, explained in references/share-log.md. When the status counts more shares than the log has, others may read too: say so.
 
 **What this skill needs** for each share, from the user or the skill that hands it over: the memory (its cell id, and the seq that the user saw) or the text that is to become one; the person or agent (name, full agent ID, path of their identity record file); until when; what for. To end a share, the memory and the person are enough. Ask for what is missing. **What it gives back** for each person: the cell id, what SAIHM confirmed and what it did not, and for a new share its end and what to send them (step 5).

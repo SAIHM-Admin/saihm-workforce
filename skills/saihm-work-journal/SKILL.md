@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 A few lines a session; the week at a glance.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"JOURNAL <project>: <YYYY-MM>"`: the entries of that month. While this month has none: `"JOURNAL <project>:"`.
 
 1. **When a session ends,** make that search, then save one new record, first line `JOURNAL <project>: <YYYY-MM-DD>, <what it was about>`, in three to six lines: what was done, what was learned, what is open. Say where work is that has not landed (the branch, "not pushed", the machine). Carry over what earlier entries left open and nobody has closed. An entry is never changed later: a correction is a new one.

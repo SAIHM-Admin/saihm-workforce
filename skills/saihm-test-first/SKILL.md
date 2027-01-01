@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Red, green, tidy, one behavior at a time.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"BUG <project>:"`.
 
 1. **Find how the tests run,** all of them and one alone: package scripts, CI, README, or the map (`"MAP <project>: overview"`). Ask before tests that deploy, send, charge, touch production or belong to another person's change, and before you add a test runner. Run the others once, at least those for the files you will change, and note which ran and which fail already: fix those only when asked.

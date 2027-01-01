@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 A second opinion from another agent or model: one package with the change and the questions, one verdict back.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 **When you give a review,** say before the first tool call what it costs, unless that was said already: a release, public text or a step that cannot be undone gets a full review, at least three rounds of three reviews each, which takes many tokens and some time; everything else gets one round, unless the user asks for the full review.
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"REVIEW-REQUEST <project>:"`.

@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 A readable copy of the user's memories in a private folder, after one clear yes.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`.
 
 1. **What, and where to.** Ask what to export: everything under this identity, or a part (single cell ids, or every memory that holds certain words, such as a project's `"acme/shop:"`). For a part, go on with [references/a-part.md](references/a-part.md). Memories that others shared with the user are not in it. Offer a new file in the user's home folder, `saihm-export-<date>.json`, by its full path (in quotes, `~` names no home); in a hosted session, say how the user gets it out before it ends. Use a folder inside a project, or one that syncs (iCloud Drive, OneDrive, Dropbox; Desktop and Documents often do), only when the user picks it after you said who can read it there.
@@ -21,7 +23,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 
    > Export all [N] memories of the identity [first 8 characters of the agent ID] into one file, [path]? SAIHM's own program writes it, so no text passes through this conversation. Reading them counts toward your SAIHM plan's usage. The file is plain text, not encrypted: whoever can open it, or a backup of it, can read every memory, also a password or a key that was saved in one, and erasing a memory later does not reach the file. Your SAIHM key is not in it. Reply yes to start.
 
-   Only a yes to this question starts the export, not one that came before it.
+   Only a yes to this question starts the export. Did the request itself order the export once you have said this? Then say it without the question and "Reply yes to start", and go on.
 5. **Run** `npx -y @saihm/mcp-server-pro@<version> export-memories "<path>" --yes`, and give it ten minutes. It never writes over a file. Where you have no shell, give the user this command for their terminal.
    - There is a file, also with gaps: print its SHA-256 with a command, for a later erase.
    - It names another agent ID all the same: say so, and offer to delete the file.

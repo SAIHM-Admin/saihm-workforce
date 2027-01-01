@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Attribution for commits, when the user or a written policy asks for it.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"ATTRIBUTION <project>:"`.
 
 1. **Record** the commits that the user names or the project's written policy covers, in one record for each branch or pull request, first line `ATTRIBUTION <project>: <branch or pull request>`. One entry for each commit: its full id (`changes.mjs --commit <commit> --each` prints it, also for a tag, with the message and its trailers), the date and time, the tool and the model (for this session's commits as the host reports them, for others as a trailer or the user says, or "not known"), who directed or reviewed it (a role; a name when the user wants names), the reason in a line or two, and the checks that ran. The text of files is not needed here: leave `--patch` out, and take ids alone from `git blame` too (step 5).

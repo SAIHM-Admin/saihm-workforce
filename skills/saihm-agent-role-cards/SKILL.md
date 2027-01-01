@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One short card for each agent: what it takes on, what it asks about first, and who it hands to.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"ROLE <project>:"`. For agents that work across projects, use the name that the user gives the team.
 
 1. **Ask what is wanted:** a new set, one more agent, a change, or an agent that goes. For each new agent ask its name, AI client and machine, what the user wants it for, and whether it uses this SAIHM identity or its own. When two agents need the same files and knowledge, say that one may do.

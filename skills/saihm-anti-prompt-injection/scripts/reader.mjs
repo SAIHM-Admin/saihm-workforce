@@ -39,7 +39,8 @@ function program(name) { // for Windows npm writes a .cmd, which Node starts onl
     let to; try { to = /"%(?:~dp0|dp0%)\\(node_modules\\[^"%]+\.(?:exe|[cm]?js))"/i.exec(readFileSync(join(dir, `${name}.cmd`), 'utf8'))?.[1]; } catch { continue; }
     if (to) return /exe$/i.test(to) ? [join(dir, to)] : [process.execPath, join(dir, to)];
   }
-  return [name];
+  const own = process.env.CLAUDE_CODE_EXECPATH ?? ''; // in an editor or the desktop app no `claude` is in the path; this names the one that runs. Only under its own name: it can be Node itself, whose -p runs what follows as code
+  return [name === 'claude' && /(^|[\\/])claude(\.exe)?$/i.test(own) && existsSync(own) && !(process.env.PATH ?? '').split(delimiter).some((d) => d && existsSync(join(d, name))) ? own : name];
 }
 const start = ([command, ...first], args, options, input) => new Promise((done) => { // -> { out, err, status } or { error }
   const p = spawn(command, [...first, ...args], { ...options, windowsHide: true }), out = [], err = [], late = setTimeout(() => { p.kill(); setTimeout(() => done({ error: 'late' }), 3000); }, LIMIT * 1000);

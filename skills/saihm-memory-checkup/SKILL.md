@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Find what makes SAIHM memory noisy or wrong, and repair it on the user's yes.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`. Then comes `saihm_recall`: for one project with the last part of its name as `query` (`shop` for `acme/shop`), for everything with `listOnly`, which lists cell ids and versions without any text.
 
 1. **Scope.** One project, one label, or everything. For everything, first say how many memories the list shows, and that each text, secrets included, comes into this conversation: "Saving and reading SAIHM memories counts toward your SAIHM plan's usage; saihm.net/pricing shows what each plan includes." Offer to go project by project; read on the user's yes.

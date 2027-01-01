@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 How a system could be attacked, checked again before each risky change.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"THREATS <project>:"`.
 
 1. **Find the model:** that search, and `docs/threat-model.md` or the file the user names. Give the lines saved with each part to `ids.mjs check -`, not a commit alone. What it calls `same` holds; look again at every other part, one with only a commit too, and at the new and changed files that it lists, for new ways in.

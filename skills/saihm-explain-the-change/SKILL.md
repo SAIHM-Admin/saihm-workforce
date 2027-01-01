@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Real reasons, and only the checks that ran.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DECISION <project>:"`.
 
 1. **See what goes out.** `changes.mjs` lists it: `--staged` for a commit, `--push <remote> <branch or tag>` for a push, `--pr <remote> <base>` for a pull request (for one that is open already, add its number at the end), `--between <last release tag on the server> <release branch> --from <remote>` for a release. Read it with `--patch`, never raw: it shows new files too, and hides the secrets that it recognizes. Read up to the line `end of patch`; if your tool cuts it, read on in parts. It holds each new file whole: don't open that file besides. For a pull request, read each commit message too (`--each`). Tell the user about private text in a message, a tag's too, and about each file named as private: both would go out. Name what stays behind, also later changes to a staged file (`--worktree`). For a commit with nothing staged, take the files that this session changed (`--worktree`), and ask when it is unclear.

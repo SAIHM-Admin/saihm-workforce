@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 A record of what SAIHM answered when memories were erased, without what they said.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`: its agent ID stands in the first line of a receipt, unless the results come from another identity (ask).
 
 1. **Look for a receipt** with `"RECEIPT <first 8 characters of the agent ID>:"`. It answers what was erased and when. saihm-erase-safely writes one at each erase: where it covers these memories, show it and write no second one. The receipt of an identity that was closed stands in a file of the user's: ask for it.

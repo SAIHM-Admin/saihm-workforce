@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Check a package or copied code before it goes in, and keep the verdict.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"VETTED <ecosystem>:"`.
 
 1. **Read earlier verdicts:** that search (`"VETTED npm:"`, for example), and `docs/dependency-verdicts.md` as it was before this change; the stricter one counts, until a newer one that the user accepts replaces both. Until its date to check again, a verdict answers step 3 for that package and version range. Step 4 is done again each time, for the exact version.

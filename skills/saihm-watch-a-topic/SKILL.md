@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 The same public sources, checked again, and only what changed reported.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"WATCH <topic>:"`, or a read by the cell id that the user or the schedule gives.
 
 1. **Define a new watch with the user:** the topic in one line, what counts as a change worth telling, at most ten sources, official ones first (release notes, a regulator's or a company's own pages), how often (propose weekly, and monthly for rules and standards), and a date on which to ask whether it goes on. A private person is never a topic. When the topic itself gives something away, such as a company that the user may buy, say so and ask before the first request goes out.

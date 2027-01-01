@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Prompts, checklists and snippets, saved once and run by name in any tool or on any machine.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"PROMPT <name>:"`.
 
 1. **Save** on the user's yes to the exact text: first line `PROMPT <name>: <what it is for>`, then the text, a line `Placeholders:` that names each one in angle brackets and what goes into it (or says "none"), and a dated line "first version". When a prompt with a similar name exists, offer to change that one instead. Tell the user that "run my <name> prompt" brings it back in every tool with this memory.

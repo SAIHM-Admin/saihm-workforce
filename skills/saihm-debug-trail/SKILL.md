@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Solve each bug once.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with the error's most telling word alone as `query` (an error code, an exception name, a function); an error without such a word: `"BUG <project>:"`.
 
 1. **Check for a known cause.** Of the hits, read the `BUG` and `ISSUE` records. One can apply when the area and the versions fit; check it in the code here before you use its fix. For a fix from this project, `where.mjs <commit of the fix>` says whether it is here as it was made; at `differs`, its facts and the file tell whether it is still in, was taken back or waits on another branch. When it is here and unchanged, check that the copy that failed (a live site, an installed version) has it too before you look for another cause.

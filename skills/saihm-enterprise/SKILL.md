@@ -8,6 +8,8 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 Say in plain words what SAIHM can do for a team, look at what is there, and pass on what the user picks.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`.
 
 1. **Look at what is there.** The answer shows the plan, the number of memories (`shards`) and the number of shares (`sharing`). What a plan includes stands on saihm.net/pricing.

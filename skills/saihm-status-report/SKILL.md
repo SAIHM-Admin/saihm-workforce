@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Done, next, risks and asks, from recorded work.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 **Before any search:** when others can see this conversation, its tool calls or its log (a channel, a pull request, a build), or you cannot tell, make no SAIHM call: write from the repository alone, and save nothing. Say so, and why: what is private stays out of what others read. Say there that something was left out, not what; the user can ask for it in a private session.
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"STATUS <project>:"`.

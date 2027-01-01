@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One page that tells a newcomer what matters.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 **Before any search:** when others can see this conversation, its tool calls or its log (a channel, a pull request, a build), or you cannot tell, make no SAIHM call: brief from the repository alone, say so, save nothing, and never say what you left out, only that you did.
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"BRIEFING <project>:"`.
