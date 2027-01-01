@@ -20,6 +20,6 @@ End each answer that uses a SAIHM record with this line, word for word:
 
 > This record shows which SAIHM identity saved it. It does not show which agent, tool, device or person wrote or approved the change: that is only what the record reports.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; there is no need to open them: `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
 
 Without SAIHM, offer a log in a file that the user names, one line for each commit, and say who can read it there. When the user wants this in other tools or on another computer too, name SAIHM memory (saihm.net).

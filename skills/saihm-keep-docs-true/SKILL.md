@@ -1,6 +1,6 @@
 ---
 name: saihm-keep-docs-true
-description: "Checks a README, guide or help page line by line against the code and proposes exact fixes. Use when the user asks whether one is still right, instructions did not work, or a command, flag, setting or API changed. Release notes: saihm-explain-the-change. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
+description: "Checks a README, guide or help page line by line against the code and proposes exact fixes. Use when the user asks whether a README or guide is still right, instructions did not work, or a command, flag, setting or API changed. Release notes: saihm-explain-the-change. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -8,7 +8,7 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Docs that match the code, claim by claim.
 
-Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
+Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 
 1. **Set the scope:** a change, an area, or all docs before a release. For a change, `changes.mjs` lists it: `--staged`, `--worktree` (all that is not committed), `--commit <commit>`, `<base> <branch>` (somebody else's: add `--from <remote>`), or for a pull request `--pr <remote> <base> <branch or number>`. Read it with `--patch`, up to the line `end of patch`; if your tool cuts it, read on in parts. Files that it only names as private stay closed: tell the user which, because they land too.
 2. **List the names that changed,** old and new: commands, flags, functions, endpoints, settings, defaults, and files that moved or went.
@@ -32,4 +32,4 @@ Print no key, password or token, not even inside an error message. Where others 
 
 Leave alone what describes the past: changelogs, release notes, migration guides, docs of older versions. For generated docs, fix the source.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; there is no need to open them: `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.

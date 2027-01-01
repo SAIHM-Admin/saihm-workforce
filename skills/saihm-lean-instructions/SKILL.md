@@ -8,12 +8,12 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Shorter instruction files, with every moved or cut line accounted for. It takes two replies: the request, whatever its words, gets the proposal, and the edit comes after the user's answer.
 
-Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
+Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 
 1. **Find the files** that the AI client loads here: CLAUDE.md, AGENTS.md, GEMINI.md or its own kind, at the root and in subfolders, the user's personal one (not where others can read this conversation), and the documents they point to. Measure the lines and characters of each. Open no settings, server configuration, sign-in or .env file.
 2. **Look up every name** in them, those in hard rules too: is the command, script, file, folder or version still there?
 3. **Sort every line:**
-   - It stays, word for word: a hard rule (never, must, always, do not, only, before X do Y), even when what it names is gone, and a line that sets up SAIHM or SHM memory.
+   - It stays, word for word: a hard rule (never, must, always, do not, only, before X do Y), even when what it names is gone, and a line that sets up a memory, whichever it is. The proposal names the lines that stay for this reason.
    - It is cut: a repeat of a line that the same tool loads (CLAUDE.md, AGENTS.md and GEMINI.md can serve different tools; of a line in the file of a folder and of the one above it, the upper one stays), a line about something that is gone, not just missing here (a tool, an ignored or built file, another project's file), and what the agent sees in the code anyway.
    - It moves, only to where the same tools find it: the detailed steps of one job into a skill or a linked document, a rule for one folder into that folder's file, a personal preference into the user's personal file or, through saihm-configure, their SAIHM profile. Unless the user names it, a team's rule stays in the project's files, and a line of the personal file goes into no repository.
    - It is a secret: it is cut, and the diff shows its kind in its place.

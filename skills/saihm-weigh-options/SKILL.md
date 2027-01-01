@@ -8,15 +8,16 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Compare approaches against agreed criteria, with evidence for every score, and recommend one with what would change the answer.
 
-Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"CRITERIA <project>:"`.
 
 1. **Options.** Name each one in a line, and add "do nothing" when it is a real choice. Ask before you add one that the user did not raise.
-2. **Criteria first.** Propose four to six (cost, risk, effort, how easily it can be undone, fit with what exists, time to a first result) and agree on them before you score. Those that the user named need no question. With nobody there, use your proposal and say so.
+2. **Criteria first.** Start from the lines in `CRITERIA` that are meant for a choice like this one, and say so. Propose four to six (cost, risk, effort, how easily it can be undone, fit with what exists, time to a first result) and agree on them before you score. Those that the user named need no question. With nobody there, use your proposal and say so.
 3. **Score** each cell with its evidence: a measurement, a document with its link or path, a command's output, or the user's words. Mark it verified or assumed; what a vendor's page says is the vendor's claim. A cell without evidence says "unknown", never a guess.
 4. **Recommend one,** with the two or three cells that decide it, which an average would hide, and at least one fact that would turn the answer.
-5. **Try it** when reading does not settle it: propose a small throwaway trial with one question, a success test and a time limit (saihm-prototype-to-learn).
-6. **The user decides.** Show the table, the recommendation and what would change it, as a menu where saihm-decision-menus is installed.
-7. **When the user has chosen,** record nothing yourself. Unless saihm-decision-menus had the choice recorded, end the reply with this question, in the user's language:
+5. **Learn what counts for them.** When the user adds a criterion, or turns your recommendation down for a reason that is not in the table, score it anew, and ask in the same answer whether it counts for later choices too; when they chose at the same time, ask that only after the question of step 8 is answered. On their yes, add one line to `CRITERIA <project>: for choices`: the criterion, what meets it, for which choices, and when they said so. Without SAIHM, offer the line for the project's instruction file.
+6. **Try it** when reading does not settle it: propose a small throwaway trial with one question, a success test and a time limit (saihm-prototype-to-learn).
+7. **The user decides.** Show the table, the recommendation and what would change it, as a menu where saihm-decision-menus is installed.
+8. **When the user has chosen,** record nothing yourself. Unless saihm-decision-menus had the choice recorded, end the reply with this question, in the user's language:
 
    > Shall I record this choice with saihm-decision-log: the options rejected and why, the evidence, and what would change the answer?
 

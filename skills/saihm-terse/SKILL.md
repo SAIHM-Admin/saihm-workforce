@@ -8,7 +8,7 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 Say what changed, what failed, what was decided, and what the user must do. Leave out the words around it.
 
-Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
+Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 
 ## Rules
 

@@ -4,6 +4,8 @@
 
 First let the user run `npx -y @saihm/mcp-server-pro@latest --version` once: it downloads SAIHM, so that the first start is quick. Keep `@latest` in the entry: without it, an older copy on the computer can start.
 
+**One more AI client on a computer that has the key:** the user runs `npx -y @saihm/mcp-server-pro@latest add-client <name>` (claude, claude-desktop, cursor, gemini, antigravity, copilot, cline or vscode; for Codex the line below), in a terminal with the same `SAIHM_` settings as the AI client that works, if that has any. It writes the entry, keeps what is there, and says what is left to do. Without a key it writes nothing: then the entry goes in by hand, as below.
+
 - **Claude Code:** `claude mcp add --scope user saihm -- npx -y @saihm/mcp-server-pro@latest` adds it for every project. SAIHM can also come as a plugin (`claude plugin list`): keep one of the two, never both.
 - **Codex:** `codex mcp add saihm -- npx -y @saihm/mcp-server-pro@latest`.
 - **Claude Desktop, Cursor, Gemini CLI and others:** the user adds this entry to the settings file. Where the list mcpServers is there already, only the part `"saihm": { ... }` goes into it, beside the others:
@@ -24,7 +26,7 @@ First let the user run `npx -y @saihm/mcp-server-pro@latest --version` once: it 
 
 The user does this; you never open, print or ask for a key. No join on the new computer.
 
-- **On a computer of their own:** they copy the key file to the same place there: `~/.saihm/free-identity.key`, or the folder that `SAIHM_HOME` names. On a USB stick or in a password manager, not by mail, chat or a synced folder. A key file that is there already opens another memory: they rename it first, and never overwrite it.
+- **On a computer of their own:** they copy the key file, and `join-settings.json` beside it if there is one, to the same place there: `~/.saihm/free-identity.key`, or the folder that `SAIHM_HOME` names. On a USB stick or in a password manager, not by mail, chat or a synced folder. A key file that is there already opens another memory: they rename it first, and never overwrite it.
 - **Anywhere else:** on the computer that has the key, in a terminal with the same `SAIHM_` settings as the AI client there, they run `npx -y @saihm/mcp-server-pro@latest export-identity`. It names a file with two values, `SAIHM_IDENTITY` and `SAIHM_IDENTITY_PASSPHRASE`. They set both in the new environment's own settings or secrets, never in the chat or in a file of a repository, keep a copy in a password manager, and delete the file. Codex passes them on only when its table `[mcp_servers.saihm]` holds `env_vars = ["SAIHM_IDENTITY", "SAIHM_IDENTITY_PASSPHRASE"]` (add the names to the line `env_vars` that is there, if there is one).
 
 Each key opens only its own memories: with several identities, do this for each. Then restart the AI client and go on at the check of the agent ID.
@@ -52,3 +54,9 @@ SHM finds the user's Markdown notes by meaning, on their own computer. In Claude
 3. When it refuses, or names another folder or other projects, stop and tell the user. Otherwise run it again with `--yes` in place of `--dry-run`.
 4. The user starts `npx -y @saihm/shm@latest serve` in a terminal with the same `SAIHM_` settings as the AI client, and leaves it open.
 5. For the search tool, `npx -y @saihm/shm@latest setup --mcp --dry-run` prints the command for Claude Code; other AI clients get a server that runs `npx -y @saihm/shm@latest mcp`.
+
+**By itself, or ask first** (step 6 of the skill). Show each change, and make it on the user's yes:
+
+- **Saving:** `saihm_status` shows `auto-save=on` for choice 1, `auto-save=ask` for 2 and 3. SAIHM before 0.18.0 has no such setting: saihm-configure updates it. To change it, `SAIHM_AUTO_SAVE` becomes `1` or `ask`. In `join-settings.json` beside the key file (`~/.saihm`, or the folder that `SAIHM_HOME` names) you change this one value; that file holds no key, and it counts for every app on this computer that does not set the value itself. Where SAIHM's entry sets it, or there is no such file, the user changes the entry, never one in a file that others use too. Then the app restarts. Where other people talk to the agent, or a job runs alone, the value is `0`.
+- **Skills:** one line, in the user's own instruction file (Claude Code `~/.claude/CLAUDE.md`, Codex `~/.codex/AGENTS.md`, Gemini CLI `~/.gemini/GEMINI.md`; in Cursor, the user adds a User Rule): `Before you start a task, and before every push, share or erase, check whether one of the saihm- skills fits, and use it.` For choice 3, `and ask me before you use it` stands in place of `and use it`. Where such a line is there already, change that one. For 2 and 3, a line there that lets an agent save without asking is changed: it asks first.
+- **Every app:** saihm-configure keeps the answer as a line in the user's profile.

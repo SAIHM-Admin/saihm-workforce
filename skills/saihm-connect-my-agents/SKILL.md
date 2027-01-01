@@ -1,7 +1,6 @@
 ---
 name: saihm-connect-my-agents
 description: "Brings the user's other AI agents onto their SAIHM memory, one by one: other AI apps on this computer, other computers, agents that run by themselves, and colleagues' agents. Writes each a short brief and checks that it reads the right memory. Use when several agents, a swarm or a fleet should share what they know. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
-disable-model-invocation: true
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -25,9 +24,9 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
    ```
 
    An agent with an identity of its own gets no brief: saihm-pass-work-on says what to send it.
-5. **What they already know.** When an agent has said "connected", offer to gather its lessons (saihm-what-worked, step 4; for a team saihm-team-playbook, which the user starts).
+5. **What they already know.** When an agent has said "connected", offer to gather its lessons (saihm-what-worked, step 4; for a team saihm-team-playbook).
 
-**To take an agent out again:** one with an identity of its own reads what you share with it until the share ends or you end it (saihm-access-review, which the user starts). One with this same identity keeps access as long as it has the key: in a cloud agent or a build, the user ends the sessions that still run, deletes the two values in its settings and, where its home folder is kept, SAIHM's `session.` and `recall.` files; for a computer that goes, saihm-set-up-new-machine, step 6.
+**To take an agent out again:** one with an identity of its own reads what you share with it until the share ends or you end it (saihm-access-review). One with this same identity keeps access as long as it has the key: in a cloud agent or a build, the user ends the sessions that still run, deletes the two values in its settings and, where its home folder is kept, SAIHM's `session.` and `recall.` files; for a computer that goes, saihm-set-up-new-machine, step 6.
 
 Offer all this once, and take a no as the answer. Questions about the memory: answer from what `saihm_status` and these skills show, and say so where you do not know.
 

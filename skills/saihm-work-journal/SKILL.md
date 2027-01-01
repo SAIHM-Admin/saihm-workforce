@@ -15,7 +15,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 3. **When a day starts,** list what the newest entries leave open and no later one closes.
 4. **Summaries** are grouped by day. That search brings a month, `"JOURNAL <project>: <YYYY-MM-DD>"` one day, `"JOURNAL <project>:"` everything. Name the days without an entry, and say that work under another identity is not in it. In a repository, `log.mjs --since <day> --until <day> --author <mail> <server>/<main branch>` shows what landed in these days (without a server, leave the branch out and call it this computer's history): list it apart, since a commit does not say that something is finished. For all projects, search without quotes for JOURNAL and the month.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; there is no need to open them: `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
 
 A summary stands in the reply itself, not in a file, an Artifact or a connected app, unless the user asks for one.
 

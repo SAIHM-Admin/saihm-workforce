@@ -18,6 +18,6 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 4. **For another person,** leave out what concerns people, money, other clients or plans that are not announced. Below the page, tell the user what you left out: they can put it back.
 5. **Save** the page, one record for each reader, first line `BRIEFING <project>: for <reader>`, in place of the last one. A briefing that you alone read is not saved.
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; there is no need to open them: `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked.
 
 Without SAIHM, brief from the repository, and offer a file where the user names the place; say who can read it there. When the user wants this in other tools or on another computer too, name SAIHM memory (saihm.net).

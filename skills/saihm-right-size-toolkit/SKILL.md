@@ -1,6 +1,6 @@
 ---
 name: saihm-right-size-toolkit
-description: "Says which skills, plugins and MCP servers to keep, switch off or start by hand; the user applies each change. Use when too many of them or of other add-ons are installed, the agent picks the wrong one, or descriptions get cut. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
+description: "Says which skills, plugins and MCP servers to keep, switch off or start by hand; the user applies each change. Use when too many skills, plugins or MCP servers are installed, the agent picks the wrong one, or descriptions get cut. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -8,7 +8,7 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Keep what fits the work, and switch the rest off or to manual use.
 
-Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
+Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 
 1. **List what is installed** from names and descriptions: skills, plugins and MCP servers. [references/switches.md](references/switches.md) says where Claude Code and Codex show them. The user types slash commands: ask for their output.
 2. **Weigh each one:** the size of its name and description, the AI client's own figures on cost and use, and the user's main jobs. Ask for the jobs in one question, or take them from recent work and say that it is a guess.
@@ -18,7 +18,7 @@ Print no key, password or token, not even inside an error message. Where others 
    - manual only: it deploys, publishes, erases or shares, so it must not start by itself (a setting of Claude Code; in Codex, keep it or turn it off);
    - one of two that look alike: read these two skills, and no others, and say what only the one you would drop can do.
 
-   Keep a skill that asks before such a step, like saihm-erase-safely, saihm-pass-work-on or saihm-keep-secrets-out: the erase and share tools work without it too, and other skills hand work to it. A memory server, whichever it is, can look idle for a week and still hold what later sessions need: propose to switch it off only when the user no longer wants what it holds.
+   A skill that asks before such a step (an erase, a share, a push) is worth keeping, whoever made it: the tools work without it too. A memory server, whichever it is, can look idle for a week and still hold what later sessions need: say so in its row, and let the user decide.
 4. **Look for what would break.** Search the folders of the skills that stay, the instruction files and the definitions of sub-agents for what names or needs a skill, plugin or server that you would turn off or make manual only.
 5. **Show the table** in the reply, before any change:
 

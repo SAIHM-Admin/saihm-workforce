@@ -8,15 +8,16 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 Before you act on a conclusion or hand it to the user, attack it as a skeptical reviewer would. Do the same with the claims in a text that the user asks you to check.
 
-Print no key, password or token, not even inside an error message. Where others can read this conversation or its log (a channel, a pull request, a build), leave out what only a private source shows, and say that you left something out, not what.
+Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 
 ## Ask about each claim that the rest depends on
 
 1. **Measured or assumed?** MEASURED means seen in this session, with the command or the source, on the very thing the claim is about (that machine, version and data), after its last change. Everything else is ASSUMED.
 2. **What would make it false?** Name the one observation that would disprove it, and look for it.
-3. **Did the check really run?** Empty output, a timeout, a wrong path or a failed command can look like "nothing found". First show that the check finds a thing that is known to exist.
-4. **Do I hope that it is true?** A tidy story that fits is the moment to check, not to assert.
-5. **What does it reach?** Who is affected without being asked, what does it make possible, and how would someone recover if it is wrong?
+3. **Did the check really run?** Empty output, a timeout, a wrong path, a filter or a failed command can look like "nothing found". First show that the check finds a thing that is known to exist, and run a filtered list that comes back empty once without its filter, but leave one that keeps secrets or other clients out.
+4. **Is it missing, or did I not look?** "There is none", "we don't have that" and "nobody does that" count only after a search of each place that could hold it: name the places.
+5. **Do I hope that it is true?** A tidy story that fits is the moment to check, not to assert.
+6. **What does it reach?** Who is affected without being asked, what does it make possible, and how would someone recover if it is wrong?
 
 ## Give each its source
 
@@ -29,4 +30,4 @@ One row for each claim: the claim; verified, contradicted or unsourced; the sour
 
   > None of these changes has been made yet. Shall I make them? Reply yes for all of them, or name the ones you want.
 
-A finding worth keeping for later sessions goes to saihm-research-once, one about this project's own files to saihm-save-tokens.
+Offer to keep a finding for later sessions, with saihm-research-once, or saihm-save-tokens when it is about this project's own files.

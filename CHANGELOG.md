@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.0 (2027-01-01)
+
+- **Ten more skills start by themselves when your request fits:** `saihm-set-up-new-machine`, `saihm-one-memory`, `saihm-connect-my-agents`, `saihm-export-memories`, `saihm-access-review`, `saihm-erasure-receipt`, `saihm-cross-agent-review`, `saihm-team-playbook`, `saihm-agent-mailbox` and `saihm-agent-role-cards`. You can still start each one by its name.
+- **You choose how much your agent does by itself.** When `saihm-get-started` sets SAIHM up, it asks once: start skills and save by itself, ask before each save, or ask before both. Sharing, erasing, installing, publishing and changing settings always need your yes. To choose now, tell your agent: "SAIHM setup: ask me how much you may do by yourself."
+- **Replies, offers and posts are more complete in their first version.** `saihm-fact-sheet` first collects what the reader asked and what you have approved about it, then writes once. What you add can be in the next text by itself, if you say yes to that.
+- **Your approvals go on record,** also for steps outside code: a mailing, a payment, a deletion, a publication. `saihm-decision-log` saves what exactly you agreed to, for whom, how much and until when, and your agent compares it with that before the step. In Claude Code with SHM, the approval can also come up at the prompt.
+- **Four review levels** in `saihm-hostile-review`, from one round to three independent reviewers. You can keep your own level for each kind of work.
+- **All your SAIHM memories in one readable file:** `saihm-export-memories` lets SAIHM's own program write it, so no memory passes through the conversation.
+- **Several memories go in one step,** with SAIHM 0.18.0 or later: `saihm-erase-safely` shows up to ten at a time and asks once for them.
+- **A client with a SAIHM memory of its own keeps its key** and shares with you what the work needs: `saihm-keep-clients-apart`.
+- **With SAIHM, your agent learns what counts for you:** `saihm-prove-it-works` remembers the check that would have shown a mistake, `saihm-weigh-options` the criteria that decide.
+- **Your agent offers to save a promise as soon as you make it,** also one to somebody who is no client: `saihm-client-file`.
+- **Searches in a large memory bring less text:** `saihm-find-past-work` begins with the rarest word.
+- **A yes to a text shows you the whole text,** in the question itself: `saihm-decision-menus`.
+- **Plans with a fixed last day are worked out backwards:** `saihm-plan-and-track`, and `saihm-hostile-review` checks it.
+- **Your sub-agents can use SAIHM themselves,** with rules of their own: `saihm-subagent-brief`.
+
 ## 1.1.1 (2027-01-01)
 
 - **Updating SAIHM is simpler.** `saihm-configure` tells you whether a restart is enough, or whether a version number in your settings holds the update back.

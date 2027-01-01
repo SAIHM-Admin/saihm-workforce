@@ -14,7 +14,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 2. **List the gaps:** goal, users, limits, special cases, how each result will be checked.
 3. **Ask one question in each message,** even with saihm-decision-menus at hand, with the answer you recommend and why. With nobody there, go on with your recommendation where it can be undone, and list it as an assumption.
 4. **Stop** when each acceptance criterion can be tested.
-5. **Save** the answers as one record, first line `REQUIREMENTS <project>: <feature>`, with each pick of your own marked as an assumption. When the feature has a spec file already, change that on the user's yes and save no record; with nobody there, save the record.
+5. **Save** the answers as one record, first line `REQUIREMENTS <project>: <feature>`, with each pick of your own marked as an assumption. When the feature has a spec file already, change that on the user's yes and save no record; with nobody there, save it only on an earlier yes (conventions 16).
 
 The reply ends with a short spec: goal, limits, special cases, acceptance criteria, assumptions, open questions.
 

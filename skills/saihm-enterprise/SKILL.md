@@ -13,8 +13,8 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 1. **Look at what is there.** The answer shows the plan, the number of memories (`shards`) and the number of shares (`sharing`). What a plan includes stands on saihm.net/pricing.
 2. **Explain what fits the user's goal,** a few lines each:
    - **Sharing.** One memory goes to one agent, read-only, until a set hour. That agent reads every later version too. The share can end sooner, but what was read stays read, and nothing shows whether it was. The receiver sends two things, both public: the file that their `identity-record` command writes, and their agent ID. Every plan can share. Agents under one identity, the default on one computer, need no share: each can read, change and erase the same memories.
-   - **Rules for a whole team:** a playbook that every agent follows (saihm-team-playbook, which the user starts), and the organization's goals in a profile (saihm-configure).
-   - **Many agents:** one identity can serve a fleet, which hands work on through memories. saihm-connect-my-agents, which the user starts, brings them in one by one.
+   - **Rules for a whole team:** a playbook that every agent follows (saihm-team-playbook), and the organization's goals in a profile (saihm-configure).
+   - **Many agents:** one identity can serve a fleet, which hands work on through memories. saihm-connect-my-agents brings them in one by one.
    - **Erasure.** SAIHM destroys the memory's key, so nobody can read it again, not even from SAIHM's backups, and sends a record of that, the destruction anchor. An erase does not reach copies on other devices (they stay at least until SAIHM next searches there), the same text in other memories, files or chats, the AI vendor's logs, or what others have read.
    - **What SAIHM itself enforces:** the separation of identities, each share and its end, a plan's limits, signed versions (no tool shows an older one), and that an erased memory is not served again. Everything else in these skills is guidance for the agent.
    - **Search by meaning** comes from SHM, which each person runs beside their AI client on their own computer. It searches that person's Markdown notes, not SAIHM memories; a developer can add those (saihm-build-agents-with-memory).
@@ -25,9 +25,9 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
    | The user wants | Skill |
    |---|---|
    | to share a memory, or end a share | saihm-pass-work-on |
-   | to see who can read what, or when somebody leaves | saihm-access-review, which the user starts |
+   | to see who can read what, or when somebody leaves | saihm-access-review |
    | to erase | saihm-erase-safely |
-   | a receipt of earlier erases | saihm-erasure-receipt, which the user starts |
+   | a receipt of earlier erases | saihm-erasure-receipt |
    | to close a client out | saihm-keep-clients-apart |
 
    This skill shares, revokes and erases nothing itself, even when one of these is missing: conventions 17 says how to add it.

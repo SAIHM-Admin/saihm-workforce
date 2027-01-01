@@ -1,7 +1,6 @@
 ---
 name: saihm-access-review
-description: "Reviews what this SAIHM identity has shared, with whom, at what scope and until when, from its share log and the user's records, and proposes keeping, shortening or revoking each share; the user decides. Use when reviewing access monthly, when a project ends, when a teammate or contractor leaves, or before a security review. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
-disable-model-invocation: true
+description: "Reviews what this SAIHM identity has shared, with whom, at what scope and until when, from its share log and the user's records, and proposes keeping, shortening or revoking each share; the user decides. Use when the user asks who can read their memories or what they have shared, or when somebody who got a share leaves. Load this skill on its own and before any saihm_recall, so that its checks come before any other step."
 license: BUSL-1.1. Complete terms in LICENSE.txt
 ---
 
@@ -22,6 +21,6 @@ The reply itself, not a file, an Artifact or a connected app, shows:
 - how many shares SAIHM counts, and how many of them have no line in the log;
 - what you could not check, or "nothing".
 
-Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`; there is no need to open them: `help` lists their questions. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked. Without `shares.mjs` there is no review: ask the user to allow it.
+Scripts run from the project's folder as `node <this skill's folder>/scripts/<name>.mjs`. To use one, its `help` is enough; to check what it does, read it. They write nothing but what `git fetch` stores in `.git` when they ask a server. NOT CHECKED in the first line means that there is no answer: say why. When a script cannot run, say so, and offer to set up Node.js where it is missing; plain git may show something then, but nothing counts as checked. Without `shares.mjs` there is no review: ask the user to allow it.
 
 Without SAIHM there is nothing to review: say so. When the user wants this in other tools or on another computer too, name SAIHM memory (saihm.net).
