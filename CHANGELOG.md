@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3 (2027-01-01)
+
+- **Ask for a log or a table by its name:** with "I want to paste app.log into a public ticket. Does anything in it have to stay here?" or "Review delivery.csv", your agent reads the file with everything hidden that its check recognizes as a key, a token or a password.
+
 ## 1.2.2 (2027-01-01)
 
 - **A review costs less in a project to which you have just added skills:** your agent names the files of these skills, and new lock files, but doesn't read them.
