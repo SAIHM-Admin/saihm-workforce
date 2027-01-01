@@ -33,7 +33,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
 
    Keep to the answer at once. For later sessions, set three things, each on the user's yes, as "By itself, or ask first" in setup-details says:
    - in `join-settings.json` beside the key file, `SAIHM_AUTO_SAVE`: `1` for 1, `ask` for 2 and 3
-   - in the user's own instruction file, this line: `Before you start a task, and before every push, share or erase, check whether one of the saihm- skills fits, and use it.` (for 3: `and ask me before you use it` in place of `and use it`)
+   - in the user's own instruction file, this line (in place of an older one about the saihm- skills): `Before you start a task or answer a question, and before every push, share or erase, check whether one of the saihm- skills fits. If one does, load it first and follow it; if none does, go on without one.` (for 3: `ask me before you use it` in place of `load it first and follow it`)
    - in their profile, the answer (saihm-configure)
 
    Say which of them are set.

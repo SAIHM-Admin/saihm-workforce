@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 (2027-01-01)
+
+- **A review costs less in a project to which you have just added skills:** your agent names the files of these skills, and new lock files, but doesn't read them.
+- **Windows:** the README says what to type when PowerShell stops the install command.
+- **The right skill, and none when none fits:** the line for your instruction file is clearer. If you have added the old one, ask your agent to replace it with the one in the README.
+
 ## 1.2.1 (2027-01-01)
 
 - **Your agent needn't see your keys to work with your files:** in a review, a commit, a threat model, a check of your rules or of a text that you want to paste, it now gets new files and whole files with everything hidden that looks like a key, a token or a password, and can still tell you on which line it stands.

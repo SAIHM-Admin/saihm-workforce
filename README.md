@@ -22,15 +22,15 @@ To add one, put its name in this command and run it in your project's folder (wi
 npx -y skills add SAIHM-Admin/saihm-workforce --skill saihm-keep-secrets-out -a claude-code codex -y
 ```
 
-It adds the skill for Claude Code, Codex, Cursor and Gemini CLI, with no questions to answer. The screen names only Codex (`universal`) and Claude Code (`symlink`): Cursor and Gemini CLI read the same folder as Codex, `.agents/skills`, so the skill is there for them too. Then start a new session in your agent, so that it finds the skill.
+It adds the skill for Claude Code, Codex, Cursor and Gemini CLI, with no questions to answer. The screen names only Codex (`universal`) and Claude Code (`symlink`): Cursor and Gemini CLI read the same folder as Codex, `.agents/skills`, so the skill is there for them too. On Windows, if PowerShell shows an error about `npx.ps1`, write `npx.cmd` in place of `npx`, here and in the commands below. Then start a new session in your agent, so that it finds the skill.
 
-Your agent can choose a fitting skill by itself. Codex needs the line below for that, even with a single skill, because it shows its model only the names of skills; in the other agents, the line makes sure that they look for one. Ask your agent to add it to your instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI):
+Your agent can choose a fitting skill by itself. The line below makes sure that it looks for one. Ask your agent to add it to your instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, `GEMINI.md` for Gemini CLI):
 
 ```
-Before you start a task, and before every push, share or erase, check whether one of the saihm- skills fits, and use it.
+Before you start a task or answer a question, and before every push, share or erase, check whether one of the saihm- skills fits. If one does, load it first and follow it; if none does, go on without one.
 ```
 
-It helps most when you have many skills or use a small model. To be asked first, write `and ask me before you use it` in place of `and use it`. To start a skill yourself, type `/` and its name in Claude Code and Cursor, or `$` and its name in the Codex CLI and IDE extension (`@` in ChatGPT), for example `$saihm-keep-secrets-out`. In an agent without either, such as Gemini CLI, ask for it by name. For the skills that need SAIHM, [SAIHM memory](#saihm-memory) shows how to add it.
+It helps most when you have many skills or use a small model. To be asked first, write `ask me before you use it` in place of `load it first and follow it`. To start a skill yourself, type `/` and its name in Claude Code and Cursor, or `$` and its name in the Codex CLI and IDE extension (`@` in ChatGPT), for example `$saihm-keep-secrets-out`. In an agent without either, such as Gemini CLI, ask for it by name. For the skills that need SAIHM, [SAIHM memory](#saihm-memory) shows how to add it.
 
 ## Skills
 

@@ -14,7 +14,7 @@ const HELP = `node changes.mjs <base> <branch>   the files that change on the ba
   --commit <c>   one commit; of a merge, what it brought
   --staged, --worktree   what the next commit holds; everything that is not committed yet
 --from <server>: the names mean what that server has now, not what this clone remembers
---patch: the changes themselves too, also of files not in git yet, up to the line "end of patch"; without that line the output was cut
+--patch: the changes too, also of files not in git yet (added skills, lock files: names only), up to the line "end of patch"; without it the output was cut
 --each: each commit that lands, oldest first, with its whole message, and with --patch its own changes; --after <commit>: go on behind it
 The first line says "7 files in 3 commits: 2 new, 5 changed", or "nothing changes: ..." with the reason.
 Files with secrets or data (.env, keys, .csv, logs) are named, never shown; other private text in a file is not recognized.
@@ -113,21 +113,28 @@ const unread = new Map(); // the id of a stored file -> why its text is not show
 const RUN = /[\w/][\w+/]{19,}={0,2}/g, keyLines = new Set(), known = new Map(); // known: each secret of the files, and its kind: a patch may not show what it is known by, such as the head of a table, or its name in the line above
 let hiding = false; // only for a patch
 const hidden = (shown) => [...known].sort(([a], [b]) => b.length - a.length).reduce((t, [value, kind]) => t.replaceAll(value, `[hidden: ${kind}]`), shown.replace(RUN, (l) => (keyLines.has(l) ? '[hidden: private key]' : l))); // the longest first: a short one can be a part of it
-function learn(text) {
-  for (const f of secrets(text)) {
-    if (!f.value.includes('\n')) known.set(Buffer.from(f.value, 'latin1').toString().replace(/\ufffd$/, ''), f.kind); // as git() gives the patch: in UTF-8
+const utf8 = (bytes) => Buffer.from(bytes, 'latin1').toString(), BYTES = /^(?=[^]*[\x80-\xff])[\0-\xff]*$/; // git() gives the patch in UTF-8, the files come by the byte
+function learn(text) { // also in UTF-8: by the byte, a value would break at a letter such as à, whose second byte is a blank
+  for (const [t, whole] of BYTES.test(text) ? [[text, utf8], [utf8(text), String]] : [[text, utf8]]) for (const f of secrets(t)) {
+    if (!f.value.includes('\n')) known.set(whole(f.value).replace(/\ufffd$/, ''), f.kind);
     const all = (f.kind === 'private key' && f.value.split('-----END')[0].match(RUN)) || []; // the name of a variable between two marks is no key
     if (all.some((l) => /\d/.test(l) && /[a-z]/.test(l) && /[A-Z]/.test(l))) for (const l of all) keyLines.add(l).add(l.slice(0, 80));
   }
 }
-const folder = new Set(); let size = 0; // what the patch can take from the folder, and how much of it is new: after 1 MB nobody reads on
+const folder = new Set(); let size = 0; // what the patch can take from the folder, and how much of it is new: after 300 KB nobody reads on
 const asNew = (path) => { const text = `${readFileSync(join(root, path))}`, end = text.endsWith('\n'), name = visible(path); // as git shows a new file
   return `diff --git a/${name} b/${name}\nnew file\n${text && `--- /dev/null\n+++ b/${name}\n@@ -0,0 +1,${text.split('\n').length - end} @@\n+${text.replace(/\n(?!$)/g, '\n+')}${end ? '' : '\n\\ No newline at end of file\n'}`}`; };
+const LOCKS = /(?:^|\/)(?:(?:yarn|bun|deno|Cargo|poetry|uv|pdm|Pipfile|composer|Gemfile|pubspec|Podfile|mix|flake)\.lock|(?:package|skills)-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|packages\.lock\.json|conda-lock\.ya?ml|\.terraform\.lock\.hcl|gradle\.lockfile|Package\.resolved|go\.sum)$/, added = new Map(); // folder -> the skills that its skills-lock.json names
+function namesIn(file) { try { const s = lstatSync(file), { skills } = s.isFile() && s.size < 1e6 ? JSON.parse(readFileSync(file, 'utf8')) : {}; return skills && typeof skills === 'object' && !Array.isArray(skills) ? Object.keys(skills) : []; } catch { return []; } } // a link or a pipe is no such list
+function byOthers(path) { // a new file that a tool put there: whole, these would cost more than the change itself
+  const [, at, name] = /^((?:[^]*?\/)??)\.(?:agents|claude)\/skills\/([^/]+)\//.exec(path) ?? []; if (LOCKS.test(path)) return 'a lock file, its text is not shown'; if (!name) return;
+  if (!added.has(at)) added.set(at, new Set(namesIn(join(root, at, 'skills-lock.json')))); return added.get(at).has(name) && 'part of an added skill, its text is not shown';
+}
 function unseen({ path, status }, kind) { // a file as it lies in the folder, which git has not stored: why its text is not shown
   const own = status === '?'; try {
     const file = join(root, path), s = lstatSync(file); if (!s.isFile()) return own && (s.isDirectory() ? 'a repository of its own' : 'a link'); if (s.size > (own ? 1e5 : 5e6)) return own ? 'over 100 KB' : 'over 5 MB';
-    const raw = textOf(readFileSync(file)); if (raw === null) return 'binary'; if (!hiding) return; learn(raw);
-    if (own && !kind && (size += s.size) > 1e6) return size -= s.size, 'over 1 MB with the new files before it'; folder.add(path);
+    const raw = textOf(readFileSync(file)); if (raw === null) return 'binary'; if (!hiding) return; learn(raw); const made = own && !kind && byOthers(path); if (made) return made; // behind learn(): a value in such a file stays hidden in all others
+    if (own && !kind && (size += s.size) > 3e5) return size -= s.size, 'over 300 KB with the new files before it'; folder.add(path);
   } catch { return own && 'could not be read'; }
 }
 function list(entries, tell, same) { // one line for each file -> the entries whose text can be shown
