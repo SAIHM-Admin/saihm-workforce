@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One log of what customers ask for, in themes, counted from its references.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"FEEDBACK <product>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"FEEDBACK <product>:"`.
 
 1. **Take in** what the user pastes, names or points to, nothing else. An item that reports a defect or asks for help is no feedback: list it apart, for saihm-triage-with-history.
 2. **Write one line for each item:** its reference (the system and the ticket number, or a link; without one, the channel, the date with the time, and its first words after the greeting), its date, the channel, the customer's reference in the user's own system or "unknown", the request in plain words, and at most a short quote. No names or contact details, also not in the quote.

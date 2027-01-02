@@ -8,7 +8,7 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Keep what fits the work, and switch the rest off or to manual use.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
 Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 

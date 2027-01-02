@@ -8,7 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 What to save, how to read it back, how to keep users apart, and how to test it.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DECISION <project>:"`, for a design that is there already.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"DECISION <project>:"`, for a design that is there already.
 
 1. **Ask the stack:** an agent or framework that speaks MCP, or the OpenAI Agents SDK (use the MCP server), Node.js (the client library), or Python (the framework adapters). Read [references/patterns.md](references/patterns.md). Before you write code, read the README and the REFERENCE of the version that is installed (`node_modules/@saihm/mcp-server-pro/`), or of the one to be installed (`https://unpkg.com/@saihm/mcp-server-pro@<version>/README.md` and `/REFERENCE.md`); for a Python adapter, its own README. Write no call from memory, and pin the version.
 2. **The key** comes from the environment or a secret store that the developer controls, never from code, logs, tests or the repository. You never open it.

@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Up to five structural improvements, found in the change history and checked against recorded decisions first.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DECISION <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"DECISION <project>:"`.
 
 1. **Start from what is known:** the decisions from that search, the map (`"MAP <project>:"`), ADR files (`docs/decisions` or similar) and the README. The map shows where to look; what you propose rests on code that you have read.
 2. **Find the hotspots:** how often each file changed in the git history, a moved file counted together with its old name, set against its size or complexity. Say since when you counted and over how many commits: a clone can hold only a part of the history.

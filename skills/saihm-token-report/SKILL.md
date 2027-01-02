@@ -17,7 +17,7 @@ Read [references/memory-conventions.md](references/memory-conventions.md) first,
    - Codex: `/status` (this session's tokens and the room left) and `/usage` daily, weekly or cumulative (the account).
    - Elsewhere: its own meter. Where there is none, estimate from what this session read, and call it an estimate.
 
-   Never open session transcripts or history files to count tokens.
+   A meter file or a log of their own app that the user names is a meter, too: count it with one command, by its own rules. The AI tool's session transcripts and history files stay closed.
 2. **Keep every figure as shown,** with its meter, its period (session, day, week), the tool and the machine. Never add up figures from different meters, periods or machines. Claude Code's breakdown covers this machine only, and its cost is an estimate at list price, not what a subscription costs.
 3. **Name the top three sources** that the meters show, each with the skill for it: instruction files (saihm-lean-instructions); the list of skills and tools (saihm-right-size-toolkit); long command output (saihm-trim-command-output); files read again, and a change of model or effort in the middle of a task (saihm-save-tokens); sub-agents (saihm-subagent-brief); narration (saihm-terse). Where the meters show no sources, name what this session read most, as an estimate.
 4. **Log it with SAIHM.** One memory for each week, tool and machine, first line `USAGE <YYYY-Www>: <tool> on <machine>` (the ISO year and week, such as 2026-W51; the user's name for the machine), and in it a line for each reading: date, time, meter, period and its reset, figure as shown. No prompts, file names, project names or client names. Under a client's identity, keep no log.

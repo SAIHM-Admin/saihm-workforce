@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 What one agent learns, the others know: each added with the user's yes.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`.
 
 1. **Which ones.** Ask which agents the user works with, and take only those that they name. Look for no others, and never write to an agent or a person yourself.

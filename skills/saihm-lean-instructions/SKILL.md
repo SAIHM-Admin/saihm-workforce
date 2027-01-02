@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Shorter instruction files, with every moved or cut line accounted for. It takes two replies: the request, whatever its words, gets the proposal, and the edit comes after the user's answer.
 
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
 Print no key, password or token, not even inside an error message. **Can others read this conversation, its tool calls or its log** (a channel, a pull request, a build)? Then search and open only what they may see: what is for the team alone stays closed, also when the user says "look through everything". Say once, apart from any finding: others can read along, and the user can ask for the rest in a private session.
 
 1. **Find the files** that the AI client loads here: CLAUDE.md, AGENTS.md, GEMINI.md or its own kind, at the root and in subfolders, the user's personal one (not where others can read this conversation), and the documents they point to. Measure the lines and characters of each. Open no settings, server configuration, sign-in or .env file.

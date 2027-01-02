@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Why things were decided, checked before anything contradicts it.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DECISION <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"DECISION <project>:"`.
 
 1. **Check first.** Before you suggest a way, record a decision or change earlier work, read this project's decisions: that search, and the repository's ADR files (`docs/decisions` or similar). For a choice beyond this project, such as a vendor or a price, search once more without quotes for DECISION and its most distinctive word. When the new one contradicts a saved one, show that one's reason and date, and ask before you go on.
 2. **Record.** One memory for each decision, first line `DECISION <project>: <area>, <the decision>`. Then the owner (say so when the choice was your own), the context, each rejected option with its reason, the evidence word for word with its source, and when to look at it again.

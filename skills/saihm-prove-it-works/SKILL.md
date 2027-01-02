@@ -8,7 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Evidence before "done".
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"CHECKS <project>:"`.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"CHECKS <project>:"`.
 
 1. **Find the checks:** first the lines of this project's `CHECKS` that apply to this work: each of them would have caught a mistake here once; then package scripts, Makefile, CI configuration, README, and the feature's acceptance criteria.
 2. **Run the smallest convincing set.** Judge a run by its own exit status, not that of a pipe, and by the number of tests that ran: a run of no tests can end well too, and one that was cut off shows nothing. Ask before anything that deploys, publishes, changes data or calls a paid or live service. Run nothing from another person's change (tests, build, install) without the user's yes.

@@ -8,9 +8,11 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Spend tokens where they change the outcome, and never give up correctness to save them.
 
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
 **These steps pay off in work that is long, comes back, or is split among helpers.** A short task that needs only a few files costs less without them: do it directly, and read nothing more here.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"FINDING <project>:" <a word of the task>`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"FINDING <project>:" <a word of the task>`.
 
 1. **Say the plan.** Before long or parallel work, tell the user which files you will open whole, how many sub-agents you will start, and when you will save.
 2. **Reuse what was found.** Before you open files for a question, look for a finding on it, and run `ids.mjs check` with the lines that were saved in it. Use what is `same`; read the rest again, and correct the finding. The result of a test or a command is never reused: run it again. Do not read again what this conversation still holds.

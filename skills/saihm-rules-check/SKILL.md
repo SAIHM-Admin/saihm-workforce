@@ -10,7 +10,7 @@ Check finished work against its rules, and report only what you can point at.
 
 **List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"RULECHECK <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"RULECHECK <project>:"`.
 
 1. **Gather the rules** for the files that changed: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` (one in a folder counts for that folder), documents that the user names, and the user's own `"SAIHM-PROFILE"` record where it fits this project. Those missed most often before (first search) come first. When the change edits a rule file itself, say so, and check another person's change against the rules as they were before it.
 2. **Make them checkable:** one line for each rule. List those too vague to check, each with a better wording.

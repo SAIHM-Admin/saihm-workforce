@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Compare approaches against agreed criteria, with evidence for every score, and recommend one with what would change the answer.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"CRITERIA <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"CRITERIA <project>:"`.
 
 1. **Options.** Name each one in a line, and add "do nothing" when it is a real choice. Ask before you add one that the user did not raise.
 2. **Criteria first.** Start from the lines in `CRITERIA` that are meant for a choice like this one, and say so. Propose four to six (cost, risk, effort, how easily it can be undone, fit with what exists, time to a first result) and agree on them before you score. Those that the user named need no question. With nobody there, use your proposal and say so.

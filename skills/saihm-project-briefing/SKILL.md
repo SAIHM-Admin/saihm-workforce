@@ -8,11 +8,11 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One page that tells a newcomer what matters.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
 **Before any search:** when others can see this conversation, its tool calls or its log (a channel, a pull request, a build), or you cannot tell, make no SAIHM call: brief from the repository alone, say so, save nothing, and never say what you left out, only that you did.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"BRIEFING <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"BRIEFING <project>:"`.
 
 1. **Gather,** cheapest first. The last briefing for this reader (that search). The project's records since then, `"<project>:" <YYYY-MM>` for each month (more than three: `"<project>:"` alone), or of this month and the last for a first briefing. Whatever their date: `"RISKS <project>:"`, `"DECISION <project>:"`, `"PLAN <project>:"`, `"CHECKPOINT <project>:"` and `"MAP <project>: overview"`. Then README and docs.
 2. **What changed** since then, or for a first briefing (say that it is) in the last month: the records saved, what the old page names and you no longer find, and what landed in the code, `log.mjs --since <that day> --until <today> <server>/<main branch>`, without the commits that the old page has. Take nothing else from the old page.

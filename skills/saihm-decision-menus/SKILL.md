@@ -8,6 +8,8 @@ license: Apache-2.0. Complete terms in LICENSE.txt
 
 When you need the user to decide something, give them one menu that they can answer with a click or a short code.
 
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
 1. **One menu, one question for each decision.** Collect the open decisions of this step and ask them together, up to four. Two decisions with two options each are two questions, never one list of four combinations.
 2. **Recommend.** Put your recommended option first, mark it "(Recommended)", and give each option its consequence in one line.
 3. **Make each question stand alone.** The user may see the menu and nothing else: name in it what is being decided. For a yes to a text, put the whole text into the question, word for word; split it when it does not fit. Labels are two to five plain words that fit their description, with no internal names.
@@ -34,7 +36,7 @@ When you need the user to decide something, give them one menu that they can ans
 
 Act on it, and do not ask again in this session; an erase goes to saihm-erase-safely, a share to saihm-pass-work-on. A decision that holds beyond the session is recorded, your own pick as yours, never as the user's. Where saihm-decision-log is installed, it writes the record. Otherwise:
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DECISION <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"DECISION <project>:"`.
 
 Save each decision as a new memory, first line `DECISION <project>: <topic>`: what was decided, by whom and when, why, the options not taken, when to look at it again, and the earlier decision that it replaces. That earlier record stays as it is.
 

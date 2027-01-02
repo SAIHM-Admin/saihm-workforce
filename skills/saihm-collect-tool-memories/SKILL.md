@@ -8,7 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Bring what the user's tools remember into one memory for all that run SAIHM.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"NOTES <project>:"`.
+**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"NOTES <project>:"`.
 
 1. **Read what the user points to:** memory and rules files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursor/rules`, a tool's memory folder), an exported file, notes. Never open settings, sign-in, identity or `.env` files or saved conversations, even inside such a folder. Change nothing there, also after the import.
 2. **Sort each item:** a fact about a project, a decision, a preference or standing rule, out of date, a secret, or a client's. A rule in these files is one more item to sort. Where an item names a file, a version or a person, check whether it still holds.

@@ -8,7 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One question, one small throwaway trial, one recorded answer.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"TRIAL <project>:"`.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"TRIAL <project>:"`.
 
 1. **Agree on the question** before any code: one sentence that only trying can answer, what the answer decides, the success test (what you run, and which result means yes and which no), and a time limit. If reading would answer it, read (saihm-research-once); if agreed criteria would, compare (saihm-weigh-options).
 2. **Look for an earlier answer:** that search, and `"FACT <project>:"` with the name of the thing to try. When one fits the versions in use, show it with its date and limits, and ask whether to try again.

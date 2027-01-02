@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Red, green, tidy, one behavior at a time.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"BUG <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"BUG <project>:"`.
 
 1. **Find how the tests run,** all of them and one alone: package scripts, CI, README, or the map (`"MAP <project>: overview"`). Ask before tests that deploy, send, charge, touch production or belong to another person's change, and before you add a test runner. Run the others once, at least those for the files you will change, and note which ran and which fail already: fix those only when asked.
 2. **Look up bugs fixed before in this area,** from that search and the history of these files. One is covered when you have opened its test, the test still checks what the record describes, and it ran and passed here. Every other one joins the list of step 3. A bug marked `(open)` has no fix yet: name it to the user.

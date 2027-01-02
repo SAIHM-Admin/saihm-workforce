@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One meaning for each word, written down once.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"GLOSSARY <domain>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"GLOSSARY <domain>:"`.
 
 1. **Read the glossary there is:** that search, and `docs/glossary.md`. When you do not know under which domain it stands, search for `GLOSSARY` with a term from the text, without quotes.
 2. **Collect terms** from the code (types, tables, modules; no settings or data files), the docs and the conversation. For each write one line of meaning, what it is not, the names it has in the code, the words to avoid, and where you found it. A word may mean two things in two areas: write both, each with its area.

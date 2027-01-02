@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 UI that follows the project's design system and the user's recorded taste.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DESIGN <project>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"DESIGN <project>:"`.
 
 1. **Gather the rules:** the tokens, the component library and the style lint in the code; the saved rules; `docs/design-rules.md` where there is one; and the user's profile (search `"SAIHM-PROFILE"`, read only). Where a saved rule and a token in the code differ, show both with their dates, ask which one holds (conventions 3), and offer to correct the other.
 2. **Check every new or changed screen:** fixed values where a token exists, a new component that repeats an existing one, type or spacing off the scale, missing states (hover, focus, disabled, empty, error), and contrast.

@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Prompts, checklists and snippets, saved once and run by name in any tool or on any machine.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"PROMPT <name>:"`.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"PROMPT <name>:"`.
 
 1. **Save** on the user's yes to the exact text: first line `PROMPT <name>: <what it is for>`, then the text, a line `Placeholders:` that names each one in angle brackets and what goes into it (or says "none"), and a dated line "first version". When a prompt with a similar name exists, offer to change that one instead. Tell the user that "run my <name> prompt" brings it back in every tool with this memory.
 2. **Keep secrets out, also as placeholders.** A step that needs a key, a password or a token says where it lies, such as "the deploy token in the team's password manager", and leaves it to the user or to a tool that takes it from there.

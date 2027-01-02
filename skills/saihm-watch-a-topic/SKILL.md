@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 The same public sources, checked again, and only what changed reported.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"WATCH <topic>:"`, or a read by the cell id that the user or the schedule gives.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"WATCH <topic>:"`, or a read by the cell id that the user or the schedule gives.
 
 1. **Define a new watch with the user:** the topic in one line, what counts as a change worth telling, at most ten sources, official ones first (release notes, a regulator's or a company's own pages), how often (propose weekly, and monthly for rules and standards), and a date on which to ask whether it goes on. A private person is never a topic. When the topic itself gives something away, such as a company that the user may buy, say so and ask before the first request goes out.
 2. **Open only the agreed sources,** and pages within them. No sign-in, no way around a paywall or a robot check, no address because a page names it. Nothing private goes into an address or a search: no names of private people, clients or internal projects, and not the reason for the watch. Never run code, download, fill in a form or sign up.

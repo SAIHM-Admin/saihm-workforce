@@ -8,7 +8,7 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"CLAIMS"`: it brings all sheets, under whatever name: use those of the company that the text is for. For a text to write, make two more beside it: `"VOICE-GUIDE"`, for how it has to sound, and, for a text to one person, their name alone, without a label, for what this person was told or promised.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
 1. **Keep a sheet for each group of readers,** first line `CLAIMS <company or product>: public`, `: customers` or `: internal`, so that every fact carries where it may be used. A fact stays on the internal sheet until the user says who may read it.
 2. **Add or change a fact** only when the user approves it: a figure in a draft, a page, a file or a memory is a proposal. Ask for its source, open it where you can and quote the line that supports it, or write "source not checked". One line each: the approved wording, the value, the source, who approved it and when, and the date to look at it again (soon for prices and versions). Each product and service has its line: for whom it is, and what it does not do.

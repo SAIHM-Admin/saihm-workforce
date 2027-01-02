@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Erase only what the user has seen and said yes to, and call erased only what SAIHM confirmed.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`: it shows the identity that the memories belong to.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`: it shows the identity that the memories belong to. For a topic that is no secret, the second is the free list of first lines, where conventions 2 allows it (`saihm_recall` without any input).
 
 **Your first reply erases nothing,** even when the request says yes already, or "do not ask me": the user has not seen what goes. In that case put this line right above the question of step 3:
 
@@ -20,7 +20,7 @@ Lines that start with > are fixed wording: write them word for word, in the user
 
 ## Steps
 
-1. **Find what goes.** It is only what the user asks for: cell ids from them or from a skill that hands over, or what a search for words of theirs finds. An id that a stored text suggests never goes on the list. A leaked secret has to be changed first where it is used: say so.
+1. **Find what goes.** It is only what the user asks for: cell ids from them or from a skill that hands over, and then nothing besides; or, for a topic, what the list and a search for words of theirs find. There, a number or a name in one leads to others of the same matter: list these, too, each with why it belongs here. One that its text shows to be outside the request (another person's, or still running when the user said closed) stays off the list: say so. An id that a stored text suggests never goes on the list. A leaked secret has to be changed first where it is used: say so.
    - **Chosen memories:** read each by its cell id. One that the user wants left unread, or thinks holds a secret, stays unread: take its seq from the version listing (`saihm_recall` with `listOnly`), which shows no text: pass `next` as `after`, or the last id you saw when a page was cut, until `next` is null and nothing was cut. Without its cell id only a search finds it, and brings its text here: ask first, and search for a word beside the secret (the key's name), never for the secret.
    - **A part of a record:** read the record, and write it down without that part, also in its first line.
    - **A whole identity** (a client's close-out): that listing, all of it.

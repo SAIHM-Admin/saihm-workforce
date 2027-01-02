@@ -6,6 +6,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 # One memory, several places
 
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`.
 
 1. **The same memory.** Search `"NOW <place>:"` for the user's other places: a journal found in this memory is proof enough. Without one, compare the agent ID with the one there; when they differ, stop: saihm-set-up-new-machine or saihm-get-started connects them first.

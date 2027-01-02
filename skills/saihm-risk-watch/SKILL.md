@@ -8,7 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Name what could go wrong before it does, and check again at each milestone.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"RISKS <project>:"`.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"RISKS <project>:"`.
 
 1. **Imagine that it failed.** "It is <a date after the launch>, and this failed. Why?" List the causes, merge those that overlap, and ask the user what they would add.
 2. **Write each risk down:** likelihood and impact (low, medium, high), an owner (a role, or a name the user gives), an early sign to watch, what is done about it, and its state: open, lowered, accepted (only the user accepts a risk) or closed. Highest impact first, then likelihood. About people and vendors, write roles and facts, no opinions.

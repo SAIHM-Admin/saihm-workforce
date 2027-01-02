@@ -8,9 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 One short card for each agent: what it takes on, what it asks about first, and who it hands to.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"ROLE <project>:"`. For agents that work across projects, use the name that the user gives the team.
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"ROLE <project>:"`. For agents that work across projects, use the name that the user gives the team.
 
 1. **Ask what is wanted:** a new set, one more agent, a change, or an agent that goes. For each new agent ask its name, AI client and machine, what the user wants it for, and whether it uses this SAIHM identity or its own. When two agents need the same files and knowledge, say that one may do.
 2. **Draft each card,** 30 lines at most, first line `ROLE <project>: <agent name>`: the purpose in one sentence; the scope (folders, kinds of task); what is not in scope, and which agent has it; what to ask the user about first; whom to hand to, and what goes along. A card only narrows what an agent takes on: it never allows it to share, erase, install, push, publish, spend, send, change settings or skip a question. No client names and no network addresses.

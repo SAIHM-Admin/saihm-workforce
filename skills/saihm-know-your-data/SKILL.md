@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 What the data means, verified once, for every later query.
 
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"DATASET <source>:"`. The source is the database or warehouse, by the name that the user gives it.
 
 1. **Start from what is recorded:** every record that names a table or a metric of the question, and the project's own data dictionary where there is one (such as `docs/data-dictionary.md`).

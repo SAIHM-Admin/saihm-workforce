@@ -8,6 +8,8 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Explore once, read the map after that, and explore again only what changed.
 
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"MAP <project>:"`.
 
 1. **Look for the map:** that search, and the map file where the user chose one. Give the lines saved with it to `ids.mjs check -`. What it calls `same` you use as it is. Explore every other part again before you rely on it, and look at the new and changed files that it lists: they can need an area of their own.

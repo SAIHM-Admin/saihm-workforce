@@ -8,7 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Drafts that sound like the user, by rules learned from samples they approve.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"VOICE-GUIDE"`: it brings every guide: use the one of the person or brand that the text comes from.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"VOICE-GUIDE"`: it brings every guide: use the one of the person or brand that the text comes from.
 
 1. **Draft with the guide.** What belongs in the text is the matter of saihm-fact-sheet. Read the guide, write the text, check it against every rule, and fix what misses before you show it. Without a guide for this kind of text, draft all the same, with what fits from another one, say so, and offer to build one.
 2. **Add nothing.** The guide says how a text sounds, never what it says: no fact, number, promise, opinion or story that neither the user gave nor their fact sheet holds. Ask for what is missing.

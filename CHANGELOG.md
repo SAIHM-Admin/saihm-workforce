@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.5 (2027-01-02)
+
+- **Your agent finds more of what you saved:** in a chat of your own, most skills that use SAIHM now look through the free list of your memories first and open what fits, also when a memory uses other words than you do today.
+- **It looks into your files before it asks:** with many skills, it also opens the tables and documents in the folder that may hold the answer.
+- **Erasing by topic finds what belongs together:** ask it to forget the notes on a closed order, and its list can also name a memory that belongs to that order under another title, with the reason; what is still running stays out. You say yes to the list first, as always (saihm-erase-safely).
+- **More that you can simply ask for:** the tokens in a log of your own app (saihm-token-report), and who did what in the review of an outage (saihm-incident-timeline).
+
 ## 1.2.4 (2027-01-01)
 
 - **Your agent looks before it asks:** with most skills, it now looks in the folder first for the note, the list or the result that you name.

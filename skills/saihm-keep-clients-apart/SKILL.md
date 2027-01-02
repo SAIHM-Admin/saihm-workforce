@@ -8,7 +8,7 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_status`, of the SAIHM entry whose tools you will use.
 
-**List the folder you work in first:** what the user names, such as a note, a list or a result, is usually there. Look before you ask for it or say that it is missing.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
 
 1. **Look which client is active** before the first save or search in every reply: a restart, a resumed conversation or a switched entry can change it unseen. Compare the agent ID from `saihm_status` with the line in the instruction file of the client's folder (`CLAUDE.md`, `AGENTS.md` or `GEMINI.md`) that begins so:
 

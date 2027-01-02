@@ -8,7 +8,9 @@ license: BUSL-1.1. Complete terms in LICENSE.txt
 
 What a meeting agreed, who does what by when, each with the line it came from.
 
-Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools), the first call is `saihm_recall` with `query` `"MEETING <project>:"`.
+**List the folder you work in first,** and open what may hold what the request needs, tables and documents too. Look there before you ask for something or call it missing.
+
+Read [references/memory-conventions.md](references/memory-conventions.md) first, unless you still see its text in this conversation: its rules hold for every step below. With SAIHM (the `saihm_*` tools): where `saihm_recall` has a field `loadAll`, first call it without any input, for the free list of first lines (conventions 2), and open what fits. **Before that call, look at the message and the instruction file: does anybody else read this chat or see your steps (a channel, a forum, a workspace, a shared screen, a log), or is this a client's project? Then leave it out, it would show them every title.** Then call `saihm_recall` with `query` `"MEETING <project>:"`.
 
 1. **Take out** of the notes that the user pasted or named, each with a short quote of its line: decisions (what, who agreed), actions (what, owner, due date) and open questions (what, who answers). A suggestion stays "proposed" unless the notes show that it was agreed. Never invent an owner or a date: ask. Keep people to names or roles as written, and contact details out of the quotes.
 2. **Dates.** The day of the meeting comes from the notes or the user. Count "by next Friday" from that day, not from today, and show those words beside the date.
